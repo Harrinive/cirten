@@ -90,7 +90,6 @@ in the collapsible Appendix below):
   minimizing the 10-pair average isolated-dimer :math:`\lvert w_{11}\rvert`.
 
 .. figure:: _figures/lange2025_crosstalk_schematic.svg
-   :width: 94%
    :align: center
 
    Circuit geometries: **(a)** :math:`4\times 2` Aubry--André transmon ladder

@@ -30,7 +30,6 @@ the superconducting resistance quantum, giving :math:`E_C^a = (\pi z / 4)\,\omeg
 :math:`E_J^a = \omega_p / (2\pi z)`.
 
 .. figure:: _figures/rui2025_jj_array_schematic.svg
-   :width: 86%
    :align: center
 
    Loop topology of the :math:`N_J`-junction superinductor array threaded by external flux

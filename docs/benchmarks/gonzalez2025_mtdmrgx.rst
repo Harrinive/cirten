@@ -86,7 +86,6 @@ with spectator shifts :math:`\Delta g = |g(2) - g(0)|` and
 manifold :math:`\{(1,0,1,0), (0,1,1,0), (1,0,0,1), (0,1,0,1)\}` from Table II.
 
 .. figure:: _figures/gonzalez2025_mtdmrgx_schematic.svg
-   :width: 88%
    :align: center
 
    Interleaved 11-site transmon--coupler chain (6 transmons with :math:`d_q = 4`, 5

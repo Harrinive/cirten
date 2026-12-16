@@ -105,6 +105,13 @@ details.cirten-params[open] > summary::before {
   transform: rotate(90deg);
 }
 
+/* Keep schematic SVGs at their natural compact size without stretching,
+   while scaling down cleanly on narrow viewports. */
+#content figure img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Narrower, centered figure caption block with full-width justified text. */
 #content figure figcaption {
   max-width: 86%;

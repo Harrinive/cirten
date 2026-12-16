@@ -40,7 +40,6 @@ coupling :math:`J_{\mathrm{end}} = 1` (:math:`L + 2` sites total) to bind each e
 into a unique singlet without applying local magnetic fields.
 
 .. figure:: _figures/heisenberg_aklt_haldane_schematic.svg
-   :width: 88%
    :align: center
 
    Open :math:`L`-site :math:`S = 1` Haldane chain terminated by two auxiliary
