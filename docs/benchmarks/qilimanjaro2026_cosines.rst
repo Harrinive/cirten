@@ -72,7 +72,7 @@ low modes and 4 on the 2 intermediate and 4 stiff modes
 (:math:`12^5 \times 4^6 = 1.02\times 10^9` states).
 
 .. figure:: _figures/qilimanjaro2026_cosines_schematic.svg
-   :width: 88%
+   :width: 86%
    :align: center
 
    Normal-mode MPO structure for the 6-mode (two-fluxonium) and 11-mode (three-fluxonium)

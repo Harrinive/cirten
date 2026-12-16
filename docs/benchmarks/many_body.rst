@@ -12,13 +12,13 @@ against analytical and high-precision literature values.
    * - Benchmark
      - Physics & primary solvers
      - System scale
-   * - :doc:`tfim_cft`
+   * - :doc:`Transverse-Field Ising & CFT <tfim_cft>`
      - Critical transverse-field Ising model vs. Jordan--Wigner exact solution and CFT central charge :math:`c = 1/2`
      - :math:`L \le 100` spins
-   * - :doc:`heisenberg_aklt_haldane`
+   * - :doc:`Heisenberg, AKLT & Haldane <heisenberg_aklt_haldane>`
      - Spin-1/2 Bethe ansatz, exact :math:`\chi = 2` AKLT ground state, and spin-1 Haldane bulk energy & gap
      - :math:`L \le 96` spins
-   * - :doc:`bose_hubbard`
+   * - :doc:`1D Bose-Hubbard Model <bose_hubbard>`
      - 1D Bose--Hubbard Mott-insulator lobe boundary vs. strong-coupling expansion and KWM (2000)
      - :math:`L \le 64, d = 5` bosons
 

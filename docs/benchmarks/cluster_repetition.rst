@@ -42,7 +42,7 @@ order (where interior :math:`Z_{2k}^2 = I` cancel):
    = Z_0 \left(\prod_{k=0}^{(L-4)/2} X_{2k+1}\right) Z_{L-2}.
 
 .. figure:: _figures/cluster_repetition_schematic.svg
-   :width: 92%
+   :width: 88%
    :align: center
 
    **(a)** 1D repetition code with two-body stabilizers :math:`-Z_i Z_{i+1}`, hosting a

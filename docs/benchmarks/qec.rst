@@ -12,10 +12,10 @@ and topological entanglement entropy.
    * - Benchmark
      - Physics & primary solvers
      - System scale
-   * - :doc:`cluster_repetition`
+   * - :doc:`Repetition & Cluster Codes <cluster_repetition>`
      - 1D repetition and cluster-state SPT stabilizer degeneracies, string order, and perturbed QEA gap
      - :math:`L \le 20` qubits
-   * - :doc:`toric_surface`
+   * - :doc:`Rotated Surface & Toric Codes <toric_surface>`
      - :math:`d=3` rotated surface code vs. ED and toric-code cylinder topological entanglement entropy :math:`\gamma = \ln 2`
      - 9--28 qubits (2D / cylinder)
 

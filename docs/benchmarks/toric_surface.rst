@@ -46,7 +46,7 @@ with exact :math:`E_0 = -N_{\mathrm{stab}} - 0.5` and cut entropy
 :math:`S_{\mathrm{cut}}(L_y) = L_y \ln 2 - \gamma = (L_y - 1)\ln 2`.
 
 .. figure:: _figures/toric_surface_schematic.svg
-   :width: 95%
+   :width: 94%
    :align: center
 
    **(a)** Distance-3 rotated surface code with bulk and boundary stabilizers and the

@@ -105,6 +105,30 @@ details.cirten-params[open] > summary::before {
   transform: rotate(90deg);
 }
 
+/* Narrower, centered figure caption block with full-width justified text. */
+#content figure figcaption {
+  max-width: 86%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: justify;
+  text-align-last: left;
+}
+
+@media (max-width: 640px) {
+  #content figure figcaption {
+    max-width: 100%;
+  }
+}
+
+/* Compact line-block lists inside documentation tables. */
+#content table .line-block {
+  margin: 0;
+}
+
+#content table .line-block .line {
+  line-height: 1.55;
+}
+
 /* Keep light-ink circuitikz and plot SVGs crisp when dark mode is enabled. */
 .dark figure img,
 .dark img[src$=".svg"],
