@@ -1,4 +1,4 @@
-# CirTeN — Superconducting Circuit Tensor Networks
+# CirTeN — Tensor Networks for Superconducting Circuits
 
 [![PyPI](https://img.shields.io/pypi/v/cirten.svg)](https://pypi.org/project/cirten/)
 [![Python](https://img.shields.io/pypi/pyversions/cirten.svg)](https://pypi.org/project/cirten/)

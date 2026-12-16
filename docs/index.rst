@@ -1,5 +1,5 @@
-CirTeN — Superconducting Circuit Tensor Networks
-================================================
+CirTeN — Tensor Networks for Superconducting Circuits
+=====================================================
 
 **CirTeN** (``cirten``) is a focused Python tensor-network package for many-body
 Hamiltonians in superconducting circuits, including Josephson junction arrays,
