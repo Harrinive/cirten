@@ -1,27 +1,8 @@
 Quickstart
 ==========
 
-Installation
-------------
-
-``cirten`` requires Python 3.11 or newer. Install the core package from PyPI:
-
-.. code-block:: bash
-
-   pip install cirten
-   # Optional superconducting-circuit & QuTiP adapters:
-   pip install "cirten[cqed]"
-   # Optional pulse-control (dynamiqs) adapter, or all adapters:
-   pip install "cirten[control]"
-   pip install "cirten[all]"
-
-Or with ``uv``:
-
-.. code-block:: bash
-
-   uv add cirten
-
-For local development from a source checkout, run ``uv sync`` in the repository root.
+Install ``cirten`` with ``pip install cirten`` (see :doc:`index` for optional
+``[cqed]`` / ``[control]`` / ``[all]`` extras and ``uv`` instructions).
 
 1D Spin Chain: Ground State, Excitations, and Exact Oracle
 ----------------------------------------------------------

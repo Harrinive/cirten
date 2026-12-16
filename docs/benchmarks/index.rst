@@ -1,5 +1,5 @@
-Benchmarks and Validation
-=========================
+Benchmark Overview
+==================
 
 Every solver and diagnostic in ``cirten`` is validated across **10 standalone benchmarks**
 spanning superconducting-circuit arrays, multi-qubit couplers, classic many-body spin and
@@ -85,33 +85,18 @@ Verification Scorecard (10 / 10 Passed)
      - 9--28 qubits (2D / cylinder)
      - **PASS**
 
-Superconducting Circuits and Arrays
------------------------------------
+Benchmark Categories
+--------------------
 
-.. toctree::
-   :maxdepth: 1
+The 10 suites are organized into three categories in the sidebar:
 
-   rui2025_jj_array
-   dipaolo2021_fluxonium_array
-   lange2025_crosstalk
-   gonzalez2025_mtdmrgx
-   qilimanjaro2026_cosines
-
-Classic Many-Body Models
-------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   tfim_cft
-   heisenberg_aklt_haldane
-   bose_hubbard
-
-Quantum Error Correction Codes
-------------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   cluster_repetition
-   toric_surface
+- :doc:`superconducting_circuits` — Five superconducting-circuit benchmarks
+  covering Josephson-junction array excitations and coherent quantum phase
+  slips (CQPS), fluxonium superinductor scaling, transmon/fluxonium ladder
+  crosstalk, resonant multi-target DMRG-X, and multi-fluxonium normal-mode
+  cosines.
+- :doc:`many_body` — Three classic spin and boson benchmarks covering the
+  critical transverse-field Ising model (CFT central charge), Heisenberg /
+  AKLT / Haldane chains, and the 1D Bose--Hubbard Mott transition.
+- :doc:`qec` — Two stabilizer-code benchmarks covering 1D repetition and
+  cluster-state codes, 2D rotated surface codes, and toric-code cylinders.
