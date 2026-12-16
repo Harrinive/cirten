@@ -70,7 +70,11 @@ print("QEA gaps:", excitations.excitation_energies)
 print("ED  gaps:", exact.excitation_energies[1:])
 ```
 
-See the [User Guides and Benchmarks](https://cirten.dychen.net) for coupled fluxonium lattices, QEC stabilizer codes, and literature verification suites.
+See the [User Guides](https://cirten.dychen.net) for coupled fluxonium lattices, QEC stabilizer codes, and solver selection details.
+
+## Benchmarks & Executable Examples
+
+All 10 literature and many-body benchmark suites live in [`benchmarks/`](https://github.com/Harrinive/cirten/tree/main/benchmarks) alongside the library source and use only `cirten`'s public top-level API. Beyond verification, these self-contained scripts double as working end-to-end examples—covering JJ-array superinductors, coupled fluxonium and transmon lattices, resonant crosstalk manifolds, classic spin/boson chains, and 1D/2D QEC stabilizer codes—that both researchers and AI coding agents can follow directly to avoid API, convention, or modeling mistakes. See the [Benchmark Overview](https://cirten.dychen.net/benchmarks/) for the full verification scorecard and solver guide.
 
 ## Development & Verification
 

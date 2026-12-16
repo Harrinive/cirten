@@ -91,7 +91,12 @@ Where to Go Next
 - :doc:`guides/cqed` & :doc:`guides/qec` — Modeling fluxonium/transmon arrays,
   resonant crosstalk manifolds, and 2D stabilizer codes.
 - :doc:`benchmarks/index` — Verification scorecard across 10 superconducting
-  circuit, many-body, and QEC literature suites.
+  circuit, many-body, and QEC literature suites. All benchmark scripts are
+  shared in the repository's
+  `benchmarks/ <https://github.com/Harrinive/cirten/tree/main/benchmarks>`_
+  directory using only the public API, serving as verified end-to-end examples
+  that researchers and AI coding agents can follow directly to avoid API or
+  modeling mistakes.
 - :doc:`api/core` & :doc:`api/solvers` — Complete API reference and
   :doc:`architecture` contracts.
 

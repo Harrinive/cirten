@@ -3,9 +3,13 @@ Benchmark Overview
 
 Every solver and diagnostic in ``cirten`` is validated across **10 standalone benchmarks**
 spanning superconducting-circuit arrays, multi-qubit couplers, classic many-body spin and
-boson chains, and 1D/2D quantum error correction (QEC) stabilizer codes. All benchmark
-scripts live in ``benchmarks/``, use only ``cirten``'s public top-level API, and save
-machine-readable certificates to ``benchmarks/results/*.json``.
+boson chains, and 1D/2D quantum error correction (QEC) stabilizer codes. All benchmark scripts are shared in the repository's
+`benchmarks/ <https://github.com/Harrinive/cirten/tree/main/benchmarks>`_ directory,
+use only ``cirten``'s public top-level API, and save machine-readable certificates to
+``benchmarks/results/*.json``. Beyond validation, these self-contained scripts serve as
+verified end-to-end examples that both researchers and AI coding agents can follow
+directly—reducing API, convention, and modeling mistakes when adapting ``cirten`` to new
+circuits or many-body models.
 
 Which Solver Fits Which Problem?
 --------------------------------
