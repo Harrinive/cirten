@@ -1,0 +1,29 @@
+# Package source and typing marker
+recursive-include cirten *.py
+include cirten/py.typed
+
+# Distribution metadata and docs
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CITATION.cff
+include MANIFEST.in
+include pyproject.toml
+
+# Unit and integration test suite
+include tests/conftest.py
+recursive-include tests test_*.py
+
+# Exclude repository-internal and build files from sdist
+exclude AGENTS.md
+exclude CONTRIBUTING.md
+exclude DESIGN.md
+exclude .gitignore
+exclude uv.lock
+exclude tests/COVERAGE.md
+prune .github
+prune benchmarks
+prune docs
+global-exclude *.py[cod]
+global-exclude __pycache__
+global-exclude .DS_Store

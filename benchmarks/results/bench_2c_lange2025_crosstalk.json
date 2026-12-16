@@ -1,0 +1,727 @@
+{
+  "arch": "x86_64",
+  "benchmark": "bench_2c_lange2025_crosstalk",
+  "coupler_comparison": {
+    "basis_note": "Full-ladder nearest-neighbor |w_NN| (MHz) and computational IPR comparing the 4x2 static transmon ladder (T=10 MHz), 18-site transmon + floating tunable transmon coupler ladder (Sec. III.B, s=-1: zeta at T=10 MHz, OA16 IPR at T=6 MHz), and 18-site Table II fluxonium + transmon coupler ladder at the Ref. [14] CZ-gate operating point (Sec. IV, T=120 MHz, s=+1).",
+    "ipr_fluxonium_transmon_coupler": 0.9558100466671823,
+    "ipr_tunable_transmon": 0.8715038458493233,
+    "ipr_tunable_transmon_T_MHz": 6.0,
+    "opt_wc_transmon_GHz": 3.818087652117774,
+    "suppression_fluxonium_T120_vs_tunable_transmon_T10": 14.765978092321,
+    "suppression_tunable_vs_static_T10": 26.641446397927915,
+    "zz_fluxonium_transmon_coupler_MHz": 0.001054729976008445,
+    "zz_static_transmon_MHz": 0.41491707569011466,
+    "zz_tunable_transmon_MHz": 0.015574119719054952
+  },
+  "ed_2x2_oracle": {
+    "T_MHz": 5.0,
+    "d_local": 4,
+    "mean_IPR_2x2": 0.9971664567097422,
+    "n_edges": 4,
+    "walsh_hadamard_max_err_GHz": 7.105427357601002e-15
+  },
+  "fluxonium_transmon_coupler_sec4": {
+    "isolated_dimer_sweep": [
+      {
+        "T_MHz": 100.0,
+        "Tc_abs_err_MHz": 0.013224831216973598,
+        "avg_nn_w11_kHz": 0.7496183755791899,
+        "decoupled_abs_err_kHz": 1.8375579189822133e-05,
+        "decoupled_rel_err": 2.4513846304458554e-05,
+        "opt_Tc_MHz": 487.059775168783,
+        "paper_fig7_Tc_MHz": 487.073,
+        "paper_fig8a_decoupled_kHz": 0.7496
+      },
+      {
+        "T_MHz": 120.0,
+        "Tc_abs_err_MHz": 0.027059131864234587,
+        "avg_nn_w11_kHz": 1.0772847524459936,
+        "decoupled_abs_err_kHz": 2.5247554006346817e-05,
+        "decoupled_rel_err": 2.3435737166040245e-05,
+        "opt_Tc_MHz": 533.5079408681357,
+        "paper_fig7_Tc_MHz": 533.535,
+        "paper_fig8a_decoupled_kHz": 1.07731
+      },
+      {
+        "T_MHz": 140.0,
+        "Tc_abs_err_MHz": 0.038510305761406016,
+        "avg_nn_w11_kHz": 1.463350977424973,
+        "decoupled_abs_err_kHz": 1.0977424973024341e-05,
+        "decoupled_rel_err": 7.501622981005331e-06,
+        "opt_Tc_MHz": 576.2114896942386,
+        "paper_fig7_Tc_MHz": 576.25,
+        "paper_fig8a_decoupled_kHz": 1.46334
+      },
+      {
+        "T_MHz": 160.0,
+        "Tc_abs_err_MHz": 0.05976759158090772,
+        "avg_nn_w11_kHz": 1.90745102055653,
+        "decoupled_abs_err_kHz": 5.102055653005699e-05,
+        "decoupled_rel_err": 2.67487451662247e-05,
+        "opt_Tc_MHz": 615.9502324084191,
+        "paper_fig7_Tc_MHz": 616.01,
+        "paper_fig8a_decoupled_kHz": 1.9074
+      },
+      {
+        "T_MHz": 180.0,
+        "Tc_abs_err_MHz": 0.06429377346137244,
+        "avg_nn_w11_kHz": 2.4092174350411577,
+        "decoupled_abs_err_kHz": 2.7435041157541917e-05,
+        "decoupled_rel_err": 1.1387661893641397e-05,
+        "opt_Tc_MHz": 653.2687062265386,
+        "paper_fig7_Tc_MHz": 653.333,
+        "paper_fig8a_decoupled_kHz": 2.40919
+      }
+    ],
+    "ladder_18site_sweep": [
+      {
+        "T_MHz": 100.0,
+        "Tc_MHz": 487.059775168783,
+        "avg_nn_zeta_kHz": 0.7373068066418575,
+        "chi": 20,
+        "full_abs_err_kHz": 3.1933581424725688e-06,
+        "full_rel_err": 4.331092949332802e-06,
+        "ipr_abs_err": 0.00010974431400412321,
+        "ipr_oa16": 0.9632697443140041,
+        "max_std_MHz": 0.3626435788268912,
+        "median_std_MHz": 0.21687237484224892,
+        "paper_fig8a_full_kHz": 0.73731,
+        "paper_fig8b_ipr": 0.96316,
+        "wall_s": 22.3,
+        "zeta_per_edge_kHz": {
+          "q1-q2": 0.7252607955900159,
+          "q1-q5": 0.5867130210730764,
+          "q2-q3": 0.9204095579688765,
+          "q2-q6": 0.7615449733079649,
+          "q3-q4": 0.6855035991661096,
+          "q3-q7": 0.743387171518034,
+          "q4-q8": 0.763119694626585,
+          "q5-q6": 0.6896664736417979,
+          "q6-q7": 0.8332763248887487,
+          "q7-q8": 0.6641864546373666
+        }
+      },
+      {
+        "T_MHz": 120.0,
+        "Tc_MHz": 533.5079408681357,
+        "avg_nn_zeta_kHz": 1.054729976008445,
+        "chi": 20,
+        "full_abs_err_kHz": 0.0011400239915551058,
+        "full_rel_err": 0.0010797010915691379,
+        "ipr_abs_err": 5.004666718222417e-05,
+        "ipr_oa16": 0.9558100466671823,
+        "max_std_MHz": 0.4585875772720794,
+        "median_std_MHz": 0.29440360653326814,
+        "paper_fig8a_full_kHz": 1.05587,
+        "paper_fig8b_ipr": 0.95576,
+        "wall_s": 28.33,
+        "zeta_per_edge_kHz": {
+          "q1-q2": 1.0398631360986066,
+          "q1-q5": 0.8407189486664413,
+          "q2-q3": 1.3200804921884024,
+          "q2-q6": 1.0784611597786098,
+          "q3-q4": 0.9813722274404357,
+          "q3-q7": 1.0643960070833014,
+          "q4-q8": 1.0932204451349903,
+          "q5-q6": 0.9867203508706623,
+          "q6-q7": 1.1914266699331044,
+          "q7-q8": 0.9510403228898956
+        }
+      },
+      {
+        "T_MHz": 140.0,
+        "Tc_MHz": 576.2114896942386,
+        "avg_nn_zeta_kHz": 1.428055533311823,
+        "chi": 20,
+        "full_abs_err_kHz": 0.0011544666881770915,
+        "full_rel_err": 0.0008077656104960723,
+        "ipr_abs_err": 0.00045504618968117416,
+        "ipr_oa16": 0.9487450461896811,
+        "max_std_MHz": 0.5786737221121242,
+        "median_std_MHz": 0.41728471578051696,
+        "paper_fig8a_full_kHz": 1.42921,
+        "paper_fig8b_ipr": 0.94829,
+        "wall_s": 55.22,
+        "zeta_per_edge_kHz": {
+          "q1-q2": 1.4088472302040134,
+          "q1-q5": 1.138993500980623,
+          "q2-q3": 1.7907479561637962,
+          "q2-q6": 1.458892578569404,
+          "q3-q4": 1.3294585601911213,
+          "q3-q7": 1.4418669163837605,
+          "q4-q8": 1.4802421236526087,
+          "q5-q6": 1.334655902900106,
+          "q6-q7": 1.6097170156201268,
+          "q7-q8": 1.287133548452668
+        }
+      },
+      {
+        "T_MHz": 160.0,
+        "Tc_MHz": 615.9502324084191,
+        "avg_nn_zeta_kHz": 1.8550038665070268,
+        "chi": 20,
+        "full_abs_err_kHz": 0.0013061334929731494,
+        "full_rel_err": 0.0007036181957610256,
+        "ipr_abs_err": 0.0005300621955198759,
+        "ipr_oa16": 0.9415400621955199,
+        "max_std_MHz": 0.7388599087108206,
+        "median_std_MHz": 0.5329016203895165,
+        "paper_fig8a_full_kHz": 1.85631,
+        "paper_fig8b_ipr": 0.94101,
+        "wall_s": 56.99,
+        "zeta_per_edge_kHz": {
+          "q1-q2": 1.833131426966228,
+          "q1-q5": 1.4807091400573236,
+          "q2-q3": 2.3295448581539535,
+          "q2-q6": 1.8936405734512607,
+          "q3-q4": 1.7263936024705662,
+          "q3-q7": 1.8728320220137706,
+          "q4-q8": 1.9232004333999408,
+          "q5-q6": 1.7317490654464307,
+          "q6-q7": 2.087203956217809,
+          "q7-q8": 1.6716335868929844
+        }
+      },
+      {
+        "T_MHz": 180.0,
+        "Tc_MHz": 653.2687062265386,
+        "avg_nn_zeta_kHz": 2.3336421574815525,
+        "chi": 20,
+        "full_abs_err_kHz": 0.002477842518447737,
+        "full_rel_err": 0.0010606657699295142,
+        "ipr_abs_err": 0.0005890156026160387,
+        "ipr_oa16": 0.9340790156026161,
+        "max_std_MHz": 1.3298478412528867,
+        "median_std_MHz": 0.6612442810676822,
+        "paper_fig8a_full_kHz": 2.33612,
+        "paper_fig8b_ipr": 0.93349,
+        "wall_s": 58.42,
+        "zeta_per_edge_kHz": {
+          "q1-q2": 2.3102842510169808,
+          "q1-q5": 1.8649326770509012,
+          "q2-q3": 2.9327965837822045,
+          "q2-q6": 2.381610807594692,
+          "q3-q4": 2.1688509788120314,
+          "q3-q7": 2.3536334363277733,
+          "q4-q8": 2.421495366770887,
+          "q5-q6": 2.1769834494117513,
+          "q6-q7": 2.621933952826061,
+          "q7-q8": 2.103900071222242
+        }
+      }
+    ],
+    "parameters": {
+      "d_coupler": 6,
+      "d_fluxonium": 8,
+      "flux_ext": 0.5,
+      "hilbert_dim_18site": 1014454095446016,
+      "sign_s": 1,
+      "table2_alpha_max_err_GHz": 0.00025530974592413713,
+      "table2_nu_max_err_GHz": 0.0004947317920942496
+    }
+  },
+  "ladder_4x2_256states": [
+    {
+      "T_MHz": 2.0,
+      "chi_pair": 18,
+      "chi_single": 14,
+      "d_local": 6,
+      "errors_vs_paper": {
+        "ipr_all_abs": 7.3754646834345294e-09,
+        "ipr_n3_eq_n6_abs": 1.1306811683597928e-06,
+        "ipr_n3_ne_n6_abs": 1.1454320977266619e-06,
+        "nn_max_abs_MHz": 1.4478212108370858e-07,
+        "nn_max_rel": 8.92449738542246e-06,
+        "nn_min_abs_MHz": 5.479294829377132e-07,
+        "nn_min_rel": 0.00014257857999940495
+      },
+      "max_std_MHz": 0.27218809375405156,
+      "max_sweeps": 12,
+      "max_w2_MHz": 0.016222855217878918,
+      "max_w3_MHz": 9.662330713311462e-06,
+      "mean_IPR": 0.9983200073754647,
+      "mean_IPR_all": 0.9983200073754647,
+      "mean_IPR_n3_eq_n6": 0.9986888693188316,
+      "mean_IPR_n3_ne_n6": 0.9979511454320977,
+      "median_std_MHz": 0.0013051458444144205,
+      "median_w2_MHz": 4.07827205339828e-06,
+      "n_refined_states": 0,
+      "nn_w2_all_MHz": [
+        0.0038435479294829378,
+        0.003952897960068924,
+        0.004130247227798756,
+        0.00427489440171791,
+        0.0043607601687700726,
+        0.005050076586465835,
+        0.0071177153153634265,
+        0.010344470098289094,
+        0.014812829277923573,
+        0.016222855217878918
+      ],
+      "nn_w2_max_MHz": 0.016222855217878918,
+      "nn_w2_median_MHz": 0.004705418377617954,
+      "nn_w2_min_MHz": 0.0038435479294829378,
+      "nnn_diag_max_w2_MHz": 1.8901966880591203e-05,
+      "p95_std_MHz": 0.018086907388638124,
+      "paper_fig2a": {
+        "nn_max_MHz": 0.016223,
+        "nn_median_MHz": 0.004705,
+        "nn_min_MHz": 0.003843,
+        "nnn_diag_max_MHz": 1.9e-05,
+        "res_36_w2_MHz": [
+          1.603e-06,
+          1.87e-06
+        ],
+        "res_36_w3_MHz": [
+          2.32e-08,
+          2.33e-08
+        ],
+        "three_body_max_MHz": 1e-05
+      },
+      "paper_fig2b": {
+        "ipr_all": 0.99832,
+        "ipr_n3_eq_n6": 0.99869,
+        "ipr_n3_ne_n6": 0.99795
+      },
+      "resonant_36_w2_MHz": {
+        "00010100": 1.6226019972087613e-06,
+        "00101000": 1.990648645922022e-06
+      },
+      "resonant_36_w3_MHz": {
+        "00011100": 3.710975970960817e-09,
+        "00111000": 3.09108155738258e-08
+      },
+      "three_body_plaquette_max_w3_MHz": 9.662330713311462e-06,
+      "wall_s": 14.4
+    },
+    {
+      "T_MHz": 5.0,
+      "chi_pair": 22,
+      "chi_single": 16,
+      "d_local": 6,
+      "errors_vs_paper": {
+        "ipr_all_abs": 3.301974052483114e-05,
+        "ipr_n3_eq_n6_abs": 2.037529005394223e-05,
+        "ipr_n3_ne_n6_abs": 3.566419099554352e-05,
+        "nn_max_abs_MHz": 1.1683027359238318e-05,
+        "nn_max_rel": 0.0001194241664885137,
+        "nn_min_abs_MHz": 5.378283169536757e-06,
+        "nn_min_rel": 0.00024262566741267458
+      },
+      "max_std_MHz": 0.6484524275713373,
+      "max_sweeps": 14,
+      "max_w2_MHz": 0.09783968302735924,
+      "max_w3_MHz": 0.00037032458788388567,
+      "mean_IPR": 0.9775369802594752,
+      "mean_IPR_all": 0.9775369802594752,
+      "mean_IPR_n3_eq_n6": 0.991109624709946,
+      "mean_IPR_n3_ne_n6": 0.9639643358090044,
+      "median_std_MHz": 0.009368292978786694,
+      "median_w2_MHz": 0.0003557234585921387,
+      "n_refined_states": 1,
+      "nn_w2_all_MHz": [
+        0.022172378283169536,
+        0.02445117606825198,
+        0.025789911333118365,
+        0.026686223937089082,
+        0.028142909421421947,
+        0.030511345789019373,
+        0.044169747735356424,
+        0.06381908493224842,
+        0.09513312087756562,
+        0.09783968302735924
+      ],
+      "nn_w2_max_MHz": 0.09783968302735924,
+      "nn_w2_median_MHz": 0.02932712760522066,
+      "nn_w2_min_MHz": 0.022172378283169536,
+      "nnn_diag_max_w2_MHz": 0.0007141055125003959,
+      "p95_std_MHz": 0.10476649492006028,
+      "paper_fig2a": {
+        "nn_max_MHz": 0.097828,
+        "nn_median_MHz": 0.02933,
+        "nn_min_MHz": 0.022167,
+        "nnn_diag_max_MHz": 0.00072,
+        "res_36_w2_MHz": [
+          0.00038,
+          0.000429
+        ],
+        "res_36_w3_MHz": [
+          3.3e-05,
+          3.3e-05
+        ],
+        "three_body_max_MHz": 0.000367
+      },
+      "paper_fig2b": {
+        "ipr_all": 0.97757,
+        "ipr_n3_eq_n6": 0.99113,
+        "ipr_n3_ne_n6": 0.964
+      },
+      "resonant_36_w2_MHz": {
+        "00010100": 0.0003734757904327868,
+        "00101000": 0.00042505262620728956
+      },
+      "resonant_36_w3_MHz": {
+        "00011100": 3.6928686136805666e-05,
+        "00111000": 2.9906769671850242e-05
+      },
+      "three_body_plaquette_max_w3_MHz": 0.00037032458788388567,
+      "wall_s": 84.37
+    },
+    {
+      "T_MHz": 10.0,
+      "chi_pair": 24,
+      "chi_single": 18,
+      "d_local": 6,
+      "errors_vs_paper": {
+        "ipr_all_abs": 0.00019531630322278115,
+        "ipr_n3_eq_n6_abs": 0.00044442474584527325,
+        "ipr_n3_ne_n6_abs": 3.3792139399690946e-05,
+        "nn_max_abs_MHz": 0.0001259243098853391,
+        "nn_max_rel": 0.0003034006353205309,
+        "nn_min_abs_MHz": 0.00039008896214147437,
+        "nn_min_rel": 0.005430120022014455
+      },
+      "max_std_MHz": 2.6666082205198163,
+      "max_sweeps": 12,
+      "max_w2_MHz": 0.41491707569011466,
+      "max_w3_MHz": 0.005136582006071144,
+      "mean_IPR": 0.8420953163032228,
+      "mean_IPR_all": 0.8420953163032228,
+      "mean_IPR_n3_eq_n6": 0.9556544247458453,
+      "mean_IPR_n3_ne_n6": 0.7285362078606004,
+      "median_std_MHz": 0.056922530972574076,
+      "median_w2_MHz": 0.007650297612016299,
+      "n_refined_states": 12,
+      "nn_w2_all_MHz": [
+        0.07144791103785852,
+        0.073864930827644,
+        0.09410504509431428,
+        0.09871027613839178,
+        0.1181310595748386,
+        0.1250428574119944,
+        0.17155352488584796,
+        0.24334499119849085,
+        0.34165324331616315,
+        0.41491707569011466
+      ],
+      "nn_w2_max_MHz": 0.41491707569011466,
+      "nn_w2_median_MHz": 0.1215869584934165,
+      "nn_w2_min_MHz": 0.07144791103785852,
+      "nnn_diag_max_w2_MHz": 0.009020511740009951,
+      "p95_std_MHz": 0.8954916265492479,
+      "paper_fig2a": {
+        "nn_max_MHz": 0.415043,
+        "nn_median_MHz": 0.121544,
+        "nn_min_MHz": 0.071838,
+        "nnn_diag_max_MHz": 0.009607,
+        "res_36_w2_MHz": [
+          0.015817,
+          0.016017
+        ],
+        "res_36_w3_MHz": [
+          0.003206,
+          0.003207
+        ],
+        "three_body_max_MHz": 0.004937
+      },
+      "paper_fig2b": {
+        "ipr_all": 0.8419,
+        "ipr_n3_eq_n6": 0.95521,
+        "ipr_n3_ne_n6": 0.72857
+      },
+      "resonant_36_w2_MHz": {
+        "00010100": 0.015544037092252161,
+        "00101000": 0.01556055915341581
+      },
+      "resonant_36_w3_MHz": {
+        "00011100": 0.0034821501018189593,
+        "00111000": 0.0029327147831742506
+      },
+      "three_body_plaquette_max_w3_MHz": 0.005136582006071144,
+      "wall_s": 268.57
+    }
+  ],
+  "n_workers": 128,
+  "omp_threads": "1",
+  "os": "Linux",
+  "paper_reference": {
+    "citation": "F. Lange, L. Heunisch, H. Fehske, D. P. DiVincenzo, and M. J. Hartmann, arXiv:2504.10298v2 (Dec 2025)",
+    "conventions": {
+      "fluxonium_coupler_sign_sec4": "s = +1 (same-sign transmon coupler above fluxonium band, Table II)",
+      "pauli_weight_eq4": "w_n = (1/2^N) sum_{n'} (-1)^{n.n'} E_{n'}, matching cirten.effective_pauli_hamiltonian and Eq. (21) zeta = |E11-E10-E01+E00|/4",
+      "transmon_coupler_sign_sec3b": "s = -1 (floating coupler below qubit band, E_C,c = 0.15 GHz, T_c^2 / T = 1.2 GHz)"
+    },
+    "extraction_method": "pdftocairo -svg vector XML path parsing mapped to exact PGFPlots/matplotlib ticks, visually verified via 200-DPI PNG overlays"
+  },
+  "passed": true,
+  "timestamp_utc": "2026-12-16T21:08:52Z",
+  "transmon_tunable_coupler_sec3b": {
+    "isolated_dimer_sweep": [
+      {
+        "T_MHz": 2.0,
+        "Tc_MHz": 48.989794855663554,
+        "dimer_w11_max_MHz": 0.0006685997184043327,
+        "dimer_w11_min_MHz": 0.0005398993754582521,
+        "gc_rel_err": 0.00015074980693632114,
+        "mean_gc_MHz": 85.94695453390926,
+        "nu_c_max_GHz": 3.8615081717677593,
+        "nu_c_mean_GHz": 3.804141021717389,
+        "nu_c_min_GHz": 3.7651427191093507,
+        "paper_fig4a_inset_gc_MHz": 85.934,
+        "static_dimer_w11_max_MHz": 0.01632372910833084,
+        "suppression_vs_static_dimer": 24.414801052098465
+      },
+      {
+        "T_MHz": 4.0,
+        "Tc_MHz": 69.2820323027551,
+        "dimer_w11_max_MHz": 0.002650172983630658,
+        "dimer_w11_min_MHz": 0.0021443322716532646,
+        "gc_rel_err": 8.223250112036646e-05,
+        "mean_gc_MHz": 121.60099873204372,
+        "nu_c_max_GHz": 3.8648624572284587,
+        "nu_c_mean_GHz": 3.807630948053961,
+        "nu_c_min_GHz": 3.7687862196635122,
+        "paper_fig4a_inset_gc_MHz": 121.591,
+        "static_dimer_w11_max_MHz": 0.06520028938368704,
+        "suppression_vs_static_dimer": 24.602276827365657
+      },
+      {
+        "T_MHz": 6.0,
+        "Tc_MHz": 84.8528137423857,
+        "dimer_w11_max_MHz": 0.005909008593764278,
+        "dimer_w11_min_MHz": 0.0047906445056471614,
+        "gc_rel_err": 3.346797775452946e-05,
+        "mean_gc_MHz": 148.99598642747364,
+        "nu_c_max_GHz": 3.8682229231734326,
+        "nu_c_mean_GHz": 3.81112656870379,
+        "nu_c_min_GHz": 3.7724331599829206,
+        "paper_fig4a_inset_gc_MHz": 148.991,
+        "static_dimer_w11_max_MHz": 0.1463477637978555,
+        "suppression_vs_static_dimer": 24.76688965257132
+      },
+      {
+        "T_MHz": 8.0,
+        "Tc_MHz": 97.97958971132711,
+        "dimer_w11_max_MHz": 0.010410220051238709,
+        "dimer_w11_min_MHz": 0.008456507207576722,
+        "gc_rel_err": 1.9803747614583627e-05,
+        "mean_gc_MHz": 172.12140858143192,
+        "nu_c_max_GHz": 3.871577240799024,
+        "nu_c_mean_GHz": 3.8146098877265935,
+        "nu_c_min_GHz": 3.776056441326005,
+        "paper_fig4a_inset_gc_MHz": 172.118,
+        "static_dimer_w11_max_MHz": 0.25930274340956344,
+        "suppression_vs_static_dimer": 24.90847860403384
+      },
+      {
+        "T_MHz": 10.0,
+        "Tc_MHz": 109.54451150103323,
+        "dimer_w11_max_MHz": 0.0161197306707652,
+        "dimer_w11_min_MHz": 0.013119917329436391,
+        "gc_rel_err": 5.717326174612893e-05,
+        "mean_gc_MHz": 192.522006481792,
+        "nu_c_max_GHz": 3.874904220907267,
+        "nu_c_mean_GHz": 3.818087652117774,
+        "nu_c_min_GHz": 3.7796680827627296,
+        "paper_fig4a_inset_gc_MHz": 192.511,
+        "static_dimer_w11_max_MHz": 0.40342968675511215,
+        "suppression_vs_static_dimer": 25.027073652463294
+      },
+      {
+        "T_MHz": 12.0,
+        "Tc_MHz": 120.0,
+        "dimer_w11_max_MHz": 0.023004258506175747,
+        "dimer_w11_min_MHz": 0.018759197637373184,
+        "gc_rel_err": 1.131254114284473e-05,
+        "mean_gc_MHz": 210.98961314431918,
+        "nu_c_max_GHz": 3.8782362437167914,
+        "nu_c_mean_GHz": 3.821560989179396,
+        "nu_c_min_GHz": 3.783294285358133,
+        "paper_fig4a_inset_gc_MHz": 210.992,
+        "static_dimer_w11_max_MHz": 0.5779334105301189,
+        "suppression_vs_static_dimer": 25.122888024187624
+      },
+      {
+        "T_MHz": 16.0,
+        "Tc_MHz": 138.5640646055102,
+        "dimer_w11_max_MHz": 0.04016912276578067,
+        "dimer_w11_min_MHz": 0.03288028866492909,
+        "gc_rel_err": 3.1430045483783508e-06,
+        "mean_gc_MHz": 243.8422336003419,
+        "nu_c_max_GHz": 3.8848851079647857,
+        "nu_c_mean_GHz": 3.8284863547717434,
+        "nu_c_min_GHz": 3.790512162505804,
+        "paper_fig4a_inset_gc_MHz": 243.843,
+        "static_dimer_w11_max_MHz": 1.0141846323697805,
+        "suppression_vs_static_dimer": 25.247866085682748
+      },
+      {
+        "T_MHz": 20.0,
+        "Tc_MHz": 154.91933384829667,
+        "dimer_w11_max_MHz": 0.06165388895158254,
+        "dimer_w11_min_MHz": 0.05065287034761428,
+        "gc_rel_err": 3.2166755875960046e-05,
+        "mean_gc_MHz": 272.8602226894909,
+        "nu_c_max_GHz": 3.891501568811664,
+        "nu_c_mean_GHz": 3.8353836806459505,
+        "nu_c_min_GHz": 3.7976888160172853,
+        "paper_fig4a_inset_gc_MHz": 272.869,
+        "static_dimer_w11_max_MHz": 1.5591182402944193,
+        "suppression_vs_static_dimer": 25.288238370799473
+      }
+    ],
+    "ladder_18site_sweep": [
+      {
+        "T_MHz": 2.0,
+        "Tc_MHz": 48.989794855663554,
+        "chi_pair": 20,
+        "chi_single": 16,
+        "eq21_max_std_MHz": 0.19669540000683006,
+        "eq21_median_std_MHz": 0.02222829745151118,
+        "ipr_abs_err": 0.002034417161530633,
+        "ipr_oa16": 0.9537555828384694,
+        "nn_max_abs_err_MHz": 3.84084748612833e-07,
+        "nn_max_rel_err": 0.0005801884420133428,
+        "nn_min_rel_err": 0.0007228534859671498,
+        "oa16_max_std_MHz": 3.3957656158499736,
+        "oa16_median_std_MHz": 0.17832224496736254,
+        "paper_fig3_nn_max_MHz": 0.000662,
+        "paper_fig3_nn_median_MHz": 0.000558,
+        "paper_fig3_nn_min_MHz": 0.000532,
+        "paper_fig4a_ipr": 0.95579,
+        "suppression_vs_static_ladder": 24.49161384068549,
+        "wall_s": 158.25,
+        "zeta_nn_max_MHz": 0.0006623840847486129,
+        "zeta_nn_median_MHz": 0.0005585141711894615,
+        "zeta_nn_min_MHz": 0.0005316154419454655,
+        "zeta_nn_per_edge_MHz": {
+          "q1-q2": 0.0006020054171274047,
+          "q1-q5": 0.000636412529397834,
+          "q2-q3": 0.0005353522385953546,
+          "q2-q6": 0.0005316154419454655,
+          "q3-q4": 0.0005424433764944503,
+          "q3-q7": 0.0005493370563436351,
+          "q4-q8": 0.0006581383671933061,
+          "q5-q6": 0.0005676912860352878,
+          "q6-q7": 0.000545608938529174,
+          "q7-q8": 0.0006623840847486129
+        }
+      },
+      {
+        "T_MHz": 4.0,
+        "Tc_MHz": 69.2820323027551,
+        "chi_pair": 20,
+        "chi_single": 16,
+        "eq21_max_std_MHz": 0.5846439464625858,
+        "eq21_median_std_MHz": 0.032676394842170366,
+        "ipr_abs_err": 0.0018869087075977786,
+        "ipr_oa16": 0.9123830912924022,
+        "nn_max_abs_err_MHz": 4.58595828647327e-07,
+        "nn_max_rel_err": 0.00017611206937301343,
+        "nn_min_rel_err": 0.0034982666942506672,
+        "oa16_max_std_MHz": 10.352396050224394,
+        "oa16_median_std_MHz": 0.7918512982400163,
+        "paper_fig3_nn_max_MHz": 0.002604,
+        "paper_fig3_nn_median_MHz": 0.002207,
+        "paper_fig3_nn_min_MHz": 0.002066,
+        "paper_fig4a_ipr": 0.91427,
+        "wall_s": 164.41,
+        "zeta_nn_max_MHz": 0.0026044585958286473,
+        "zeta_nn_median_MHz": 0.0022086579092696693,
+        "zeta_nn_min_MHz": 0.0020587725810096782,
+        "zeta_nn_per_edge_MHz": {
+          "q1-q2": 0.00236855427885891,
+          "q1-q5": 0.0025084529739318254,
+          "q2-q3": 0.002128328555545296,
+          "q2-q6": 0.0020587725810096782,
+          "q3-q4": 0.002134475984999669,
+          "q3-q7": 0.002184472278771339,
+          "q4-q8": 0.0025921907548633397,
+          "q5-q6": 0.0022328435397679994,
+          "q6-q7": 0.002115162699140201,
+          "q7-q8": 0.0026044585958286473
+        }
+      },
+      {
+        "T_MHz": 6.0,
+        "Tc_MHz": 84.8528137423857,
+        "chi_pair": 22,
+        "chi_single": 18,
+        "eq21_max_std_MHz": 0.8220698364609109,
+        "eq21_median_std_MHz": 0.04055884761827379,
+        "ipr_abs_err": 0.002686154150676745,
+        "ipr_oa16": 0.8715038458493233,
+        "nn_max_abs_err_MHz": 4.7551313087871444e-07,
+        "nn_max_rel_err": 8.245415829351733e-05,
+        "nn_min_rel_err": 0.006189298738277374,
+        "oa16_max_std_MHz": 43.37388079255751,
+        "oa16_median_std_MHz": 10.189921147693475,
+        "paper_fig3_nn_max_MHz": 0.005767,
+        "paper_fig3_nn_median_MHz": 0.004932,
+        "paper_fig3_nn_min_MHz": 0.004461,
+        "paper_fig4a_ipr": 0.87419,
+        "wall_s": 199.98,
+        "zeta_nn_max_MHz": 0.005767475513130879,
+        "zeta_nn_median_MHz": 0.004941001323045466,
+        "zeta_nn_min_MHz": 0.004433389538328544,
+        "zeta_nn_per_edge_MHz": {
+          "q1-q2": 0.0052452051703798935,
+          "q1-q5": 0.005562880878341378,
+          "q2-q3": 0.00482322003332418,
+          "q2-q6": 0.004433389538328544,
+          "q3-q4": 0.00471732125491113,
+          "q3-q7": 0.004948475748679446,
+          "q4-q8": 0.005744957144183591,
+          "q5-q6": 0.004933526897411486,
+          "q6-q7": 0.004555558112918565,
+          "q7-q8": 0.005767475513130879
+        }
+      },
+      {
+        "T_MHz": 10.0,
+        "Tc_MHz": 109.54451150103323,
+        "chi_pair": 26,
+        "chi_single": 20,
+        "eq21_max_std_MHz": 0.7943121872190317,
+        "eq21_median_std_MHz": 0.08104478422061698,
+        "ipr_abs_err": null,
+        "ipr_oa16": null,
+        "nn_max_abs_err_MHz": 4.119719054951343e-06,
+        "nn_max_rel_err": 0.0002645933882435031,
+        "nn_min_rel_err": 0.017520639660520997,
+        "oa16_max_std_MHz": null,
+        "oa16_median_std_MHz": null,
+        "paper_fig3_nn_max_MHz": 0.01557,
+        "paper_fig3_nn_median_MHz": 0.01412,
+        "paper_fig3_nn_min_MHz": 0.010746,
+        "paper_fig4a_ipr": 0.78833,
+        "suppression_vs_static_ladder": 26.641446397927915,
+        "wall_s": 70.81,
+        "zeta_nn_max_MHz": 0.015574119719054952,
+        "zeta_nn_median_MHz": 0.014229541476531299,
+        "zeta_nn_min_MHz": 0.010557723206208042,
+        "zeta_nn_per_edge_MHz": {
+          "q1-q2": 0.01413902838795153,
+          "q1-q5": 0.015021747180012784,
+          "q2-q3": 0.014320054565111068,
+          "q2-q6": 0.010557723206208042,
+          "q3-q4": 0.012315735185754878,
+          "q3-q7": 0.014661248567939683,
+          "q4-q8": 0.015497928698895297,
+          "q5-q6": 0.01293138472088437,
+          "q6-q7": 0.010854742081480712,
+          "q7-q8": 0.015574119719054952
+        }
+      }
+    ],
+    "parameters": {
+      "EC_c_GHz": 0.15,
+      "EC_q_GHz": 0.2,
+      "Tc2_over_T_GHz": 1.2,
+      "d_local": 6,
+      "hilbert_dim_18site": 101559956668416,
+      "sign_s": -1
+    }
+  },
+  "wall_s": 1221.78
+}

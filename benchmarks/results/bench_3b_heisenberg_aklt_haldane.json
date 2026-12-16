@@ -1,0 +1,34 @@
+{
+  "aklt": {
+    "chi2_S_mid": 0.6931471649749396,
+    "chi2_energy_err": 5.3290705182007514e-14,
+    "deg4_max_err": 4.263256414560601e-14,
+    "e0_err": 4.796163466380676e-14,
+    "e0_exact": -10.0,
+    "ln2": 0.6931471805599453,
+    "uncompressed_S_mid": 0.6931471649749396
+  },
+  "benchmark": "bench_3b_heisenberg_aklt_haldane",
+  "haldane": {
+    "e_bulk_dmrg": -1.4014840389330858,
+    "e_bulk_rel_err": 6.657841299104316e-10,
+    "e_bulk_white_huse": -1.401484038,
+    "gap_L40_qea": 0.437764864994343,
+    "gap_L64_qea": 0.4232560303468733,
+    "gap_extrap": 0.41395549531644404,
+    "gap_rel_err": 0.008468747973116855,
+    "gap_white_huse": 0.41047925,
+    "qea_L64_std": 7.769373421111206e-05
+  },
+  "omp_threads": "2",
+  "passed": true,
+  "spin_half": {
+    "bethe_rel_err": 6.414129641168947e-05,
+    "e_bulk_bethe": -0.4431471805599453,
+    "e_bulk_dmrg": -0.443118756525283,
+    "ed_err_L10": 2.6645352591003757e-15,
+    "gs96_std": 7.965892626862177e-05
+  },
+  "timestamp_utc": "2026-12-16T09:14:25Z",
+  "wall_s": 859.83
+}

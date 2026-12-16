@@ -1,0 +1,115 @@
+/* Custom styling for CirTeN documentation (light + dark mode aware). */
+
+/* Let sphinxawesome_theme's card container control code block background,
+   while preserving colorful Pygments syntax tokens (especially comments). */
+.highlight {
+  background: transparent;
+}
+
+/* Ensure manual `.dark` toggle in sphinxawesome_theme gets readable dark syntax colors
+   even when OS prefers-color-scheme is light. */
+.dark .highlight .c,
+.dark .highlight .ch,
+.dark .highlight .cm,
+.dark .highlight .cpf,
+.dark .highlight .c1,
+.dark .highlight .cs {
+  color: #8b949e;
+  font-style: italic;
+}
+.dark .highlight .k,
+.dark .highlight .kc,
+.dark .highlight .kd,
+.dark .highlight .kn,
+.dark .highlight .kp,
+.dark .highlight .kr,
+.dark .highlight .kt,
+.dark .highlight .ow {
+  color: #ff7b72;
+}
+.dark .highlight .s,
+.dark .highlight .sa,
+.dark .highlight .sb,
+.dark .highlight .sc,
+.dark .highlight .dl,
+.dark .highlight .sd,
+.dark .highlight .s2,
+.dark .highlight .se,
+.dark .highlight .sh,
+.dark .highlight .si,
+.dark .highlight .sx,
+.dark .highlight .sr,
+.dark .highlight .s1,
+.dark .highlight .ss {
+  color: #a5d6ff;
+}
+.dark .highlight .m,
+.dark .highlight .mb,
+.dark .highlight .mf,
+.dark .highlight .mh,
+.dark .highlight .mi,
+.dark .highlight .il,
+.dark .highlight .mo {
+  color: #79c0ff;
+}
+.dark .highlight .nf,
+.dark .highlight .fm,
+.dark .highlight .nc {
+  color: #d2a8ff;
+}
+.dark .highlight .nb,
+.dark .highlight .bp {
+  color: #ffa657;
+}
+.dark .highlight .o,
+.dark .highlight .p {
+  color: #c9d1d9;
+}
+
+/* Collapsible appendix block for benchmark model & solver parameters. */
+details.cirten-params {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 0.5rem;
+  background-color: var(--color-muted, rgba(148, 163, 184, 0.08));
+}
+
+details.cirten-params > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  user-select: none;
+}
+
+details.cirten-params > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.cirten-params > summary::before {
+  content: "\25B8";
+  display: inline-block;
+  font-size: 0.85em;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+details.cirten-params[open] > summary {
+  margin-bottom: 0.75rem;
+}
+
+details.cirten-params[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+/* Keep light-ink circuitikz and plot SVGs crisp when dark mode is enabled. */
+.dark figure img,
+.dark img[src$=".svg"],
+.dark img[src^="data:image/svg"] {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}

@@ -1,0 +1,18 @@
+{
+  "benchmark": "bench_4a_cluster_repetition",
+  "cluster_L10_deg4_err": 1.1546319456101628e-14,
+  "cluster_L10_ed_err": 7.993605777301127e-15,
+  "cluster_L20_S_mid": 0.6931471805599453,
+  "cluster_L20_e0_err": 7.105427357601002e-15,
+  "cluster_L20_hz025_gap_err": 7.993605777301127e-15,
+  "cluster_L20_hz025_gap_exact": 2.0615528128088303,
+  "cluster_L20_hz025_gap_qea": 2.0615528128088223,
+  "cluster_L20_string_order": 1.0,
+  "cluster_L8_hz025_ed_err": 1.7763568394002505e-15,
+  "omp_threads": "1",
+  "passed": true,
+  "repetition_L16_deg2_err": 1.2434497875801753e-14,
+  "repetition_L8_hx02_ed_err": 5.329070518200751e-15,
+  "timestamp_utc": "2026-12-16T09:01:22Z",
+  "wall_s": 3.88
+}

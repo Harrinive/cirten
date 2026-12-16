@@ -1,0 +1,1003 @@
+{
+  "arch": "x86_64",
+  "array_11site_chi_sweep_d1": [
+    {
+      "chi_per_state": 6,
+      "delta_g_nexc2_MHz": 0.015519362796645453,
+      "delta_g_nexc2_kHz": 15.519362796645453,
+      "delta_zeta_nexc2_MHz": 0.00030692094094442873,
+      "delta_zeta_nexc2_kHz": 0.30692094094442873,
+      "e_4res_GHz": [
+        10.383548042365119,
+        10.38768216898465,
+        10.38875763125548,
+        10.392905806308484
+      ],
+      "g_nexc0_MHz": 2.0825337911007935,
+      "g_nexc2_MHz": 2.067014428304148,
+      "max_var_GHz2": 4.125206984895158e-06,
+      "zeta_nexc0_MHz": -0.09812669774761795,
+      "zeta_nexc2_MHz": -0.09781977680667353
+    },
+    {
+      "chi_per_state": 8,
+      "delta_g_nexc2_MHz": 0.015519478453906999,
+      "delta_g_nexc2_kHz": 15.519478453906999,
+      "delta_zeta_nexc2_MHz": 0.00030518712074590476,
+      "delta_zeta_nexc2_kHz": 0.30518712074590476,
+      "e_4res_GHz": [
+        10.383548042365096,
+        10.387682168984629,
+        10.388757631255473,
+        10.392905806308466
+      ],
+      "g_nexc0_MHz": 2.082533791098573,
+      "g_nexc2_MHz": 2.067014312644666,
+      "max_var_GHz2": 8.88333318016521e-09,
+      "zeta_nexc0_MHz": -0.09829571929637504,
+      "zeta_nexc2_MHz": -0.09799053217562914
+    },
+    {
+      "chi_per_state": 12,
+      "delta_g_nexc2_MHz": 0.015519478212322468,
+      "delta_g_nexc2_kHz": 15.519478212322468,
+      "delta_zeta_nexc2_MHz": 0.00030482823449185653,
+      "delta_zeta_nexc2_kHz": 0.30482823449185653,
+      "e_4res_GHz": [
+        10.383548042365108,
+        10.387682168984643,
+        10.388757631255478,
+        10.392905806308468
+      ],
+      "g_nexc0_MHz": 2.082533791097685,
+      "g_nexc2_MHz": 2.0670143128853624,
+      "max_var_GHz2": 6.144773578853346e-11,
+      "zeta_nexc0_MHz": -0.09829593537242098,
+      "zeta_nexc2_MHz": -0.09799110713792913
+    },
+    {
+      "chi_per_state": 16,
+      "delta_g_nexc2_MHz": 0.015519478221204253,
+      "delta_g_nexc2_kHz": 15.519478221204253,
+      "delta_zeta_nexc2_MHz": 0.00030491848585379594,
+      "delta_zeta_nexc2_kHz": 0.30491848585379594,
+      "e_4res_GHz": [
+        10.383548042365108,
+        10.387682168984643,
+        10.388757631255478,
+        10.392905806308468
+      ],
+      "g_nexc0_MHz": 2.082533791097685,
+      "g_nexc2_MHz": 2.0670143128764806,
+      "max_var_GHz2": 1.5802470443304628e-11,
+      "zeta_nexc0_MHz": -0.09829593536709191,
+      "zeta_nexc2_MHz": -0.09799101688123812
+    }
+  ],
+  "array_11site_d1_chi12": {
+    "chi_per_state": 12,
+    "delta_g_nexc2_MHz": 0.015519478212322468,
+    "delta_g_nexc2_kHz": 15.519478212322468,
+    "delta_zeta_nexc2_MHz": 0.00030482823449185653,
+    "delta_zeta_nexc2_kHz": 0.30482823449185653,
+    "e_4res_GHz": [
+      10.383548042365108,
+      10.387682168984643,
+      10.388757631255478,
+      10.392905806308468
+    ],
+    "g_nexc0_MHz": 2.082533791097685,
+    "g_nexc2_MHz": 2.0670143128853624,
+    "max_var_GHz2": 6.144773578853346e-11,
+    "zeta_nexc0_MHz": -0.09829593537242098,
+    "zeta_nexc2_MHz": -0.09799110713792913
+  },
+  "array_11site_d1_chi16": {
+    "chi_per_state": 16,
+    "delta_g_nexc2_MHz": 0.015519478221204253,
+    "delta_g_nexc2_kHz": 15.519478221204253,
+    "delta_zeta_nexc2_MHz": 0.00030491848585379594,
+    "delta_zeta_nexc2_kHz": 0.30491848585379594,
+    "distance": 1,
+    "e_4res_GHz": [
+      10.383548042365108,
+      10.387682168984643,
+      10.388757631255478,
+      10.392905806308468
+    ],
+    "g_nexc0_MHz": 2.082533791097685,
+    "g_nexc2_MHz": 2.0670143128764806,
+    "max_var_GHz2": 1.5802470443304628e-11,
+    "target_pair": [
+      2,
+      3
+    ],
+    "zeta_nexc0_MHz": -0.09829593536709191,
+    "zeta_nexc2_MHz": -0.09799101688123812
+  },
+  "array_11site_d2_chi16": {
+    "chi_per_state": 16,
+    "delta_g_nexc2_MHz": 1.96526439566469e-06,
+    "delta_g_nexc2_kHz": 0.00196526439566469,
+    "delta_zeta_nexc2_MHz": 4.433082113203257e-08,
+    "delta_zeta_nexc2_kHz": 4.433082113203257e-05,
+    "distance": 2,
+    "e_4res_GHz": [
+      10.383043952047661,
+      10.387217504219882,
+      10.388981298616285,
+      10.393154847376007
+    ],
+    "g_nexc0_MHz": 2.0867742627412866,
+    "g_nexc2_MHz": 2.0867762280056823,
+    "max_var_GHz2": 2.1827872842550278e-11,
+    "target_pair": [
+      3,
+      4
+    ],
+    "zeta_nexc0_MHz": -0.10694780139359084,
+    "zeta_nexc2_MHz": -0.10694775706276971
+  },
+  "array_11site_d3_chi16": {
+    "chi_per_state": 16,
+    "delta_g_nexc2_MHz": 6.661338147750939e-12,
+    "delta_g_nexc2_kHz": 6.661338147750939e-09,
+    "delta_zeta_nexc2_MHz": 7.77424999376386e-11,
+    "delta_zeta_nexc2_kHz": 7.77424999376386e-08,
+    "distance": 3,
+    "e_4res_GHz": [
+      10.384186295403186,
+      10.389716757983258,
+      10.390123731777077,
+      10.395654194357272
+    ],
+    "g_nexc0_MHz": 2.765231290066783,
+    "g_nexc2_MHz": 2.7652312900734444,
+    "max_var_GHz2": 1.2789769243681803e-13,
+    "target_pair": [
+      4,
+      5
+    ],
+    "zeta_nexc0_MHz": -0.1077597271304234,
+    "zeta_nexc2_MHz": -0.10775972705268089
+  },
+  "benchmark": "bench_2d_gonzalez2025_mtdmrgx",
+  "chi_convergence": {
+    "chi_per_state_values": [
+      6,
+      8,
+      12,
+      16
+    ],
+    "delta_dg_12_vs_16_kHz": 8.881784197001252e-09,
+    "delta_dz_12_vs_16_kHz": 9.025136193940853e-05,
+    "delta_g0_12_vs_16_MHz": 0.0,
+    "delta_zeta0_12_vs_16_MHz": 5.329070518200751e-12,
+    "max_var_monotonic_decreasing": true
+  },
+  "detuning_sweep_11site": {
+    "chi_per_state": 12,
+    "d1": [
+      {
+        "delta_g_nexc2_kHz": 3.7555296037439234,
+        "delta_zeta_nexc2_kHz": 0.49198746254752734,
+        "detuning_MHz": -280.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.087881487320864,
+        "g_nexc2_MHz": 2.091637016924608,
+        "max_var_GHz2": 2.1032064978498966e-12,
+        "zeta_nexc0_MHz": -0.10691711428756356,
+        "zeta_nexc2_MHz": -0.10642512682501604
+      },
+      {
+        "delta_g_nexc2_kHz": 78.39546960441979,
+        "delta_zeta_nexc2_kHz": 10.679363609934246,
+        "detuning_MHz": -240.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.0880158785581138,
+        "g_nexc2_MHz": 2.1664113481625336,
+        "max_var_GHz2": 1.1027623258996755e-11,
+        "zeta_nexc0_MHz": -0.10690065828772385,
+        "zeta_nexc2_MHz": -0.09622129467778961
+      },
+      {
+        "delta_g_nexc2_kHz": 74.39342801074389,
+        "delta_zeta_nexc2_kHz": 4.075007017844724,
+        "detuning_MHz": -180.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.0883353585938735,
+        "g_nexc2_MHz": 2.1627287866046174,
+        "max_var_GHz2": 2.1884716261411086e-11,
+        "zeta_nexc0_MHz": -0.10685202186187012,
+        "zeta_nexc2_MHz": -0.11092702887971484
+      },
+      {
+        "delta_g_nexc2_kHz": 20.48320277836524,
+        "delta_zeta_nexc2_kHz": 0.15359310036149043,
+        "detuning_MHz": -100.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.0894129371420433,
+        "g_nexc2_MHz": 2.1098961399204086,
+        "max_var_GHz2": 1.0874146028072573e-10,
+        "zeta_nexc0_MHz": -0.1066003289770124,
+        "zeta_nexc2_MHz": -0.10675392207737389
+      },
+      {
+        "delta_g_nexc2_kHz": 22.837960433896853,
+        "delta_zeta_nexc2_kHz": 0.008978664622558141,
+        "detuning_MHz": -40.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.0936363344210562,
+        "g_nexc2_MHz": 2.116474294854953,
+        "max_var_GHz2": 6.684786058031023e-11,
+        "zeta_nexc0_MHz": -0.10469244138958632,
+        "zeta_nexc2_MHz": -0.10468346272496376
+      },
+      {
+        "delta_g_nexc2_kHz": 40.03513568529016,
+        "delta_zeta_nexc2_kHz": 0.32175603697105065,
+        "detuning_MHz": -15.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.1082729781611853,
+        "g_nexc2_MHz": 2.1483081138464755,
+        "max_var_GHz2": 1.0254552762489766e-10,
+        "zeta_nexc0_MHz": -0.09178776059921412,
+        "zeta_nexc2_MHz": -0.09210951663618516
+      },
+      {
+        "delta_g_nexc2_kHz": 22.688106333657032,
+        "delta_zeta_nexc2_kHz": 0.45703621038076236,
+        "detuning_MHz": 15.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.0837038149674747,
+        "g_nexc2_MHz": 2.0610157086338177,
+        "max_var_GHz2": 3.7118752516107634e-11,
+        "zeta_nexc0_MHz": -0.09242719809305147,
+        "zeta_nexc2_MHz": -0.09197016188267071
+      },
+      {
+        "delta_g_nexc2_kHz": 3.4941889741624266,
+        "delta_zeta_nexc2_kHz": 0.2218950838489553,
+        "detuning_MHz": 40.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.083329050507121,
+        "g_nexc2_MHz": 2.0798348615329587,
+        "max_var_GHz2": 4.5645265345228836e-11,
+        "zeta_nexc0_MHz": -0.10465240909794671,
+        "zeta_nexc2_MHz": -0.10443051401409775
+      },
+      {
+        "delta_g_nexc2_kHz": 6.36534548004164,
+        "delta_zeta_nexc2_kHz": 0.5088205960049677,
+        "detuning_MHz": 100.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.0852493252432325,
+        "g_nexc2_MHz": 2.091614670723274,
+        "max_var_GHz2": 1.1999645721516572e-10,
+        "zeta_nexc0_MHz": -0.1065778639223339,
+        "zeta_nexc2_MHz": -0.10606904332632894
+      },
+      {
+        "delta_g_nexc2_kHz": 47.93923490309382,
+        "delta_zeta_nexc2_kHz": 5.327652382442621,
+        "detuning_MHz": 180.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.086020038765124,
+        "g_nexc2_MHz": 2.133959273668218,
+        "max_var_GHz2": 3.050843133678427e-09,
+        "zeta_nexc0_MHz": -0.10683916201255708,
+        "zeta_nexc2_MHz": -0.10151150963011446
+      },
+      {
+        "delta_g_nexc2_kHz": 62.33768732721856,
+        "delta_zeta_nexc2_kHz": 12.257154096451638,
+        "detuning_MHz": 240.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.0862794806961737,
+        "g_nexc2_MHz": 2.1486171680233923,
+        "max_var_GHz2": 2.868432602554094e-09,
+        "zeta_nexc0_MHz": -0.10689095069280671,
+        "zeta_nexc2_MHz": -0.09463379659635507
+      },
+      {
+        "delta_g_nexc2_kHz": 5.236787683937649,
+        "delta_zeta_nexc2_kHz": 1.8196841865634332,
+        "detuning_MHz": 280.0,
+        "distance": 1,
+        "g_nexc0_MHz": 2.086393379615803,
+        "g_nexc2_MHz": 2.0916301672997406,
+        "max_var_GHz2": 1.1536371857800987e-09,
+        "zeta_nexc0_MHz": -0.10690876989028798,
+        "zeta_nexc2_MHz": -0.10508908570372455
+      }
+    ],
+    "d1_peak_delta_g_kHz": 78.39546960441979,
+    "d1_peak_delta_zeta_kHz": 12.257154096451638,
+    "d2": [
+      {
+        "delta_g_nexc2_kHz": 0.000526104049214382,
+        "delta_zeta_nexc2_kHz": 2.9635811166217607e-05,
+        "detuning_MHz": -280.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.0867812414153697,
+        "g_nexc2_MHz": 2.0867807153113205,
+        "max_var_GHz2": 1.7053025658242404e-13,
+        "zeta_nexc0_MHz": -0.10694899123194282,
+        "zeta_nexc2_MHz": -0.10694896159613165
+      },
+      {
+        "delta_g_nexc2_kHz": 0.004707154221961218,
+        "delta_zeta_nexc2_kHz": 0.0008179197215352207,
+        "detuning_MHz": -240.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.0867812408575936,
+        "g_nexc2_MHz": 2.0867765337033717,
+        "max_var_GHz2": 1.1368683772161603e-13,
+        "zeta_nexc0_MHz": -0.10694899033735286,
+        "zeta_nexc2_MHz": -0.10694817241763133
+      },
+      {
+        "delta_g_nexc2_kHz": 0.002610718308204696,
+        "delta_zeta_nexc2_kHz": 0.0002870627138773507,
+        "detuning_MHz": -180.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.086781233143764,
+        "g_nexc2_MHz": 2.086778622425456,
+        "max_var_GHz2": 3.410605131648481e-13,
+        "zeta_nexc0_MHz": -0.10694898709939088,
+        "zeta_nexc2_MHz": -0.10694927416210476
+      },
+      {
+        "delta_g_nexc2_kHz": 0.000778025643910496,
+        "delta_zeta_nexc2_kHz": 7.6067277476887796e-06,
+        "detuning_MHz": -100.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.086781148073591,
+        "g_nexc2_MHz": 2.086780370047947,
+        "max_var_GHz2": 2.8421709430404007e-13,
+        "zeta_nexc0_MHz": -0.10694896577553153,
+        "zeta_nexc2_MHz": -0.10694897338225928
+      },
+      {
+        "delta_g_nexc2_kHz": 0.0012657586090369932,
+        "delta_zeta_nexc2_kHz": 5.038659593725736e-06,
+        "detuning_MHz": -40.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.0867801718655876,
+        "g_nexc2_MHz": 2.0867789061069786,
+        "max_var_GHz2": 3.410605131648481e-13,
+        "zeta_nexc0_MHz": -0.10694876849994939,
+        "zeta_nexc2_MHz": -0.10694876346128979
+      },
+      {
+        "delta_g_nexc2_kHz": 0.0029748705721033275,
+        "delta_zeta_nexc2_kHz": 5.208879161333613e-05,
+        "detuning_MHz": -15.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.0867709495946407,
+        "g_nexc2_MHz": 2.0867679747240686,
+        "max_var_GHz2": 3.410605131648481e-13,
+        "zeta_nexc0_MHz": -0.1069469728005451,
+        "zeta_nexc2_MHz": -0.10694702488933672
+      },
+      {
+        "delta_g_nexc2_kHz": 0.0026875675018800393,
+        "delta_zeta_nexc2_kHz": 7.292945674447493e-05,
+        "detuning_MHz": 15.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.0867688968539966,
+        "g_nexc2_MHz": 2.0867715844214985,
+        "max_var_GHz2": 5.115907697472721e-13,
+        "zeta_nexc0_MHz": -0.10694683535674138,
+        "zeta_nexc2_MHz": -0.10694676242728463
+      },
+      {
+        "delta_g_nexc2_kHz": 0.0008919784910688122,
+        "delta_zeta_nexc2_kHz": 2.7168083754913752e-05,
+        "detuning_MHz": 40.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.0867793097107956,
+        "g_nexc2_MHz": 2.0867802016892867,
+        "max_var_GHz2": 2.1600499167107046e-12,
+        "zeta_nexc0_MHz": -0.10694868221298656,
+        "zeta_nexc2_MHz": -0.10694865504490281
+      },
+      {
+        "delta_g_nexc2_kHz": 0.00015569590061659255,
+        "delta_zeta_nexc2_kHz": 5.5611815499845285e-05,
+        "detuning_MHz": 100.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.0867808066586946,
+        "g_nexc2_MHz": 2.086780962354595,
+        "max_var_GHz2": 9.663381206337363e-13,
+        "zeta_nexc0_MHz": -0.1069489312251707,
+        "zeta_nexc2_MHz": -0.1069488756133552
+      },
+      {
+        "delta_g_nexc2_kHz": 0.0027185769191362397,
+        "delta_zeta_nexc2_kHz": 0.0005931145062934573,
+        "detuning_MHz": 180.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.0867810438267576,
+        "g_nexc2_MHz": 2.0867783252498384,
+        "max_var_GHz2": 7.048583938740194e-12,
+        "zeta_nexc0_MHz": -0.1069489678804979,
+        "zeta_nexc2_MHz": -0.10694837476599162
+      },
+      {
+        "delta_g_nexc2_kHz": 0.01075550581930429,
+        "delta_zeta_nexc2_kHz": 0.0018520094303628443,
+        "detuning_MHz": 240.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.0867810989573243,
+        "g_nexc2_MHz": 2.086770343451505,
+        "max_var_GHz2": 5.968558980384842e-11,
+        "zeta_nexc0_MHz": -0.10694897596618802,
+        "zeta_nexc2_MHz": -0.10694712395675765
+      },
+      {
+        "delta_g_nexc2_kHz": 0.002098267781747154,
+        "delta_zeta_nexc2_kHz": 0.00035563940681271333,
+        "detuning_MHz": 280.0,
+        "distance": 2,
+        "g_nexc0_MHz": 2.086781119822856,
+        "g_nexc2_MHz": 2.086779021555074,
+        "max_var_GHz2": 6.87805368215777e-12,
+        "zeta_nexc0_MHz": -0.10694897891416755,
+        "zeta_nexc2_MHz": -0.10694862327476073
+      }
+    ],
+    "d2_peak_delta_g_kHz": 0.01075550581930429,
+    "d2_peak_delta_zeta_kHz": 0.0018520094303628443,
+    "d2_strictly_below_d1_all_points": true,
+    "max_var_GHz2": 3.050843133678427e-09,
+    "resonance_peaks_resolved": true
+  },
+  "detuning_sweep_7site_ed_check": {
+    "max_delta_g_err_kHz": 7.105427357601002e-09,
+    "max_delta_zeta_err_kHz": 2.5934593006482487e-07,
+    "max_e_4res_err_GHz": 2.1316282072803006e-14,
+    "max_var_GHz2": 1.574562702444382e-11,
+    "points": [
+      {
+        "delta_g_ed_kHz": 179.80988037935575,
+        "delta_g_err_kHz": 5.329070518200751e-09,
+        "delta_g_mtdmrgx_kHz": 179.80988037402668,
+        "delta_zeta_ed_kHz": 1.3942931178633629,
+        "delta_zeta_err_kHz": 6.750069259098268e-08,
+        "delta_zeta_mtdmrgx_kHz": 1.3942930503626703,
+        "detuning_MHz": -280.0,
+        "e_4res_ed_GHz": [
+          10.090175334694976,
+          10.094062031733325,
+          10.095932154246398,
+          10.09946922908699
+        ],
+        "e_4res_max_err_GHz": 5.329070518200751e-15,
+        "e_4res_mtdmrgx_GHz": [
+          10.090175334694973,
+          10.09406203173332,
+          10.095932154246398,
+          10.099469229086994
+        ],
+        "g0_ed_MHz": 2.7013989865296573,
+        "g0_err_MHz": 4.440892098500626e-12,
+        "g0_mtdmrgx_MHz": 2.7013989865252164,
+        "max_var_GHz2": 1.2789769243681803e-13,
+        "zeta0_ed_MHz": 0.47576250385582447,
+        "zeta0_err_MHz": 5.3289872514739045e-11,
+        "zeta0_mtdmrgx_MHz": 0.47576250390911434
+      },
+      {
+        "delta_g_ed_kHz": 487.1327513660262,
+        "delta_g_err_kHz": 1.3322392078407574e-09,
+        "delta_g_mtdmrgx_kHz": 487.13275136469395,
+        "delta_zeta_ed_kHz": 14.270910034962572,
+        "delta_zeta_err_kHz": 6.927358064956479e-08,
+        "delta_zeta_mtdmrgx_kHz": 14.270909965688992,
+        "detuning_MHz": -240.0,
+        "e_4res_ed_GHz": [
+          10.129145199215824,
+          10.13376824217494,
+          10.13550474248845,
+          10.139164477636582
+        ],
+        "e_4res_max_err_GHz": 1.4210854715202004e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.129145199215818,
+          10.133768242174954,
+          10.135504742488452,
+          10.139164477636575
+        ],
+        "g0_ed_MHz": 2.6976330058925413,
+        "g0_err_MHz": 2.220446049250313e-12,
+        "g0_mtdmrgx_MHz": 2.6976330058947617,
+        "max_var_GHz2": 5.684341886080802e-14,
+        "zeta0_ed_MHz": 0.475732244054573,
+        "zeta0_err_MHz": 1.7759238524206467e-11,
+        "zeta0_mtdmrgx_MHz": 0.4757322440723322
+      },
+      {
+        "delta_g_ed_kHz": 407.0270762706052,
+        "delta_g_err_kHz": 8.881215762812644e-10,
+        "delta_g_mtdmrgx_kHz": 407.02707627149334,
+        "delta_zeta_ed_kHz": 0.057414233399239595,
+        "delta_zeta_err_kHz": 2.2737237440062508e-07,
+        "delta_zeta_mtdmrgx_kHz": 0.057414006026865194,
+        "detuning_MHz": -180.0,
+        "e_4res_ed_GHz": [
+          10.190922142506807,
+          10.193386729887623,
+          10.195491570500955,
+          10.198754928410208
+        ],
+        "e_4res_max_err_GHz": 1.0658141036401503e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.190922142506812,
+          10.193386729887626,
+          10.195491570500966,
+          10.198754928410214
+        ],
+        "g0_ed_MHz": 2.6888358204897322,
+        "g0_err_MHz": 5.329070518200751e-12,
+        "g0_mtdmrgx_MHz": 2.688835820484403,
+        "max_var_GHz2": 4.547473508864641e-12,
+        "zeta0_ed_MHz": 0.4756394907409994,
+        "zeta0_err_MHz": 3.554045946430051e-12,
+        "zeta0_mtdmrgx_MHz": 0.4756394907374454
+      },
+      {
+        "delta_g_ed_kHz": 163.30521066754144,
+        "delta_g_err_kHz": 8.881784197001252e-10,
+        "delta_g_mtdmrgx_kHz": 163.30521066842962,
+        "delta_zeta_ed_kHz": 0.23568269661138758,
+        "delta_zeta_err_kHz": 1.4213890481284963e-08,
+        "delta_zeta_mtdmrgx_kHz": 0.23568271082527806,
+        "detuning_MHz": -100.0,
+        "e_4res_ed_GHz": [
+          10.269232293878261,
+          10.273024823016602,
+          10.274251923631384,
+          10.278323564895121
+        ],
+        "e_4res_max_err_GHz": 8.881784197001252e-15,
+        "e_4res_mtdmrgx_GHz": [
+          10.269232293878263,
+          10.273024823016607,
+          10.27425192363138,
+          10.278323564895112
+        ],
+        "g0_ed_MHz": 2.6606096628447595,
+        "g0_err_MHz": 2.6645352591003757e-12,
+        "g0_mtdmrgx_MHz": 2.660609662847424,
+        "max_var_GHz2": 2.2737367544323206e-13,
+        "zeta0_ed_MHz": 0.4751355749766624,
+        "zeta0_err_MHz": 3.0531133177191805e-15,
+        "zeta0_mtdmrgx_MHz": 0.47513557497665937
+      },
+      {
+        "delta_g_ed_kHz": 129.10067994331698,
+        "delta_g_err_kHz": 4.440892098500626e-09,
+        "delta_g_mtdmrgx_kHz": 129.10067994775787,
+        "delta_zeta_ed_kHz": 0.056109303082658296,
+        "delta_zeta_err_kHz": 3.5544484022764777e-09,
+        "delta_zeta_mtdmrgx_kHz": 0.0561093066371067,
+        "detuning_MHz": -40.0,
+        "e_4res_ed_GHz": [
+          10.328120641868555,
+          10.332948622301368,
+          10.333066405775453,
+          10.338081413124804
+        ],
+        "e_4res_max_err_GHz": 1.5987211554602254e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.328120641868544,
+          10.332948622301359,
+          10.333066405775446,
+          10.338081413124788
+        ],
+        "g0_ed_MHz": 2.5651629896796813,
+        "g0_err_MHz": 8.881784197001252e-12,
+        "g0_mtdmrgx_MHz": 2.565162989688563,
+        "max_var_GHz2": 3.410605131648481e-13,
+        "zeta0_ed_MHz": 0.4711814496324196,
+        "zeta0_err_MHz": 1.7745804825608502e-12,
+        "zeta0_mtdmrgx_MHz": 0.471181449630645
+      },
+      {
+        "delta_g_ed_kHz": 112.99846441259476,
+        "delta_g_err_kHz": 3.1086244689504383e-09,
+        "delta_g_mtdmrgx_kHz": 112.99846441570338,
+        "delta_zeta_ed_kHz": 1.3697585363311657,
+        "delta_zeta_err_kHz": 5.684125037319632e-08,
+        "delta_zeta_mtdmrgx_kHz": 1.369758593172416,
+        "detuning_MHz": -15.0,
+        "e_4res_ed_GHz": [
+          10.352643314191937,
+          10.357081678671365,
+          10.358397835273363,
+          10.362971637984742
+        ],
+        "e_4res_max_err_GHz": 1.0658141036401503e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.352643314191926,
+          10.357081678671365,
+          10.358397835273363,
+          10.362971637984739
+        ],
+        "g0_ed_MHz": 2.311405215264184,
+        "g0_err_MHz": 1.3322676295501878e-12,
+        "g0_mtdmrgx_MHz": 2.3114052152628517,
+        "max_var_GHz2": 1.7053025658242404e-13,
+        "zeta0_ed_MHz": 0.44534125516411305,
+        "zeta0_err_MHz": 2.6643187656105738e-11,
+        "zeta0_mtdmrgx_MHz": 0.44534125519075624
+      },
+      {
+        "delta_g_ed_kHz": 136.98932768724248,
+        "delta_g_err_kHz": 4.440892098500626e-09,
+        "delta_g_mtdmrgx_kHz": 136.98932769168337,
+        "delta_zeta_ed_kHz": 1.299010549779111,
+        "delta_zeta_err_kHz": 2.5934593006482487e-07,
+        "delta_zeta_mtdmrgx_kHz": 1.299010809125041,
+        "detuning_MHz": 15.0,
+        "e_4res_ed_GHz": [
+          10.381995527722973,
+          10.386762352721169,
+          10.3879805495905,
+          10.392869507529202
+        ],
+        "e_4res_max_err_GHz": 2.1316282072803006e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.381995527722967,
+          10.386762352721158,
+          10.387980549590484,
+          10.39286950752918
+        ],
+        "g0_ed_MHz": 3.090607020503011,
+        "g0_err_MHz": 1.7763568394002505e-12,
+        "g0_mtdmrgx_MHz": 3.0906070205047875,
+        "max_var_GHz2": 1.574562702444382e-11,
+        "zeta0_ed_MHz": 0.44478857722564424,
+        "zeta0_err_MHz": 1.7761403459104486e-11,
+        "zeta0_mtdmrgx_MHz": 0.44478857720788284
+      },
+      {
+        "delta_g_ed_kHz": 137.0419130855005,
+        "delta_g_err_kHz": 2.6645352591003757e-09,
+        "delta_g_mtdmrgx_kHz": 137.04191308816505,
+        "delta_zeta_ed_kHz": 0.17542168282520462,
+        "delta_zeta_err_kHz": 7.103692634125025e-09,
+        "delta_zeta_mtdmrgx_kHz": 0.17542168992889726,
+        "detuning_MHz": 40.0,
+        "e_4res_ed_GHz": [
+          10.406349901202006,
+          10.411876831932915,
+          10.412170036415652,
+          10.41784128758029
+        ],
+        "e_4res_max_err_GHz": 1.2434497875801753e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.406349901201999,
+          10.411876831932902,
+          10.412170036415642,
+          10.417841287580291
+        ],
+        "g0_ed_MHz": 2.8762312781691612,
+        "g0_err_MHz": 8.881784197001252e-13,
+        "g0_mtdmrgx_MHz": 2.8762312781700494,
+        "max_var_GHz2": 2.2737367544323206e-13,
+        "zeta0_ed_MHz": 0.47062993561506433,
+        "zeta0_err_MHz": 2.4867274905915338e-11,
+        "zeta0_mtdmrgx_MHz": 0.4706299356399316
+      },
+      {
+        "delta_g_ed_kHz": 162.50597436195946,
+        "delta_g_err_kHz": 7.105427357601002e-09,
+        "delta_g_mtdmrgx_kHz": 162.50597435485403,
+        "delta_zeta_ed_kHz": 0.948192352266241,
+        "delta_zeta_err_kHz": 1.778958980125367e-09,
+        "delta_zeta_mtdmrgx_kHz": 0.948192350487282,
+        "detuning_MHz": 100.0,
+        "e_4res_ed_GHz": [
+          10.464737054952368,
+          10.470065482514128,
+          10.472236386840843,
+          10.477716606030969
+        ],
+        "e_4res_max_err_GHz": 1.5987211554602254e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.464737054952355,
+          10.470065482514133,
+          10.472236386840832,
+          10.477716606030953
+        ],
+        "g0_ed_MHz": 2.7862143188106536,
+        "g0_err_MHz": 5.329070518200751e-12,
+        "g0_mtdmrgx_MHz": 2.7862143188053246,
+        "max_var_GHz2": 1.1368683772161603e-13,
+        "zeta0_ed_MHz": 0.47490751223574307,
+        "zeta0_err_MHz": 1.4208245691094135e-11,
+        "zeta0_mtdmrgx_MHz": 0.4749075122499513
+      },
+      {
+        "delta_g_ed_kHz": 403.694070814975,
+        "delta_g_err_kHz": 4.440607881406322e-10,
+        "delta_g_mtdmrgx_kHz": 403.6940708154191,
+        "delta_zeta_ed_kHz": 13.247382789907062,
+        "delta_zeta_err_kHz": 1.9541225526609196e-08,
+        "delta_zeta_mtdmrgx_kHz": 13.247382809448288,
+        "detuning_MHz": 180.0,
+        "e_4res_ed_GHz": [
+          10.542466506022627,
+          10.547365788402521,
+          10.552345987260033,
+          10.557606453001231
+        ],
+        "e_4res_max_err_GHz": 1.2434497875801753e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.542466506022631,
+          10.547365788402534,
+          10.552345987260042,
+          10.557606453001238
+        ],
+        "g0_ed_MHz": 2.7587031194689082,
+        "g0_err_MHz": 2.220446049250313e-12,
+        "g0_mtdmrgx_MHz": 2.7587031194711287,
+        "max_var_GHz2": 1.9895196601282805e-13,
+        "zeta0_ed_MHz": 0.47551240037707826,
+        "zeta0_err_MHz": 1.9541201989881074e-11,
+        "zeta0_mtdmrgx_MHz": 0.47551240039661946
+      },
+      {
+        "delta_g_ed_kHz": 402.8358674292854,
+        "delta_g_err_kHz": 6.66136656946037e-09,
+        "delta_g_mtdmrgx_kHz": 402.835867422624,
+        "delta_zeta_ed_kHz": 19.447779929636628,
+        "delta_zeta_err_kHz": 2.170708057747106e-12,
+        "delta_zeta_mtdmrgx_kHz": 19.447779929634457,
+        "detuning_MHz": 240.0,
+        "e_4res_ed_GHz": [
+          10.598513083905988,
+          10.604461479637552,
+          10.611496402725864,
+          10.617328857513211
+        ],
+        "e_4res_max_err_GHz": 1.0658141036401503e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.598513083905999,
+          10.604461479637559,
+          10.611496402725871,
+          10.617328857513218
+        ],
+        "g0_ed_MHz": 2.750045626739084,
+        "g0_err_MHz": 4.440892098500626e-13,
+        "g0_mtdmrgx_MHz": 2.7500456267386397,
+        "max_var_GHz2": 2.2737367544323206e-13,
+        "zeta0_ed_MHz": 0.4756368981420722,
+        "zeta0_err_MHz": 1.5989376489500273e-11,
+        "zeta0_mtdmrgx_MHz": 0.47563689812608284
+      },
+      {
+        "delta_g_ed_kHz": 147.44090313989489,
+        "delta_g_err_kHz": 0.0,
+        "delta_g_mtdmrgx_kHz": 147.44090313989489,
+        "delta_zeta_ed_kHz": 3.679528816665726,
+        "delta_zeta_err_kHz": 9.237098952397105e-08,
+        "delta_zeta_mtdmrgx_kHz": 3.6795287242947365,
+        "detuning_MHz": 280.0,
+        "e_4res_ed_GHz": [
+          10.636826313553671,
+          10.642489311445631,
+          10.651741820765091,
+          10.657354330210824
+        ],
+        "e_4res_max_err_GHz": 1.4210854715202004e-14,
+        "e_4res_mtdmrgx_GHz": [
+          10.636826313553666,
+          10.642489311445638,
+          10.651741820765091,
+          10.657354330210838
+        ],
+        "g0_ed_MHz": 2.746327329775866,
+        "g0_err_MHz": 1.7763568394002505e-12,
+        "g0_mtdmrgx_MHz": 2.7463273297776425,
+        "max_var_GHz2": 1.5347723092418164e-12,
+        "zeta0_ed_MHz": 0.4756807851577249,
+        "zeta0_err_MHz": 4.263212005639616e-11,
+        "zeta0_mtdmrgx_MHz": 0.475680785200357
+      }
+    ]
+  },
+  "ed_7site_oracle": {
+    "delta_g_ed_kHz": 136.65480959623721,
+    "delta_g_err_kHz": 4.440892098500626e-09,
+    "delta_g_mtdmrgx_kHz": 136.65480959179632,
+    "delta_zeta_ed_kHz": 0.5350472938015459,
+    "delta_zeta_err_kHz": 6.50512976818618e-12,
+    "delta_zeta_mtdmrgx_kHz": 0.535047293808051,
+    "detuning_MHz": 20.0,
+    "e_4res_ed_GHz": [
+      10.386855509334206,
+      10.391915499706089,
+      10.39268003853937,
+      10.397873977494264
+    ],
+    "e_4res_max_err_GHz": 1.4210854715202004e-14,
+    "e_4res_mtdmrgx_GHz": [
+      10.386855509334191,
+      10.391915499706078,
+      10.392680038539373,
+      10.397873977494267
+    ],
+    "g0_ed_MHz": 3.01229966463179,
+    "g0_err_MHz": 1.0658141036401503e-11,
+    "g0_mtdmrgx_MHz": 3.012299664621132,
+    "max_var_GHz2": 3.410605131648481e-13,
+    "zeta0_ed_MHz": 0.4569952134063659,
+    "zeta0_err_MHz": 8.88827900169531e-12,
+    "zeta0_mtdmrgx_MHz": 0.4569952133974776
+  },
+  "max_workers": 4,
+  "model_parameters": {
+    "detuning_grid_MHz": [
+      -280,
+      -240,
+      -180,
+      -100,
+      -40,
+      -15,
+      15,
+      40,
+      100,
+      180,
+      240,
+      280
+    ],
+    "eta_c_GHz": 0.25,
+    "eta_q_GHz": 0.22,
+    "g_qc_GHz": 0.085,
+    "g_qq_GHz": 0.008,
+    "svd_min": 1e-10,
+    "tol_energy_GHz": 1e-10,
+    "w_c_idle_GHz": 7.6,
+    "w_c_on_GHz": 5.95,
+    "w_spectators_GHz": [
+      5.63,
+      5.81
+    ],
+    "w_target_GHz": 5.2
+  },
+  "omp_threads": "1",
+  "os": "Linux",
+  "paper_2506_24109_reference": {
+    "arxiv_id": "2506.24109",
+    "branch": "B_1d_adapted_with_digitized_2d_scales",
+    "directly_matched_specifications": {
+      "bond_dim_scaling": "max_bond_dim = chi_per_state * |S| (paper uses 20*|S|, App. E)",
+      "detuning_window_MHz": [
+        -320,
+        320
+      ],
+      "hamiltonian_form": "Eqs. (16)-(19) and Eq. (D11): Kerr transmons + capacitive x_i x_j",
+      "local_dims": {
+        "d_c": 3,
+        "d_q": 4,
+        "source": "Appendix E (p. 17)"
+      },
+      "observables": "Exchange g (Eq. 22, p. 9) and ZZ coupling zeta (Eq. 23, p. 9)",
+      "reported_mtdmrgx_variance_range_GHz2": [
+        1e-10,
+        1e-08
+      ],
+      "target_subspaces": "Table II (p. 10) for n_exc in {0, 1, 2}"
+    },
+    "fig5b_localization_log10_varsigma_digitized": {
+      "coupler_mean_by_d": {
+        "0": -0.14,
+        "1": -2.59,
+        "10": -3.15,
+        "11": -5.95,
+        "12": -3.06,
+        "13": -5.73,
+        "2": -0.81,
+        "3": -3.33,
+        "4": -1.03,
+        "5": -3.73,
+        "6": -1.95,
+        "7": -4.46,
+        "8": -2.25,
+        "9": -5.11
+      },
+      "qubit_mean_by_d": {
+        "0": -0.02,
+        "1": -2.3,
+        "10": -11.14,
+        "11": -12.52,
+        "12": -12.69,
+        "2": -2.93,
+        "3": -5.18,
+        "4": -3.51,
+        "5": -6.13,
+        "6": -8.26,
+        "7": -10.6,
+        "8": -9.73,
+        "9": -12.09
+      }
+    },
+    "fig6b_delta_g_kHz_digitized": {
+      "d1": {
+        "median_kHz": 0.934,
+        "near_zero_p10_p90_kHz": [
+          0.657,
+          15.82
+        ],
+        "p5_kHz": 0.071,
+        "peak_detuning_MHz": 227.6,
+        "peak_kHz": 44.8
+      },
+      "d2": {
+        "median_kHz": 4.14e-05,
+        "near_zero_p10_p90_kHz": [
+          2e-06,
+          0.000218
+        ],
+        "p5_kHz": 4.9e-06,
+        "peak_detuning_MHz": 318.4,
+        "peak_kHz": 0.0195
+      },
+      "d3": {
+        "median_kHz": 7.1e-07,
+        "near_zero_p10_p90_kHz": [
+          3e-07,
+          1.8e-06
+        ],
+        "p5_kHz": 1.3e-07,
+        "peak_detuning_MHz": 176.8,
+        "peak_kHz": 2e-06
+      }
+    },
+    "fig6c_delta_zeta_kHz_digitized": {
+      "d1": {
+        "median_kHz": 2.24,
+        "near_zero_p10_p90_kHz": [
+          0.821,
+          16.01
+        ],
+        "p5_kHz": 0.115,
+        "peak_detuning_MHz": 190.3,
+        "peak_kHz": 25.3
+      },
+      "d2": {
+        "median_kHz": 4.88e-05,
+        "near_zero_p10_p90_kHz": [
+          7.4e-06,
+          6.77e-05
+        ],
+        "p5_kHz": 3.4e-06,
+        "peak_detuning_MHz": 316.5,
+        "peak_kHz": 0.0014
+      },
+      "d3": {
+        "median_kHz": 1.01e-05,
+        "near_zero_p10_p90_kHz": [
+          8.7e-06,
+          3.48e-05
+        ],
+        "p5_kHz": 1.8e-06,
+        "peak_detuning_MHz": -0.9,
+        "peak_kHz": 2.8e-05
+      },
+      "note": "Fig. 6c y-axis is in kHz with d=1 peaks at ~25 kHz (p. 10 prose prints '10 MHz', an apparent unit typo relative to Fig. 6c)."
+    },
+    "omitted_2d_parameters_evidence": {
+      "anharmonicities_eta": "Sec. V A (p. 6, Eq. 16) and Appendix D 1 (p. 16, Eqs. D4-D5) define eta_i without numerical values for qubits or couplers.",
+      "bare_and_coupler_frequencies": "Sec. V C 1 (p. 8) samples 25 qubit frequencies randomly in 6-6.6 GHz and plots them only as a continuous blue colormap in Fig. 13 (p. 17) with unlabelled black coupler squares. Sec. V C 2 (Fig. 6, p. 10) and Appendix E (p. 17) omit bare qubit and ON/OFF coupler frequencies, reporting only the swept detuning range (omega_a - omega_t)/2pi in [-320, +320] MHz.",
+      "couplings_kij_gij_and_stray": "Sec. V A (p. 7, Eqs. 17-18) defines 2 g_ij = k_ij sqrt(omega_i omega_j) and Fig. 4a (p. 7) states line transparency indicates coupling strength qualitatively; no numerical values of k_ij, g_ij, or diagonal stray couplings appear in the paper."
+    },
+    "two_d_parameters_reconstructible": false
+  },
+  "passed": true,
+  "timestamp_utc": "2026-12-16T18:43:06Z",
+  "wall_s": 148.76
+}

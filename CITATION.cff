@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "CirTeN: Superconducting Circuit Tensor Networks"
+message: "If you use CirTeN in your research, please cite this software using the metadata below."
+type: software
+authors:
+  - family-names: Chen
+    given-names: Danyang
+    email: DanyangChen2026@u.northwestern.edu
+repository-code: "https://github.com/Harrinive/cirten"
+url: "https://cirten.dychen.net"
+license: BSD-3-Clause
+keywords:
+  - tensor networks
+  - DMRG
+  - MPS
+  - MPO
+  - TDVP
+  - superconducting qubits
+  - fluxonium
+  - circuit QED
+  - quantum error correction
+abstract: >-
+  CirTeN (cirten) is a focused Python tensor-network library for many-body
+  Hamiltonians in superconducting circuits, Josephson junction arrays,
+  multi-qubit lattices, and quantum error correction (QEC).

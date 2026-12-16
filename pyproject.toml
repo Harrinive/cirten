@@ -1,0 +1,140 @@
+[build-system]
+requires = ["setuptools>=77", "wheel", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+version_scheme = "guess-next-dev"
+local_scheme = "no-local-version"
+fallback_version = "0.1.0.dev0"
+
+[project]
+name = "cirten"
+dynamic = ["version"]
+description = "Focused tensor-network eigensolvers (DMRG, DMRG-X, MTDMRG-X, QEA, TDVP) for many-body Hamiltonians in superconducting circuits and QEC."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Danyang Chen", email = "DanyangChen2026@u.northwestern.edu" },
+]
+requires-python = ">=3.11"
+keywords = [
+    "tensor-networks",
+    "dmrg",
+    "mps",
+    "mpo",
+    "tdvp",
+    "superconducting-qubits",
+    "fluxonium",
+    "transmon",
+    "circuit-qed",
+    "quantum-error-correction",
+    "many-body-physics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "h5py>=3.10",
+    "physics-tenpy>=1.0",
+]
+
+[project.urls]
+Homepage = "https://cirten.dychen.net"
+Documentation = "https://cirten.dychen.net"
+Repository = "https://github.com/Harrinive/cirten"
+Issues = "https://github.com/Harrinive/cirten/issues"
+Changelog = "https://github.com/Harrinive/cirten/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+cqed = [
+    "scqubits>=4.0",
+    "qutip>=5,<5.3.1",
+]
+control = [
+    "dynamiqs>=0.3",
+]
+all = [
+    "scqubits>=4.0",
+    "qutip>=5,<5.3.1",
+    "dynamiqs>=0.3",
+]
+docs = [
+    "sphinx>=7.0",
+    "numpydoc>=1.7",
+    "sphinxawesome-theme>=6.0",
+]
+test = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.8",
+    "pyright>=1.1.380",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.8",
+    "pyright>=1.1.380",
+    "sphinx>=7.0",
+    "numpydoc>=1.7",
+    "sphinxawesome-theme>=6.0",
+    "scqubits>=4.0",
+    "qutip>=5,<5.3.1",
+    "matplotlib>=3.8",
+]
+
+[tool.setuptools.packages.find]
+include = ["cirten*"]
+
+[tool.setuptools.package-data]
+cirten = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "unit: fast mathematical and contract unit tests",
+    "integration: slower end-to-end physics and interop tests",
+    "benchmark: literature and classic many-body reproduction benchmarks",
+]
+addopts = "-m 'not benchmark'"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["cirten", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C90", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.isort]
+known-first-party = ["cirten"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["C901", "RUF001", "RUF002", "RUF003"]
+"benchmarks/*" = ["C901", "RUF001", "RUF002", "RUF003"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+include = ["cirten"]
+reportMissingImports = "warning"
+reportMissingTypeStubs = "none"

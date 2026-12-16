@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint & typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package and test tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+
+      - name: Ruff lint
+        run: ruff check cirten tests
+
+      - name: Ruff format check
+        run: ruff format --check cirten tests
+
+      - name: Pyright typecheck
+        run: pyright
+
+  test:
+    name: Tests (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.11"
+            extras: "test"
+          - os: ubuntu-latest
+            python-version: "3.12"
+            extras: "cqed,test"
+          - os: ubuntu-latest
+            python-version: "3.13"
+            extras: "cqed,test"
+          - os: macos-latest
+            python-version: "3.12"
+            extras: "test"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package (${{ matrix.extras }})
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[${{ matrix.extras }}]"
+
+      - name: Run pytest
+        run: pytest --cov=cirten --cov-report=term-missing
+
+  docs:
+    name: Build Sphinx docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install docs dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[docs]"
+
+      - name: Build HTML (warnings as errors)
+        run: sphinx-build -E -a -W -b html docs docs/_build/html
+
+  build-package:
+    name: Build & smoke-test wheel/sdist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build wheel and sdist
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check dist/*
+
+      - name: Clean-venv wheel install smoke test
+        run: |
+          python -m venv /tmp/smoke-venv
+          /tmp/smoke-venv/bin/pip install --upgrade pip
+          /tmp/smoke-venv/bin/pip install dist/*.whl
+          /tmp/smoke-venv/bin/python -c "
+          import numpy as np, cirten
+          print('cirten version:', cirten.__version__)
+          sites = [cirten.Site.spin(0.5) for _ in range(4)]
+          builder = cirten.MPOBuilder(sites).add_bilinear(np.diag(-np.ones(3), 1), 'Z')
+          for i in range(4):
+              builder.add_local(i, 'X', -1.0)
+          h = builder.build()
+          gs = cirten.dmrg(h, max_bond_dim=8)
+          ed = cirten.exact_diag(h, n_states=1)
+          assert abs(gs.energy - ed.energies[0]) < 1e-12
+          print('Smoke test OK:', gs.energy)
+          "

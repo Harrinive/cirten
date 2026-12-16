@@ -1,0 +1,117 @@
+Benchmarks and Validation
+=========================
+
+Every solver and diagnostic in ``cirten`` is validated across **10 standalone benchmarks**
+spanning superconducting-circuit arrays, multi-qubit couplers, classic many-body spin and
+boson chains, and 1D/2D quantum error correction (QEC) stabilizer codes. All benchmark
+scripts live in ``benchmarks/``, use only ``cirten``'s public top-level API, and save
+machine-readable certificates to ``benchmarks/results/*.json``.
+
+Which Solver Fits Which Problem?
+--------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 26 48
+
+   * - Physical task
+     - Primary ``cirten`` tool
+     - Validated benchmarks
+   * - Ground state & low-lying spectrum
+     - :func:`~cirten.dmrg` (1-site strictly single-site subspace expansion (3S) / 2-site / orthogonalized / ``multitarget=True``)
+     - :doc:`dipaolo2021_fluxonium_array`, :doc:`qilimanjaro2026_cosines`, :doc:`tfim_cft`, :doc:`heisenberg_aklt_haldane`, :doc:`bose_hubbard`, :doc:`cluster_repetition`, :doc:`toric_surface`
+   * - Collective excitations & gaps above dense continua
+     - :class:`~cirten.TangentSpace` / :func:`~cirten.tangent_excitations` (quasiparticle excitation ansatz, QEA)
+     - :doc:`rui2025_jj_array`, :doc:`tfim_cft`, :doc:`heisenberg_aklt_haldane`, :doc:`cluster_repetition`
+   * - Interior computational states & resonant gate manifolds
+     - :func:`~cirten.dmrg` with ``targets=...`` (DMRG-X / MTDMRG-X)
+     - :doc:`rui2025_jj_array`, :doc:`lange2025_crosstalk`, :doc:`gonzalez2025_mtdmrgx`
+   * - Time-domain dynamics & dynamical spectral functions
+     - :func:`~cirten.tdvp`, :func:`~cirten.spectral_function`
+     - Verified against exact time evolution, spectral sum rules, and norm preservation in ``tests/test_tdvp.py``
+   * - Small-system exact cross-check on the same MPO
+     - :func:`~cirten.exact_diag`
+     - All 10 suites: machine precision (:math:`10^{-14}\text{--}10^{-17}`) on the spin, boson, stabilizer, and fluxonium/circuit-chain benchmarks, and :math:`\sim 10^{-10}` GHz on the complex multi-site cosine MPO benchmark
+
+Verification Scorecard (10 / 10 Passed)
+---------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 44 22 12
+
+   * - Benchmark
+     - Headline verified result
+     - System scale
+     - Status
+   * - :doc:`rui2025_jj_array`
+     - Set 1 (:math:`N_J=80`) :math:`|\Delta E_{0k}|` matches Fig. 1(b) to :math:`3.3` kHz; Set 2 (:math:`N_J=43`) :math:`\chi_{\phi 2}(\Phi_{\mathrm{ext}})` matches Fig. 2(b) to :math:`\le 0.30` MHz; Set 3 (:math:`N_J=40`) CQPS :math:`\chi_{\phi 2}(z, n_g)` matches Fig. 3(a) to :math:`\le 0.43` MHz (:math:`z \le 0.13`)
+     - :math:`N_J = 40, 43, 80` JJs
+     - **PASS**
+   * - :doc:`dipaolo2021_fluxonium_array`
+     - Fig. 4(a) (:math:`N_J=40`) matches paper to :math:`\le 0.28` MHz (zero-flux conv. :math:`52` Hz); Fig. 3 CQPS matches over 5 decades to :math:`0.012\%\text{--}0.031\%`; Fig. 2(a) (:math:`N_J=120`) matches to :math:`0.04\text{--}2.50` MHz (:math:`\chi=24\to 48` diff :math:`\le 0.13` MHz)
+     - :math:`N_J = 40, 120` (:math:`\dim \approx 3.2\times 10^{114}`)
+     - **PASS**
+   * - :doc:`lange2025_crosstalk`
+     - Static :math:`4\times 2` (:math:`d=6`, 768 states) matches Fig. 2(a--b) to :math:`\le 0.03\%` / :math:`4.4\times 10^{-4}`; 18-site transmon coupler matches Figs. 3 & 4(a) to :math:`\le 0.06\%`; 18-site Table II fluxonium matches Figs. 7 & 8(a--b) to :math:`\le 0.11\%`
+     - :math:`4\times 2` & 18-site ladders (:math:`\dim \approx 10^{15}`)
+     - **PASS**
+   * - :doc:`gonzalez2025_mtdmrgx`
+     - 12-detuning 7-site ED err :math:`\le 2.1\times 10^{-14}` GHz; 11-site monotonic :math:`\mathrm{Var}(H)` (:math:`4.1\times 10^{-6} \to 1.6\times 10^{-11}\ \mathrm{GHz}^2`); :math:`d=1\to 2` shift suppression :math:`\sim 10^4\times` matching Fig. 6 scales
+     - 11 sites (:math:`\dim \approx 10^6`)
+     - **PASS**
+   * - :doc:`qilimanjaro2026_cosines`
+     - 6-mode :math:`m=14` matches Fig. 2(a) to :math:`\le 0.11` MHz (30 transitions; peak :math:`1.0761` vs. :math:`1.076` GHz); 11-mode exact Table VII matches all 7 transitions to :math:`\le 0.35\%` verbatim (:math:`\le 0.28` MHz with unrounded App. A rules; :math:`\chi=32\to 64` diff :math:`0.24` MHz)
+     - 6 & 11 modes (:math:`\dim = 1.02\times 10^9`)
+     - **PASS**
+   * - :doc:`tfim_cft`
+     - Exact Jordan--Wigner match :math:`8.7\times 10^{-13}` (:math:`L = 100`); extrapolated CFT :math:`c_\infty = 0.49998` vs. :math:`1/2`
+     - :math:`L \le 100` spins
+     - **PASS**
+   * - :doc:`heisenberg_aklt_haldane`
+     - Spin-1/2 Bethe :math:`0.0064\%`; AKLT exact ``max_bond_dim=2``; Haldane bulk :math:`6.7\times 10^{-10}` & 2-point extrapolated gap :math:`0.85\%`
+     - :math:`L \le 96` spins
+     - **PASS**
+   * - :doc:`bose_hubbard`
+     - ED :math:`\le 4.0\times 10^{-15}`; :math:`L \in \{24, 48, 64\}` (:math:`\max\sigma_E = 8.4\times 10^{-5}`) matches 3rd-order FM to :math:`0.0066\%` and KWM (2000) reentrant Mott lobe to :math:`\le 0.0031\,U`
+     - :math:`L \le 64, d = 5` bosons
+     - **PASS**
+   * - :doc:`cluster_repetition`
+     - 2- & 4-fold stabilizer degeneracies :math:`1.2\times 10^{-14}`, exact :math:`S=\ln 2`, string order :math:`1.0`, perturbed QEA gap :math:`8.0\times 10^{-15}`
+     - :math:`L \le 20` qubits
+     - **PASS**
+   * - :doc:`toric_surface`
+     - :math:`d=3` surface code vs. ED :math:`\le 1.4\times 10^{-14}`; stabilizer cylinder :math:`\gamma = \ln 2` to :math:`3.0\times 10^{-15}`
+     - 9--28 qubits (2D / cylinder)
+     - **PASS**
+
+Superconducting Circuits and Arrays
+-----------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   rui2025_jj_array
+   dipaolo2021_fluxonium_array
+   lange2025_crosstalk
+   gonzalez2025_mtdmrgx
+   qilimanjaro2026_cosines
+
+Classic Many-Body Models
+------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   tfim_cft
+   heisenberg_aklt_haldane
+   bose_hubbard
+
+Quantum Error Correction Codes
+------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   cluster_repetition
+   toric_surface
