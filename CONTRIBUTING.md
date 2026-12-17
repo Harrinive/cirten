@@ -10,7 +10,7 @@ A function is trusted when a reader can tell:
 1. Which physical or mathematical object it computes,
 2. In what units and index/gauge conventions,
 3. Where the formula or algorithm comes from, and
-4. Which independent oracle test verifies its accuracy.
+4. Which independent oracle test (and, for new physical capabilities, literature or analytical benchmark) verifies its accuracy.
 
 **Strict Quarantine:**
 - `cirten/` contains **zero** project-specific circuit geometries (e.g., device-specific chip layouts belong in downstream project repos) and **zero** hardcoded literature parameter tables (those belong in `benchmarks/`).
@@ -64,3 +64,5 @@ Every change must pass all mechanical gates before committing:
 5. `uv run sphinx-build -W -b html docs docs/_build/html` (zero warnings)
 
 **Oracle rule:** Every mathematical and physics test must verify against an independent oracle (round-trip **A**, closed-form **B**, algebraic identity **C**, property/bound **D**, independent ED/dense matrix **E**, cross-backend **F**). Forwarding tests and unverified snapshot-as-oracle tests are forbidden.
+
+**Benchmark rule:** Adding a new physical capability or dynamical regime (e.g., real-time evolution, dynamical spectral functions, open-system dynamics) also requires a public-API benchmark in `benchmarks/` reproducing a published literature result or exact analytical many-body prediction (with archived `benchmarks/results/*.json` and an updated entry in `benchmarks/REPORT.md`). Alternative solvers, backends, or site orderings for an already-backed problem, small diagnostic helpers (such as `correlator`), and `cirten.interop` adapters are verified by unit/cross-solver oracles (extending an existing benchmark when convenient, not required).

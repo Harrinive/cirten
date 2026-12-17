@@ -19,7 +19,7 @@ and topological entanglement entropy.
      - :math:`d=3` rotated surface code vs. ED and toric-code cylinder topological entanglement entropy :math:`\gamma = \ln 2`
      - 9--28 qubits (2D / cylinder)
 
-See :doc:`index` for the complete solver guide and 10/10 verification scorecard.
+See :doc:`index` for the complete solver guide and 11/11 verification scorecard.
 
 .. toctree::
    :maxdepth: 1

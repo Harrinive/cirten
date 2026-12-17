@@ -18,5 +18,5 @@ uv run sphinx-build -W -b html docs docs/_build/html
 3. Never leak `tenpy` / `npc.Array` objects on public attributes of `MPS`, `MPO`, or result dataclasses.
 4. Keep every module concise (~450 LOC soft limit) and every function below McCabe complexity 15.
 5. Never put project-specific circuit models or literature parameter tables inside `cirten/`.
-6. Test both public APIs and private mathematical kernels with independent oracles (no forwarding tests) and keep `tests/COVERAGE.md` synchronized.
+6. Test both public APIs and private mathematical kernels with independent oracles (no forwarding tests), keep `tests/COVERAGE.md` synchronized, and back any new physical capability or dynamical regime with a public-API literature or analytical benchmark in `benchmarks/`.
 7. Never `git push` unless explicitly requested by the user.

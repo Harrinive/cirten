@@ -9,10 +9,14 @@ regimes as a function of the transverse field :math:`g`: a gapped ferromagnetic 
 (:math:`g < 1`) with an exponentially small parity-tunneling splitting, a gapless critical
 point (:math:`g = 1`) governed by the :math:`c = 1/2` Ising conformal field theory (CFT),
 and a gapped paramagnetic phase (:math:`g > 1`). An exact Jordan--Wigner mapping onto free
-fermions yields machine-precision ground energies and excitation gaps up to :math:`L = 100`
+fermions yields machine-precision ground energies, excitation gaps, static two-point
+correlators (via Wick's theorem and Pfaffian/determinant contractions), and unequal-time
+dynamical spectral functions :math:`S^{xx}(k, \omega)` up to :math:`L = 100`
 (Hilbert-space dimension :math:`2^{100}`), certifying ``cirten``'s density matrix
 renormalization group (DMRG) ground states, quasiparticle excitation ansatz (QEA) gaps,
-and critical entanglement scaling far beyond exact diagonalization (ED).
+critical entanglement scaling, :func:`~cirten.correlator`, and real-time time-dependent
+variational principle (TDVP) :func:`~cirten.spectral_function` far beyond exact
+diagonalization (ED).
 
 System and Hamiltonian
 ----------------------
@@ -51,48 +55,69 @@ Method
   result. Lowest excitation gaps use :func:`~cirten.tangent_excitations` (finite-MPS QEA).
   At :math:`L = 10`, :func:`~cirten.exact_diag` cross-checks the identical MPO; at
   criticality, :func:`~cirten.entanglement_entropy` evaluates :math:`S(\ell)` on every
-  bond.
+  bond and :func:`~cirten.correlator` computes static bulk two-point correlators
+  :math:`\langle X_i X_j \rangle_c` and :math:`\langle Z_i Z_j \rangle` at :math:`L = 100`.
+  At :math:`L = 32` (:math:`g = 1.0` and :math:`g = 1.5`), :func:`~cirten.spectral_function`
+  evolves a center-site :math:`X_{15}` quench via TDVP and projects onto local and
+  momentum-resolved probes :math:`k/\pi \in \{0, 0.25, 0.5, 0.75, 1.0\}`.
 - **Benchmark-side setup:** An independent Lieb--Schultz--Mattis Jordan--Wigner oracle
   builds the :math:`L \times L` bidiagonal matrix :math:`B = g I_L + U`
-  (:math:`U_{i,i+1} = 1`) and takes its singular values :math:`\{s_k\}_{k=1}^L` via dense
-  SVD, giving exact :math:`E_0 = -\sum_{k=1}^L s_k` and first gap
-  :math:`\Delta = 2\min_k s_k`. Linear regression of :math:`S(\ell)` against
-  :math:`\ln[(2L/\pi)\sin(\pi\ell/L)]` over bulk cuts extracts :math:`c(L)`, and
-  Richardson extrapolation :math:`c_\infty = [100\,c(100) - 64\,c(64)]/36` cancels the
-  leading :math:`O(1/L)` open-boundary shift.
+  (:math:`U_{i,i+1} = 1`) and takes its SVD :math:`B = \Phi \operatorname{diag}(s) \Psi^T`,
+  giving exact :math:`E_0 = -\sum_{k=1}^L s_k`, first gap :math:`\Delta = 2\min_k s_k`,
+  static correlators :math:`\langle X_i X_j \rangle_c = -G_{ij} G_{ji}` and
+  :math:`\langle Z_i Z_j \rangle = \det(G_{i+1:j+1,\,i:j})` (with :math:`G = \Psi \Phi^T`),
+  and exact finite-chain unequal-time correlators
+  :math:`C_{ij}^{xx}(t) = \sum_{k < q} M^{(i)}_{kq} M^{(j)}_{kq} e^{-2i(s_k + s_q)t}`
+  (:math:`M^{(i)}_{kq} = \Phi_{ik}\Psi_{iq} - \Phi_{iq}\Psi_{ik}`). Linear regression of
+  :math:`S(\ell)` against :math:`\ln[(2L/\pi)\sin(\pi\ell/L)]` over bulk cuts extracts
+  :math:`c(L)`, and Richardson extrapolation :math:`c_\infty = [100\,c(100) - 64\,c(64)]/36`
+  cancels the leading :math:`O(1/L)` open-boundary shift.
 
 Results and Verification
 ------------------------
 
-All checks pass in ``265.2 s`` (2 OpenMP threads). At :math:`L = 10`,
-:func:`~cirten.exact_diag` verifies the MPO against Jordan--Wigner to :math:`\le 2.1\times 10^{-14}`,
+All checks pass in ``458.55 s`` (2 OpenMP threads). At :math:`L = 10`,
+:func:`~cirten.exact_diag` verifies the MPO against Jordan--Wigner to :math:`\le 1.8\times 10^{-14}`,
 while :func:`~cirten.dmrg` and :func:`~cirten.tangent_excitations` match :math:`E_0` to
-:math:`\le 8.88\times 10^{-15}` and :math:`\Delta` to :math:`\le 2.49\times 10^{-14}`
+:math:`\le 1.24\times 10^{-14}` and :math:`\Delta` to :math:`\le 8.44\times 10^{-15}`
 absolute error across all three phases, resolving the narrow
 :math:`\Delta = 1.46\times 10^{-3}` ferromagnetic tunneling splitting at :math:`g = 0.5`.
 At criticality (:math:`g = 1.0`), increasing ``max_bond_dim`` (:math:`\chi`) from 16 to 64
 lowers the :math:`L = 100` ground-energy error from :math:`2.32\times 10^{-7}` to
-:math:`8.67\times 10^{-13}` (:math:`\sigma_E = 8.42\times 10^{-6}`), while QEA captures
-the :math:`O(1/L)` critical gap to :math:`3.24\times 10^{-13}` absolute
-(:math:`1.04\times 10^{-11}` relative) error. Mid-chain entropy grows logarithmically from
+:math:`7.96\times 10^{-13}` (:math:`\sigma_E = 9.91\times 10^{-6}`), while QEA captures
+the :math:`O(1/L)` critical gap to :math:`8.48\times 10^{-13}` absolute
+(:math:`2.71\times 10^{-11}` relative) error. Mid-chain entropy grows logarithmically from
 :math:`S_{\max} = 0.4857` (:math:`L = 32`) to :math:`0.5839` (:math:`L = 100`), yielding
 :math:`c(100) = 0.5097` and Richardson-extrapolated :math:`c_\infty = 0.499982` against
-exact :math:`c = 1/2` (:math:`0.0036\%` error).
+exact :math:`c = 1/2` (:math:`0.0036\%` error). At :math:`L = 100`, :func:`~cirten.correlator`
+matches the exact finite-chain Jordan--Wigner correlators across separations
+:math:`r = 1\text{--}20` to :math:`1.50\times 10^{-10}` (:math:`\langle X_i X_j \rangle_c`)
+and :math:`2.25\times 10^{-10}` (:math:`\langle Z_i Z_j \rangle`). For dynamical spectra at
+:math:`L = 32` (:math:`t_{\max} = 10`, :math:`\Delta t = 0.1`), :func:`~cirten.spectral_function`
+reproduces the exact finite-chain Jordan--Wigner time correlators to
+:math:`1.20\times 10^{-6}` (:math:`g = 1.0`) and :math:`1.67\times 10^{-6}` (:math:`g = 1.5`),
+the full spectral densities :math:`S^{xx}(k, \omega)` to :math:`1.09\times 10^{-8}` and
+:math:`6.63\times 10^{-9}` with zero norm drift and ``0.0`` peak-frequency error across all
+six probes, and the exact sum rule to :math:`6.87\times 10^{-9}` in the gapped paramagnetic
+phase (:math:`0.14\%` at criticality due to finite-window Gaussian broadening across
+:math:`\omega = 0`).
 
 .. figure:: _figures/tfim_cft_results.svg
-   :width: 95%
+   :width: 100%
    :align: center
 
-   Critical TFIM (:math:`g = 1.0`) convergence and CFT central charge. **(a)** DMRG
-   ground-energy error vs. the exact Jordan--Wigner oracle across ``max_bond_dim``
-   (:math:`\chi \in \{16, 32, 64\}`). At :math:`L = 32`, the error reaches the
-   :math:`\sim 10^{-13}` double-precision floating-point floor by ``max_bond_dim = 32``
-   (:math:`3.6\times 10^{-14}` vs. :math:`9.9\times 10^{-14}` at ``max_bond_dim = 64``),
-   while :math:`L = 64` and :math:`L = 100` continue converging down to
-   :math:`4.8\times 10^{-13}` and :math:`8.7\times 10^{-13}`, respectively.
+   Critical TFIM (:math:`g = 1.0`) convergence, CFT central charge, and exact dynamical
+   spectral verification. **(a)** DMRG ground-energy error vs. the exact Jordan--Wigner
+   oracle across ``max_bond_dim`` (:math:`\chi \in \{16, 32, 64\}`), reaching the
+   :math:`\sim 10^{-13}` float64 floor by :math:`\chi = 32\text{--}64`.
    **(b)** Calabrese--Cardy fits :math:`c(L)` scale linearly in :math:`1/L` and
    Richardson-extrapolate to :math:`c_\infty = 0.499982`, reproducing exact
    :math:`c = 1/2` within :math:`0.0036\%`.
+   **(c)** Local dynamical spectral density :math:`S^{xx}(\omega)` at :math:`L = 32` from
+   TDVP :func:`~cirten.spectral_function` (solid curves) overlaid on the exact closed-form
+   open-boundary Jordan--Wigner two-fermion continuum (open circles) at :math:`g = 1.0` and
+   :math:`g = 1.5` (max spectral error :math:`\le 1.09\times 10^{-8}`, zero peak error across
+   all six momentum probes).
 
 .. list-table:: Verified metrics from ``bench_3a_tfim_cft.json`` (``max_bond_dim = 32`` at :math:`L = 10`; ``max_bond_dim = 64`` at :math:`L \ge 32`).
    :header-rows: 1
@@ -107,46 +132,67 @@ exact :math:`c = 1/2` (:math:`0.0036\%` error).
      - :math:`c(L)`
    * - :math:`L = 10, g = 0.5` (FM)
      - ``-9.7655039579``
-     - :math:`3.55\times 10^{-15}`
+     - :math:`0.0`
      - ``0.00146485``
-     - :math:`1.20\times 10^{-14}`
-     - :math:`8.20\times 10^{-12}`
+     - :math:`1.17\times 10^{-15}`
+     - :math:`8.02\times 10^{-13}`
      - --
    * - :math:`L = 10, g = 1.0` (crit.)
      - ``-12.3814899997``
-     - :math:`8.88\times 10^{-15}`
+     - :math:`1.24\times 10^{-14}`
      - ``0.29892037``
-     - :math:`2.49\times 10^{-14}`
-     - :math:`8.34\times 10^{-14}`
+     - :math:`4.72\times 10^{-15}`
+     - :math:`1.58\times 10^{-14}`
      - --
    * - :math:`L = 10, g = 1.5` (PM)
      - ``-16.5352549468``
-     - :math:`3.55\times 10^{-15}`
+     - :math:`7.11\times 10^{-15}`
      - ``1.16723758``
-     - :math:`2.00\times 10^{-15}`
-     - :math:`1.71\times 10^{-15}`
+     - :math:`8.44\times 10^{-15}`
+     - :math:`7.23\times 10^{-15}`
      - --
    * - :math:`L = 32, g = 1.0`
      - ``-40.3843131612``
-     - :math:`9.95\times 10^{-14}`
+     - :math:`1.35\times 10^{-13}`
      - ``0.09665498``
-     - :math:`5.77\times 10^{-14}`
-     - :math:`5.97\times 10^{-13}`
+     - :math:`7.99\times 10^{-14}`
+     - :math:`8.26\times 10^{-13}`
      - ``0.5294``
    * - :math:`L = 64, g = 1.0`
      - ``-81.1259801231``
-     - :math:`4.83\times 10^{-13}`
+     - :math:`6.25\times 10^{-13}`
      - ``0.04870566``
-     - :math:`5.16\times 10^{-13}`
-     - :math:`1.06\times 10^{-11}`
+     - :math:`3.48\times 10^{-15}`
+     - :math:`7.14\times 10^{-14}`
      - ``0.5152``
    * - :math:`L = 100, g = 1.0`
      - ``-126.9618767397``
-     - :math:`8.67\times 10^{-13}`
+     - :math:`7.96\times 10^{-13}`
      - ``0.03125931``
-     - :math:`3.24\times 10^{-13}`
-     - :math:`1.04\times 10^{-11}`
+     - :math:`8.48\times 10^{-13}`
+     - :math:`2.71\times 10^{-11}`
      - ``0.5097``
+
+.. list-table:: Static correlator (:math:`L = 100`) and TDVP dynamical spectral verification (:math:`L = 32`) against exact finite-chain Jordan--Wigner.
+   :header-rows: 1
+   :widths: 28 24 24 24
+
+   * - Diagnostic
+     - Regime
+     - Primary metric
+     - Error / certificate
+   * - :func:`~cirten.correlator` (:math:`r = 1\text{--}20`)
+     - :math:`L = 100, g = 1.0`
+     - :math:`\langle X_{49} X_{49+r} \rangle_c`, :math:`\langle Z_{49} Z_{49+r} \rangle`
+     - :math:`1.50\times 10^{-10}`, :math:`2.25\times 10^{-10}`
+   * - :func:`~cirten.spectral_function` (TDVP)
+     - :math:`L = 32, g = 1.0` (:math:`\chi = 48`)
+     - :math:`C^{xx}(t)`, :math:`S^{xx}(k, \omega)` (6 probes)
+     - :math:`1.20\times 10^{-6}`, :math:`1.09\times 10^{-8}` (0.0 peak err.)
+   * - :func:`~cirten.spectral_function` (TDVP)
+     - :math:`L = 32, g = 1.5` (:math:`\chi = 36`)
+     - :math:`C^{xx}(t)`, :math:`S^{xx}(k, \omega)`, sum rule
+     - :math:`1.67\times 10^{-6}`, :math:`6.63\times 10^{-9}`, :math:`6.87\times 10^{-9}` rel.
 
 .. raw:: html
 
@@ -167,8 +213,12 @@ exact :math:`c = 1/2` (:math:`0.0036\%` error).
      - :func:`~cirten.tangent_excitations` (``n_excitations=2``, ``tol=1e-9``) on the ``max_bond_dim = 64`` ground state for each :math:`L \in \{32, 64, 100\}`
    * - Calabrese--Cardy fit & extrapolation
      - Linear fit of :math:`S(\ell)` over bulk cuts :math:`\lfloor L/6 \rfloor \le \ell \le L - \lfloor L/6 \rfloor`; two-point Richardson extrapolation :math:`c_\infty = [100\,c(100) - 64\,c(64)]/36`
+   * - Bulk correlators (:math:`L = 100`)
+     - :func:`~cirten.correlator` for :math:`\langle X_{49} X_{49+r} \rangle_c` and :math:`\langle Z_{49} Z_{49+r} \rangle` (:math:`r = 1\text{--}20`) on the ``max_bond_dim = 64`` critical ground state
+   * - Dynamical spectral functions (:math:`L = 32`)
+     - :func:`~cirten.spectral_function` seeded at :math:`X_{15}` with ``dt=0.1``, ``t_max=10.0``, ``freq_max=12.0``, ``n_freq=1201``, Gaussian window ``sigma_t=2.5``, ``two_site_warmup_steps=6``, ``max_bond_dim=48`` (:math:`g = 1.0`) and ``36`` (:math:`g = 1.5`), across local and :math:`k/\pi \in \{0, 0.25, 0.5, 0.75, 1.0\}` probes
    * - Runtime environment
-     - Wall time ``265.2 s`` on 2 OpenMP threads
+     - Wall time ``458.55 s`` on 2 OpenMP threads (Linux x86_64)
 
 .. raw:: html
 

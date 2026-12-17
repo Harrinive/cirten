@@ -198,3 +198,111 @@ def test_tenpy_conversion_roundtrip_shift_and_zero_leakage(
     res = dmrg(h_raw, max_bond_dim=16)
     _assert_no_tenpy_types(res)
     _assert_no_tenpy_types(res.psi)
+
+
+@pytest.mark.unit
+def test_native_1site_tdvp_matches_tenpy_and_expm_with_nonunit_norm_and_shift() -> None:
+    """Pattern A+B: native sparse 1-site TDVP matches TeNPy SingleSiteTDVPEngine and dense expm."""
+    from scipy.linalg import expm
+    from tenpy.algorithms import tdvp as tenpy_tdvp
+
+    from cirten.backends._tdvp_native import _compile_mpo, evolve_native_1site_tdvp
+
+    sites = [Site.spin(0.5), Site.boson(4), Site.spin(0.5), Site.boson(3)]
+    h = (
+        MPOBuilder(sites)
+        .add_local(0, "Z", 0.6)
+        .add_local(1, "n", 1.1)
+        .add_local(2, "Z", -0.4)
+        .add_local(3, "n", 0.9)
+        .add_string([(0, "X"), (1, "x")], coeff=0.35)
+        .add_string([(1, "x"), (2, "Y")], coeff=0.25)
+        .add_string([(2, "X"), (3, "x")], coeff=0.30)
+        .build(compress=False)
+    )
+    gs = dmrg(h, max_bond_dim=16, tol_energy=1e-12)
+    assert isinstance(gs, StateResult)
+    # Apply local excitation and scale norm to 2.3 to test non-unit norm preservation + shift
+    exc = MPOBuilder(sites).add_local(0, "X").build()
+    psi0 = exc.apply(gs.psi, max_bond_dim=16, normalize=False).canonicalize(
+        center=0, normalize=False
+    )
+    psi0 = MPS._from_trusted_canonical(
+        tuple(sites),
+        [psi0.site_tensor(0) * (2.3 / psi0.norm), *(psi0.site_tensor(i) for i in range(1, h.L))],
+        singular_values=[np.array([1.0]), *psi0.all_singular_values(), np.array([1.0])],
+        center=0,
+        norm=2.3,
+    )
+    z0 = MPOBuilder(sites).add_local(0, "Z").build()
+    dt = 0.15
+    n_steps = 5
+    shift = float(gs.energy_shifted)
+
+    # 1. Native sparse 1-site TDVP
+    z_native: list[complex] = []
+    psi_nat, _, drift = evolve_native_1site_tdvp(
+        h,
+        psi0,
+        dt=dt,
+        n_steps=n_steps,
+        start_step=0,
+        init_norm=2.3,
+        energy_shift=shift,
+        on_step=lambda _s, st: z_native.append(complex(z0.expectation(st))),
+    )
+    assert drift < 1e-12
+    assert psi_nat.norm == pytest.approx(2.3, abs=1e-12)
+
+    # 2. TeNPy SingleSiteTDVPEngine on the exact same initial MPS & shift
+    tsites, _, model, _ = to_tenpy_mpo(h, force_complex=True, energy_shift=shift)
+    tpsi = to_tenpy_mps(psi0, tsites, force_complex=True)
+    eng = tenpy_tdvp.SingleSiteTDVPEngine(tpsi, model, {"dt": dt, "N_steps": 1})
+    z_tenpy: list[complex] = []
+    for _ in range(n_steps):
+        eng.run()
+        st = from_tenpy_mps(eng.psi, tuple(sites), normalize=False, scale=2.3)
+        z_tenpy.append(complex(z0.expectation(st)))
+
+    # 3. Exact dense expm (since chi=16 is exact on dim=48)
+    h_mat = h.to_dense_matrix(include_offset=False) - shift * np.eye(48)
+    v_exact = expm(-1j * dt * n_steps * h_mat) @ psi0.to_statevector()
+
+    assert np.allclose(z_native, z_tenpy, atol=1e-10)
+    assert np.allclose(psi_nat.to_statevector(), v_exact, atol=1e-6)
+    # Also verify fast-path right-canonical from_tenpy_mps matches full canonicalization
+    st_fast = from_tenpy_mps(eng.psi, tuple(sites), normalize=True)
+    assert st_fast.norm == pytest.approx(1.0, abs=1e-13)
+    assert len(st_fast.all_singular_values()) == h.L - 1
+
+    # Also exercise the dense compressed-MPO fallback branch (dl, dr >= 6 with >50% nonzeros)
+    rng = np.random.default_rng(7)
+    s6 = [Site.spin(0.5) for _ in range(6)]
+    b_dense = MPOBuilder(s6)
+    for op in ("X", "Y", "Z"):
+        mat = rng.normal(scale=0.15, size=(6, 6))
+        mat = 0.5 * (mat + mat.T)
+        np.fill_diagonal(mat, 0.0)
+        b_dense.add_bilinear(mat, op)
+    h_dense = b_dense.build(compress=True)
+    assert any(b.dense_w is not None for b in _compile_mpo(h_dense))
+    psi_d0 = MPS.from_product(s6, [0, 1, 0, 1, 0, 0]).astype(np.complex128)
+    psi_d0 = psi_d0.add(MPS.from_product(s6, [1, 0, 1, 0, 1, 1]), max_bond_dim=8)
+    psi_d0.canonicalize(center=0, normalize=True)
+    psi_d_nat, _, d_drift = evolve_native_1site_tdvp(
+        h_dense, psi_d0, dt=0.05, n_steps=2, start_step=0, init_norm=1.0, energy_shift=0.25
+    )
+    assert d_drift < 1e-12
+    e_before = float(np.real(h_dense.expectation(psi_d0)))
+    e_after = float(np.real(h_dense.expectation(psi_d_nat)))
+    assert abs(e_after - e_before) < 1e-10
+    # At full bond dim (chi=8 on L=6 spin-1/2), dense fallback matches exact expm
+    v_rand = rng.normal(size=64) + 1j * rng.normal(size=64)
+    v_rand /= np.linalg.norm(v_rand)
+    psi_full = MPS.from_statevector(s6, v_rand, max_bond_dim=8, svd_min=0.0)
+    psi_f_nat, _, _ = evolve_native_1site_tdvp(
+        h_dense, psi_full, dt=0.05, n_steps=2, start_step=0, init_norm=1.0, energy_shift=0.25
+    )
+    h_d_mat = h_dense.to_dense_matrix(include_offset=False) - 0.25 * np.eye(64)
+    v_d_exact = expm(-1j * 0.10 * h_d_mat) @ v_rand
+    assert np.allclose(psi_f_nat.to_statevector(), v_d_exact, atol=1e-7)

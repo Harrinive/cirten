@@ -1,9 +1,10 @@
 Benchmark Overview
 ==================
 
-Every solver and diagnostic in ``cirten`` is validated across **10 standalone benchmarks**
-spanning superconducting-circuit arrays, multi-qubit couplers, classic many-body spin and
-boson chains, and 1D/2D quantum error correction (QEC) stabilizer codes. All benchmark scripts are shared in the repository's
+Every solver and diagnostic in ``cirten`` is validated across **11 standalone benchmarks**
+spanning superconducting-circuit arrays, multi-qubit couplers, real-space waveguide QED,
+classic many-body spin and boson chains, and 1D/2D quantum error correction (QEC)
+stabilizer codes. All benchmark scripts are shared in the repository's
 `benchmarks/ <https://github.com/Harrinive/cirten/tree/main/benchmarks>`_ directory,
 use only ``cirten``'s public top-level API, and save machine-readable certificates to
 ``benchmarks/results/*.json``. Beyond validation, these self-contained scripts serve as
@@ -43,12 +44,14 @@ Which Solver Fits Which Problem?
        | :doc:`Resonant Transmon MTDMRG-X <gonzalez2025_mtdmrgx>`
    * - Time-domain dynamics & dynamical spectral functions
      - :func:`~cirten.tdvp`, :func:`~cirten.spectral_function`
-     - Verified against exact time evolution, spectral sum rules, and norm preservation in ``tests/test_tdvp.py``
+     - | :doc:`Real-Space Waveguide QED <goto2025_waveguide_qed>`
+       | :doc:`Transverse-Field Ising & CFT <tfim_cft>`
+       | :doc:`Heisenberg, AKLT & Haldane <heisenberg_aklt_haldane>`
    * - Small-system exact cross-check on the same MPO
      - :func:`~cirten.exact_diag`
-     - All 10 suites: machine precision (:math:`10^{-14}\text{--}10^{-17}`) on the spin, boson, stabilizer, and fluxonium/circuit-chain benchmarks, and :math:`\sim 10^{-10}` GHz on the complex multi-site cosine MPO benchmark
+     - All 11 suites: machine precision (:math:`10^{-14}\text{--}10^{-17}`) on the spin, boson, stabilizer, waveguide-QED, and fluxonium/circuit-chain benchmarks, and :math:`\sim 10^{-10}` GHz on the complex multi-site cosine MPO benchmark
 
-Verification Scorecard (10 / 10 Passed)
+Verification Scorecard (11 / 11 Passed)
 ---------------------------------------
 
 .. list-table::
@@ -64,8 +67,8 @@ Verification Scorecard (10 / 10 Passed)
      - :math:`N_J = 40, 43, 80` JJs
      - **PASS**
    * - :doc:`Fluxonium Array Scaling <dipaolo2021_fluxonium_array>`
-     - Fig. 4(a) (:math:`N_J=40`) matches paper to :math:`\le 0.28` MHz (zero-flux conv. :math:`52` Hz); Fig. 3 CQPS matches over 5 decades to :math:`0.012\%\text{--}0.031\%`; Fig. 2(a) (:math:`N_J=120`) matches to :math:`0.04\text{--}2.50` MHz (:math:`\chi=24\to 48` diff :math:`\le 0.13` MHz)
-     - :math:`N_J = 40, 120` (:math:`\dim \approx 3.2\times 10^{114}`)
+     - Fig. 4(a) (:math:`N_J=40`) to :math:`\le 0.28` MHz; Fig. 3 CQPS over 5 decades to :math:`0.012\%\text{--}0.031\%`; Fig. 2(a) (:math:`N_J=120`) to :math:`0.04\text{--}2.50` MHz; Fig. 6 (:math:`N_J=180`) :func:`~cirten.transition_elements` & :math:`\cos/\sin\hat{\phi}` match all 26 ME to :math:`\le 0.00224` (:math:`\chi=32\to 48` diff :math:`\le 3.1\times 10^{-5}`)
+     - :math:`N_J = 40, 120, 180` (:math:`\dim \approx 9^{180}`)
      - **PASS**
    * - :doc:`Qubit-Ladder Crosstalk <lange2025_crosstalk>`
      - Static :math:`4\times 2` (:math:`d=6`, 768 states) matches Fig. 2(a--b) to :math:`\le 0.03\%` / :math:`4.4\times 10^{-4}`; 18-site transmon coupler matches Figs. 3 & 4(a) to :math:`\le 0.06\%`; 18-site Table II fluxonium matches Figs. 7 & 8(a--b) to :math:`\le 0.11\%`
@@ -79,12 +82,16 @@ Verification Scorecard (10 / 10 Passed)
      - 6-mode :math:`m=14` matches Fig. 2(a) to :math:`\le 0.11` MHz (30 transitions; peak :math:`1.0761` vs. :math:`1.076` GHz); 11-mode exact Table VII matches all 7 transitions to :math:`\le 0.35\%` verbatim (:math:`\le 0.28` MHz with unrounded App. A rules; :math:`\chi=32\to 64` diff :math:`0.24` MHz)
      - 6 & 11 modes (:math:`\dim = 1.02\times 10^9`)
      - **PASS**
+   * - :doc:`Real-Space Waveguide QED <goto2025_waveguide_qed>`
+     - :math:`N=3` ED/``expm`` :math:`\le 1.6\times 10^{-13}`; Fig. 4 single-qubit matches to :math:`\le 0.0095` (:math:`\bar{\gamma}_1 = 1.355` vs. :math:`1.358\times 10^{-2}`, revival :math:`t_r = 31.7` vs. :math:`10\pi`); Fig. 6 Dicke superradiance (:math:`N_q = 1\text{--}3`) matches to :math:`\le 0.0035`, rescaled :math:`N_q = 3` is :math:`3.13`
+     - :math:`N = 200, d = 13, N_q = 1\text{--}3`
+     - **PASS**
    * - :doc:`Transverse-Field Ising & CFT <tfim_cft>`
-     - Exact Jordan--Wigner match :math:`8.7\times 10^{-13}` (:math:`L = 100`); extrapolated CFT :math:`c_\infty = 0.49998` vs. :math:`1/2`
+     - Exact Jordan--Wigner match :math:`8.0\times 10^{-13}` (:math:`L = 100`), CFT :math:`c_\infty = 0.49998`, bulk correlators :math:`\le 2.3\times 10^{-10}`, and :math:`L = 32` TDVP :math:`S^{xx}(k, \omega)` err :math:`\le 1.1\times 10^{-8}` (0.0 peak err)
      - :math:`L \le 100` spins
      - **PASS**
    * - :doc:`Heisenberg, AKLT & Haldane <heisenberg_aklt_haldane>`
-     - Spin-1/2 Bethe :math:`0.0064\%`; AKLT exact ``max_bond_dim=2``; Haldane bulk :math:`6.7\times 10^{-10}` & 2-point extrapolated gap :math:`0.85\%`
+     - Spin-1/2 Bethe :math:`0.0064\%`; AKLT exact :math:`\chi=2` & correlators :math:`2.6\times 10^{-12}`; Haldane bulk :math:`6.7\times 10^{-10}`, QEA gap :math:`0.85\%`, :math:`\xi = 6.19`, and White--Affleck TDVP :math:`S^{zz}(k, \omega)` :math:`0.018\%\text{--}1.86\%`
      - :math:`L \le 96` spins
      - **PASS**
    * - :doc:`1D Bose-Hubbard Model <bose_hubbard>`
@@ -103,13 +110,14 @@ Verification Scorecard (10 / 10 Passed)
 Benchmark Categories
 --------------------
 
-The 10 suites are organized into three categories in the sidebar:
+The 11 suites are organized into three categories in the sidebar:
 
-- :doc:`superconducting_circuits` — Five superconducting-circuit benchmarks
+- :doc:`superconducting_circuits` — Six superconducting-circuit benchmarks
   covering Josephson-junction array excitations and coherent quantum phase
-  slips (CQPS), fluxonium superinductor scaling, transmon/fluxonium ladder
-  crosstalk, resonant multi-target DMRG-X, and multi-fluxonium normal-mode
-  cosines.
+  slips (CQPS), fluxonium superinductor scaling and matrix elements,
+  transmon/fluxonium ladder crosstalk, resonant multi-target DMRG-X,
+  multi-fluxonium normal-mode cosines, and real-space waveguide QED with
+  Dicke superradiance.
 - :doc:`many_body` — Three classic spin and boson benchmarks covering the
   critical transverse-field Ising model (CFT central charge), Heisenberg /
   AKLT / Haldane chains, and the 1D Bose--Hubbard Mott transition.

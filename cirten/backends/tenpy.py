@@ -34,6 +34,7 @@ from .._ops import (
 from ..mpo import MPO
 from ..mps import MPS
 from ..site import Site
+from ._tdvp_native import evolve_native_1site_tdvp
 
 __all__ = ["TenPyBackend", "from_tenpy_mps", "to_tenpy_mpo", "to_tenpy_mps"]
 
@@ -152,22 +153,7 @@ def _apply_shift_to_mpo_tensors(
 
 
 def to_tenpy_mps(psi: MPS, tsites: list[TenPySite], *, force_complex: bool = False) -> TenPyMPS:
-    r"""Convert a ``cirten`` :class:`MPS` into a canonical TeNPy ``MPS``.
-
-    Parameters
-    ----------
-    psi : MPS
-        Backend-agnostic matrix product state.
-    tsites : list[TenPySite]
-        Matching TeNPy trivial-charge site objects.
-    force_complex : bool, optional
-        Promote tensors to ``complex128`` (required for real-time TDVP).
-
-    Returns
-    -------
-    TenPyMPS
-        Unit-norm canonical TeNPy ``MPS``.
-    """
+    r"""Convert a ``cirten`` :class:`MPS` into a unit-norm canonical TeNPy ``MPS``."""
     dtype = np.complex128 if (force_complex or is_complex_dtype(psi.dtype)) else np.float64
     bflat = [np.transpose(t.astype(dtype, copy=False), (1, 0, 2)) for t in psi.to_dense_tensors()]
     tpsi_cls: Any = TenPyMPS
@@ -187,33 +173,36 @@ def to_tenpy_mps(psi: MPS, tsites: list[TenPySite], *, force_complex: bool = Fal
 def from_tenpy_mps(
     tpsi: TenPyMPS, sites: tuple[Site, ...], *, normalize: bool = True, scale: float = 1.0
 ) -> MPS:
-    r"""Convert a TeNPy ``MPS`` into a backend-agnostic ``cirten`` :class:`MPS` without mutating ``tpsi``.
-
-    Parameters
-    ----------
-    tpsi : TenPyMPS
-        Source TeNPy ``MPS`` (copied internally before canonicalization).
-    sites : tuple[Site, ...]
-        Matching ``cirten`` :class:`Site` descriptors.
-    normalize : bool, optional
-        Return unit-norm MPS (default ``True``).
-    scale : float, optional
-        Scalar norm factor applied when ``normalize=False`` (default ``1.0``).
-
-    Returns
-    -------
-    MPS
-        Canonical ``cirten`` matrix product state centered at site ``0``.
-    """
+    r"""Convert a TeNPy ``MPS`` into a canonical ``cirten`` :class:`MPS` without mutating ``tpsi``."""
     n_sites = len(sites)
+    is_rc = (
+        n_sites > 1
+        and all(f == (0.0, 1.0) for f in tpsi.form[1:])
+        and tpsi.form[0] in ((0.0, 1.0), (1.0, 0.0), (1.0, 1.0))
+        and float(tpsi.norm) > 0.0
+    )
+    if is_rc:
+        tensors = [
+            tpsi.get_B(i, form=("Th" if i == 0 else "B"))
+            .transpose(["vL", "p", "vR"])
+            .to_ndarray()
+            .copy()
+            for i in range(n_sites)
+        ]
+        n0 = float(np.linalg.norm(tensors[0]))
+        if n0 > 0.0:
+            svs = [np.asarray(tpsi.get_SL(i), dtype=np.float64).copy() for i in range(n_sites)]
+            svs.append(np.array([1.0], dtype=np.float64))
+            factor = 1.0 if normalize else float(tpsi.norm) * float(scale)
+            tensors[0] = tensors[0] * (factor / n0)
+            return MPS._from_trusted_canonical(sites, tensors, svs, 0, abs(factor))
     work = tpsi.copy()
     if n_sites > 1:
         work.canonical_form()
-    tensors: list[np.ndarray] = []
-    for i in range(n_sites):
-        form = "Th" if i == 0 else "B"
-        arr = work.get_B(i, form=form).transpose(["vL", "p", "vR"]).to_ndarray()
-        tensors.append(arr)
+    tensors = [
+        work.get_B(i, form=("Th" if i == 0 else "B")).transpose(["vL", "p", "vR"]).to_ndarray()
+        for i in range(n_sites)
+    ]
     if not normalize:
         factor = float(work.norm) * float(scale)
         if factor != 1.0:
@@ -459,52 +448,61 @@ class TenPyBackend:
                 stacklevel=3,
             )
 
-        tsites, _, model, _ = to_tenpy_mpo(
-            hamiltonian, force_complex=True, energy_shift=energy_shift
-        )
-        tpsi = to_tenpy_mps(init_state, tsites, force_complex=True)
         dt_eff = float(energy_scale * dt)
-
-        psi_cur = from_tenpy_mps(tpsi, hamiltonian.sites, normalize=False, scale=init_norm)
-        if on_step is not None:
-            on_step(0, psi_cur)
-
-        max_bond_seen = psi_cur.max_bond_dim
-        warmup_max_bond_dim = max_bond_seen
-        max_norm_drift = 0.0
         n_two = min(int(two_site_warmup_steps), int(n_steps))
-        opts_two = {
-            "dt": dt_eff,
-            "N_steps": 1,
-            "trunc_params": {"chi_max": int(max_bond_dim), "svd_min": float(svd_min)},
-            "max_N_sites_per_ring": max(1000, hamiltonian.L + 10),
-        }
-        opts_one = {
-            "dt": dt_eff,
-            "N_steps": 1,
-            "max_N_sites_per_ring": max(1000, hamiltonian.L + 10),
-        }
+        max_norm_drift = 0.0
+        trunc_err = 0.0
 
-        eng_two: Any = tenpy_tdvp.TwoSiteTDVPEngine(tpsi, model, opts_two) if n_two > 0 else None
-        eng_one: Any = None
-        for step in range(1, int(n_steps) + 1):
-            if step <= n_two and eng_two is not None:
+        if n_two > 0:
+            tsites, _, model, _ = to_tenpy_mpo(
+                hamiltonian, force_complex=True, energy_shift=energy_shift
+            )
+            tpsi = to_tenpy_mps(init_state, tsites, force_complex=True)
+            psi_cur = from_tenpy_mps(tpsi, hamiltonian.sites, normalize=False, scale=init_norm)
+            if on_step is not None:
+                on_step(0, psi_cur)
+            max_bond_seen = psi_cur.max_bond_dim
+            opts_two = {
+                "dt": dt_eff,
+                "N_steps": 1,
+                "trunc_params": {"chi_max": int(max_bond_dim), "svd_min": float(svd_min)},
+                "max_N_sites_per_ring": max(1000, hamiltonian.L + 10),
+            }
+            eng_two: Any = tenpy_tdvp.TwoSiteTDVPEngine(tpsi, model, opts_two)
+            for step in range(1, n_two + 1):
                 eng_two.run()
                 tpsi = eng_two.psi
-            else:
-                if eng_one is None:
-                    eng_one = tenpy_tdvp.SingleSiteTDVPEngine(tpsi, model, opts_one)
-                eng_one.run()
-                tpsi = eng_one.psi
-            psi_cur = from_tenpy_mps(tpsi, hamiltonian.sites, normalize=False, scale=init_norm)
-            max_norm_drift = max(max_norm_drift, abs(float(psi_cur.norm) - init_norm))
-            max_bond_seen = max(max_bond_seen, psi_cur.max_bond_dim)
-            if step == n_two:
-                warmup_max_bond_dim = max_bond_seen
+                psi_cur = from_tenpy_mps(tpsi, hamiltonian.sites, normalize=False, scale=init_norm)
+                max_norm_drift = max(max_norm_drift, abs(float(psi_cur.norm) - init_norm))
+                max_bond_seen = max(max_bond_seen, psi_cur.max_bond_dim)
+                if on_step is not None:
+                    on_step(step, psi_cur)
+            warmup_max_bond_dim = max_bond_seen
+            trunc_err = float(eng_two.trunc_err.eps)
+        else:
+            psi_cur = (
+                init_state.copy().canonicalize(center=0, normalize=False).astype(np.complex128)
+            )
             if on_step is not None:
-                on_step(step, psi_cur)
+                on_step(0, psi_cur)
+            max_bond_seen = psi_cur.max_bond_dim
+            warmup_max_bond_dim = max_bond_seen
 
-        trunc_err = float(eng_two.trunc_err.eps) if eng_two is not None else 0.0
+        n_one = int(n_steps) - n_two
+        if n_one > 0:
+            psi_cur, one_max_bd, one_norm_drift = evolve_native_1site_tdvp(
+                hamiltonian,
+                psi_cur,
+                dt=dt_eff,
+                n_steps=n_one,
+                start_step=n_two,
+                init_norm=init_norm,
+                energy_shift=energy_shift,
+                on_step=on_step,
+            )
+            max_bond_seen = max(max_bond_seen, one_max_bd)
+            max_norm_drift = max(max_norm_drift, one_norm_drift)
+
         return psi_cur, {
             "backend": "tenpy",
             "max_bond_dim": max_bond_seen,

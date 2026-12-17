@@ -4,22 +4,25 @@ Fluxonium Superinductor Scaling & Array Dispersion (Di Paolo 2021 & Sorokanich 2
 Motivation
 ----------
 
-Fluxonium qubits employ series arrays of :math:`N_J \sim 40\text{--}120` Josephson
+Fluxonium qubits employ series arrays of :math:`N_J \sim 40\text{--}180` Josephson
 junctions (JJs) as compact superinductors. Replacing the array with a single bare inductor
 :math:`E_L^{\mathrm{bare}} = E_J^a / N_J` omits collective plasma excitations,
 nonlinear zero-point superinductance renormalization, and coherent quantum phase slips
 (CQPS) across the array junctions (Di Paolo *et al.*, 2021), yet direct many-body modeling
-spans Hilbert spaces up to :math:`9^{120} \approx 3.2 \times 10^{114}` states.
+spans Hilbert spaces up to :math:`9^{180} \approx 5.7 \times 10^{171}` states.
 
-This benchmark validates ``cirten`` across five tiers, with direct quantitative comparison
+This benchmark validates ``cirten`` across six tiers, with direct quantitative comparison
 against vector-PDF reference curves extracted from Di Paolo *et al.* (arXiv:1912.01018)
-Figs. 2(a), 3 (bottom panel), and 4(a): a small-chain exact diagonalization (ED) oracle
-(:math:`N_J = 4`), the closed-form linear array dispersion of Sorokanich *et al.* (2024)
-(:math:`N_J = 20`), the :math:`N_J = 40` flux sweep and zero-flux convergence study of
-Di Paolo Fig. 4(a), the :math:`N_J = 40` half-flux CQPS charge dispersion of Di Paolo
-Fig. 3 (:math:`z \in [0.06, 0.14]`), and the :math:`N_J = 120` heavy-fluxonium scaling
-test of Di Paolo Fig. 2(a) (:math:`E_J^b / h = 7.5\ \mathrm{GHz}`,
-:math:`C_J^b = 40\ \mathrm{fF}`).
+Figs. 2(a), 3 (bottom panel), 4(a), and 6 (Appendix B.3): a small-chain exact
+diagonalization (ED) oracle (:math:`N_J = 4`, spectra and charge matrix elements), the
+closed-form linear array dispersion of Sorokanich *et al.* (2024) (:math:`N_J = 20`), the
+:math:`N_J = 40` flux sweep and zero-flux convergence study of Di Paolo Fig. 4(a), the
+:math:`N_J = 40` half-flux CQPS charge dispersion of Di Paolo Fig. 3
+(:math:`z \in [0.06, 0.14]`), the :math:`N_J = 120` heavy-fluxonium scaling test of
+Di Paolo Fig. 2(a) (:math:`E_J^b / h = 7.5\ \mathrm{GHz}`, :math:`C_J^b = 40\ \mathrm{fF}`),
+and the :math:`N_J = 180` heavy-fluxonium transition matrix-element benchmark of Di Paolo
+Fig. 6 (:math:`|\langle i | \hat{n} | j \rangle|`, :math:`|\langle i | \cos\hat{\phi} | j \rangle|`,
+and :math:`|\langle i | \sin\hat{\phi} | j \rangle|`).
 
 System and Hamiltonian
 ----------------------
@@ -103,19 +106,23 @@ Method
   density matrix renormalization group (:func:`~cirten.dmrg`, bond dimension
   ``max_bond_dim`` denoted :math:`\chi` in plots and tables)—using 4-state multi-target
   DMRG (MTDMRG, ``multitarget=True``) at :math:`N_J = 4`, orthogonalized multi-state DMRG
-  at :math:`N_J = 40, 120`, and ground-state DMRG at :math:`N_J = 20` with exact
-  energy-variance diagnostics :math:`\sigma_E`—and :func:`~cirten.tangent_excitations` for
-  finite-MPS quasiparticle excitation ansatz (QEA) modes at :math:`N_J = 20`.
+  at :math:`N_J = 40, 120, 180`, and ground-state DMRG at :math:`N_J = 20` with exact
+  energy-variance diagnostics :math:`\sigma_E`—:func:`~cirten.transition_elements` for
+  charge matrix elements :math:`|\langle i | \hat{n} | j \rangle|` (with
+  :math:`\hat{n} = \frac{1}{N_J}\sum_{k=1}^{N_J} \hat{n}_k`) alongside exact string MPOs
+  for :math:`\cos\hat{\phi}` and :math:`\sin\hat{\phi}` (:math:`\hat{\phi} = \sum_k \hat{\theta}_k`),
+  and :func:`~cirten.tangent_excitations` for finite-MPS quasiparticle excitation ansatz
+  (QEA) modes at :math:`N_J = 20`.
 - **Benchmark-side setup:** Exact branch capacitance inversion for :math:`E_{\mathrm{cap}}`
   and local charge-basis diagonalization shared with :doc:`rui2025_jj_array`, plus the
   analytical path-Laplacian dispersion oracle, a harmonic-oscillator single-mode fluxonium
-  diagonalizer evaluating both quadratic and Di Paolo Eq. (4) potentials alongside
-  :math:`\langle T \rangle_k` for Eq. (6), and exact vector-PDF reference curves extracted
-  from Di Paolo *et al.* (arXiv:1912.01018) Figs. 2(a), 3 (bottom panel), and 4(a) via
-  ``pdftocairo -svg`` calibrated linearly to major axis ticks and visually verified by
-  marker-to-PNG overlays. For Fig. 3 CQPS sweeps, local cutoff :math:`d = 12` avoids
-  splitting above-barrier near-degenerate charge doublets at :math:`n_g = 0.5`, removing a
-  :math:`\sim 0.1\ \mathrm{MHz}` basis artifact that appears at odd :math:`d = 9`.
+  diagonalizer evaluating both quadratic and Di Paolo Eq. (4)/Eq. (B12) spectra, matrix
+  elements, and :math:`\langle T \rangle_k` for Eq. (6), and exact vector-PDF reference
+  curves extracted from Di Paolo *et al.* (arXiv:1912.01018) Figs. 2(a), 3 (bottom panel),
+  4(a), and 6 via ``pdftocairo -svg`` calibrated linearly to major axis ticks and visually
+  verified by marker-to-PNG overlays. For Fig. 3 CQPS sweeps, local cutoff :math:`d = 12`
+  avoids splitting above-barrier near-degenerate charge doublets at :math:`n_g = 0.5`,
+  removing a :math:`\sim 0.1\ \mathrm{MHz}` basis artifact that appears at odd :math:`d = 9`.
 
 Results and Verification
 ------------------------
@@ -137,16 +144,24 @@ Results and Verification
    :math:`D = 5`, :math:`\chi = 48`): ``cirten`` converges within :math:`\le 0.13\ \mathrm{MHz}`
    across :math:`\chi = 24 \to 48` and matches Di Paolo DMRG within :math:`0.04\text{--}2.50\ \mathrm{MHz}`
    (including the :math:`7.05\ \mathrm{MHz}` half-flux splitting and :math:`4.781\ \mathrm{GHz}`
-   :math:`f_{02}` plasmon).
+   :math:`f_{02}` plasmon). **(d)** :math:`N_J = 180` heavy-fluxonium charge matrix
+   elements (Fig. 6, :math:`\dim \approx 9^{180}`, exact :math:`D = 5`) via
+   :func:`~cirten.transition_elements`: ``cirten`` captures the sharp plasmon--fluxon
+   crossing between :math:`0.25\,\Phi_0` and :math:`0.40\,\Phi_0`, matches all 26 published
+   Fig. 6 DMRG matrix elements (:math:`|\hat{n}|`, :math:`|\cos\hat{\phi}|`,
+   :math:`|\sin\hat{\phi}|`) to :math:`\le 0.00224`, and converges across
+   :math:`\chi = 32 \to 48` to :math:`\le 3.05 \times 10^{-5}` (:math:`\sigma_E \le 3.5\ \mathrm{MHz}`).
 
-All five tiers pass (``passed: true``, wall time ``6673.60 s`` across 34 parallel DMRG
-solves on 16 CPU workers).
+All six tiers pass (``passed: true``, Tiers 1--5 wall time ``6673.60 s`` across 34 parallel
+solves on 16 CPU workers; Tier 6 wall time ``14640.95 s`` across 6 parallel :math:`N_J = 180`
+solves on 6 Linux x86_64 workers).
 
 - **ED and Sorokanich oracles:** At :math:`N_J = 4`, 4-state MTDMRG matches
-  :func:`~cirten.exact_diag` to :math:`7.11 \times 10^{-14}\ \mathrm{GHz}`. At
-  :math:`N_J = 20`, linearized normal modes match Sorokanich *et al.*'s analytical
-  dispersion to :math:`8.71 \times 10^{-8}\ \mathrm{GHz}` while nonlinear QEA exhibits the
-  expected :math:`1.24\%` anharmonic redshift.
+  :func:`~cirten.exact_diag` to :math:`7.11 \times 10^{-14}\ \mathrm{GHz}` on energies and
+  :math:`2.79 \times 10^{-15}` on charge matrix elements via
+  :func:`~cirten.transition_elements`. At :math:`N_J = 20`, linearized normal modes match
+  Sorokanich *et al.*'s analytical dispersion to :math:`8.71 \times 10^{-8}\ \mathrm{GHz}`
+  while nonlinear QEA exhibits the expected :math:`1.24\%` anharmonic redshift.
 - **Di Paolo Fig. 4(a) and resolution of the zero-flux residual:** Across
   :math:`\Phi_{\mathrm{ext}}/\Phi_0 \in \{0, 0.25, 0.4, 0.5\}`, ``cirten`` DMRG
   (:math:`d = 9, \chi = 32`) reproduces Di Paolo Fig. 4(a)'s published DMRG transitions
@@ -198,8 +213,27 @@ solves on 16 CPU workers).
   :math:`E_L/h \simeq 1.27\ \mathrm{GHz}`, whereas the curves actually plotted in Fig. 2a
   correspond to the stated :math:`N_J = 120` circuit parameters with
   :math:`E_L^{\mathrm{ren}}/h = 1.0548\ \mathrm{GHz}`.)
+- **Di Paolo Fig. 6 (:math:`N_J = 180`) transition matrix elements:** Extending to the
+  :math:`N_J = 180` heavy fluxonium of Di Paolo Appendix B.3
+  (:math:`\dim = 9^{180} \approx 5.7 \times 10^{171}`, exact compressed MPO :math:`D = 5`),
+  3-state orthogonalized DMRG evaluates :math:`|\langle i | \hat{n} | j \rangle|` via
+  :func:`~cirten.transition_elements` and :math:`|\langle i | \cos\hat{\phi} | j \rangle|`,
+  :math:`|\langle i | \sin\hat{\phi} | j \rangle|` via exact string MPOs across
+  :math:`\Phi_{\mathrm{ext}}/\Phi_0 \in \{0, 0.25, 0.4, 0.5\}`. Across all 26 published
+  Fig. 6 DMRG matrix elements, ``cirten`` agrees to :math:`\le 0.00224`
+  (:math:`0.00031\text{--}0.00034` on :math:`|n_{ij}|` for :math:`\Phi_{\mathrm{ext}} \ge 0.25\,\Phi_0`,
+  and :math:`0.00224` on :math:`|n_{12}|` at :math:`\Phi_{\mathrm{ext}} = 0` due to
+  :math:`d = 9` vs. Di Paolo's :math:`d = 15`), while reproducing :math:`f_{01}` within
+  :math:`0.26\text{--}3.23\ \mathrm{MHz}` (including the :math:`2.96\ \mathrm{MHz}`
+  half-flux splitting) and capturing the sharp plasmon--fluxon crossing between
+  :math:`0.25\,\Phi_0` and :math:`0.40\,\Phi_0` (:math:`|n_{01}|: 0.8112 \to 0.0030`,
+  :math:`|n_{02}|: 0.0066 \to 0.8033`, and :math:`|n_{12}| = 0.7936` at :math:`0.5\,\Phi_0`).
+  Bond-dimension checks (:math:`\chi = 32 \to 48` at :math:`\Phi_{\mathrm{ext}}/\Phi_0 \in \{0.25, 0.4\}`)
+  shift :math:`f_{01}` by only :math:`0.39\text{--}28.1\ \mathrm{kHz}` and
+  :math:`|n_{ij}|` by :math:`6.31 \times 10^{-6}\text{--}3.05 \times 10^{-5}` while
+  reducing :math:`\sigma_E` :math:`\sim 20\times` to :math:`1.97\text{--}3.46\ \mathrm{MHz}`.
 
-.. list-table:: Verified metrics across all five tiers (``benchmarks/results/bench_2b_dipaolo2021_fluxonium_array.json``; exact :math:`D = 5` on all :math:`C_0 = 0` runs).
+.. list-table:: Verified metrics across all six tiers (``benchmarks/results/bench_2b_dipaolo2021_fluxonium_array.json``; exact :math:`D = 5` on all :math:`C_0 = 0` runs).
    :header-rows: 1
    :widths: 22 18 28 32
 
@@ -209,8 +243,8 @@ solves on 16 CPU workers).
      - Paper Reference / Convergence Check
    * - ED oracle (:math:`N_J = 4`)
      - :math:`\Phi_{\mathrm{ext}} = 0.35\,\Phi_0`, :math:`d = 5, \chi = 32`
-     - 4-state MTDMRG
-     - Max err vs. ED: :math:`7.11 \times 10^{-14}\ \mathrm{GHz}`
+     - 4-state MTDMRG + :func:`~cirten.transition_elements`
+     - Max err vs. ED: :math:`7.11 \times 10^{-14}\ \mathrm{GHz}` (:math:`E`), :math:`2.79 \times 10^{-15}` (:math:`|n_{ij}|`)
    * - Sorokanich (:math:`N_J = 20`)
      - Open chain (:math:`E_J^b = 0`), :math:`d = 5, \chi = 16`
      - QEA :math:`31.6337, 36.9873, 38.3125\ \mathrm{GHz}`
@@ -227,6 +261,10 @@ solves on 16 CPU workers).
      - :math:`\Phi_{\mathrm{ext}}/\Phi_0 \in \{0, 0.25, 0.4, 0.5\}`, :math:`d = 9, \chi = 48`, :math:`\dim \approx 3.2 \times 10^{114}`
      - :math:`f_{01} = 5.2845, 5.1972, 3.5247, 0.00705\ \mathrm{GHz}` (:math:`0.5\,\Phi_0` :math:`f_{02} = 4.7811\ \mathrm{GHz}`; :math:`\sigma_E = 0.95\text{--}1.13\ \mathrm{MHz}`)
      - :math:`\chi = 24` vs. :math:`48`: :math:`0.005\text{--}0.126\ \mathrm{MHz}`; vs. Fig. 2(a) DMRG (:math:`5.2820, 5.1952, 3.5247, 0.0072\ \mathrm{GHz}`): :math:`0.04\text{--}2.50\ \mathrm{MHz}` (:math:`0.5\,\Phi_0` :math:`f_{02}` diff :math:`1.40\ \mathrm{MHz}`)
+   * - Di Paolo Fig. 6 (:math:`N_J = 180`)
+     - :math:`\Phi_{\mathrm{ext}}/\Phi_0 \in \{0, 0.25, 0.4, 0.5\}`, :math:`d = 9, \chi = 32, 48`, :math:`\dim \approx 9^{180}`
+     - :math:`f_{01} = 5.1466, 5.1010, 2.4810, 0.00296\ \mathrm{GHz}`; :math:`|n_{01}| = 0.8157, 0.8112, 0.0030, 0.0021`; :math:`|n_{02}| = 0, 0.0066, 0.8033, 0.0108`; :math:`|n_{12}| = 1.0854, 0.0133, 0.0182, 0.7936`
+     - All 26 Fig. 6 ME (:math:`|\hat{n}|, |\cos\hat{\phi}|, |\sin\hat{\phi}|`) err :math:`\le 0.00224` (:math:`|n_{ij}| \le 3.4\times 10^{-4}` for :math:`\Phi \ge 0.25`); :math:`f_{01}` diff :math:`0.26\text{--}3.23\ \mathrm{MHz}`; :math:`\chi = 32 \to 48`: :math:`\Delta f_{01} \le 28.1\ \mathrm{kHz}`, :math:`\Delta|n_{ij}| \le 3.05\times 10^{-5}` (:math:`\sigma_E = 1.97\text{--}3.46\ \mathrm{MHz}`)
 
 .. raw:: html
 
@@ -242,7 +280,7 @@ solves on 16 CPU workers).
    * - Physical constant & local basis
      - :math:`e^2 / (2h) = 19.370155\ \mathrm{GHz}\cdot\mathrm{fF}`; local charge-basis cutoff :math:`|n| \le 25` truncated to :math:`d \in \{5, 7, 9, 11, 12, 13\}`; MPO compression ``rtol = abs_tol = 1e-13``; single-mode fluxonium reference diagonalized in an :math:`n_{\mathrm{osc}} = 100\text{--}120` harmonic-oscillator basis
    * - Vector-PDF reference extraction
-     - Di Paolo *et al.* (arXiv:1912.01018) Figs. 2(a), 3 (bottom panel, after Ghostscript ``pdfwrite`` sanitization of page 7), and 4(a) parsed from ``pdftocairo -svg`` paths, linearly calibrated to major axis ticks (calibration residuals :math:`\le 9.87 \times 10^{-5}\ \mathrm{GHz}`, :math:`1.20 \times 10^{-5}\,\Phi_0`, :math:`2.52 \times 10^{-4}` decades) and verified visually against 200-dpi PNG overlays
+     - Di Paolo *et al.* (arXiv:1912.01018) Figs. 2(a), 3 (bottom panel, after Ghostscript ``pdfwrite`` sanitization of page 7), 4(a), and 6 (Appendix B.3 circle centers) parsed from ``pdftocairo -svg`` paths, linearly calibrated to major axis ticks (calibration residuals :math:`\le 9.87 \times 10^{-5}\ \mathrm{GHz}`, :math:`1.20 \times 10^{-5}\,\Phi_0`, :math:`2.52 \times 10^{-4}` decades) and verified visually against 200-dpi PNG overlays
    * - Tier 1: ED oracle (:math:`N_J = 4`)
      - :math:`C_0 = 0`, :math:`E_J^a = 22.1`, :math:`E_C^a = 0.883`, :math:`E_J^b = 8.9`, :math:`E_C^b = 2.58\ \mathrm{GHz}`, :math:`\Phi_{\mathrm{ext}} = 0.35\,\Phi_0`, :math:`d = 5`; ``exact_diag(n_states=4)`` vs. ``dmrg(n_states=4, multitarget=True, max_bond_dim=32, max_sweeps=25)``
    * - Tier 2: Sorokanich (:math:`N_J = 20`)
@@ -253,6 +291,8 @@ solves on 16 CPU workers).
      - :math:`C_0 = 0`, :math:`C_J^b = 7.5\ \mathrm{fF}`, :math:`E_J^b = 8.9\ \mathrm{GHz}`, :math:`\omega_p/2\pi = 12.5\ \mathrm{GHz}`, :math:`\Phi_{\mathrm{ext}} = 0.5\,\Phi_0`, :math:`n_g \in \{0, 0.5\}`, :math:`z \in \{0.06, 0.08, 0.10, 0.12, 0.14\}`, :math:`d = 12`; ``dmrg(n_states=2, max_bond_dim=32, max_sweeps=20, tol_energy=1e-10, tol_entropy=1e-4)`` plus ``max_bond_dim=48`` convergence checks at :math:`z \in \{0.06, 0.10, 0.14\}`
    * - Tier 5: Di Paolo Fig. 2(a) (:math:`N_J = 120`)
      - :math:`C_0 = 0`, :math:`z = 0.03`, :math:`\omega_p/2\pi = 25.0\ \mathrm{GHz}` (:math:`E_J^a = 132.6291`, :math:`E_C^a = 0.5890\ \mathrm{GHz}`), :math:`E_J^b = 7.5\ \mathrm{GHz}`, :math:`C_J^b = 40.0\ \mathrm{fF}` (:math:`E_C^b = 0.4843\ \mathrm{GHz}`), :math:`\Phi_{\mathrm{ext}}/\Phi_0 \in \{0, 0.25, 0.4, 0.5\}`, :math:`d = 9`; ``dmrg(n_states=2)`` (``n_states=3`` at :math:`0.5\,\Phi_0`) at ``max_bond_dim=24`` (``tol_energy=1e-7``) and ``max_bond_dim=48`` (``tol_energy=1e-8``), ``max_sweeps=20, tol_entropy=1e-4``
+   * - Tier 6: Di Paolo Fig. 6 (:math:`N_J = 180`)
+     - Same heavy-fluxonium junction parameters as Tier 5 at :math:`N_J = 180` (:math:`d = 9`, exact :math:`D = 5`), :math:`\Phi_{\mathrm{ext}}/\Phi_0 \in \{0, 0.25, 0.4, 0.5\}`; ``dmrg(n_states=3, max_bond_dim=32, max_sweeps=20, tol_energy=1e-7, tol_entropy=1e-4)`` plus ``max_bond_dim=48`` (``tol_energy=1e-8``) convergence checks at :math:`\Phi_{\mathrm{ext}}/\Phi_0 \in \{0.25, 0.4\}`; charge matrix elements via ``transition_elements(..., "n_shift", coeffs=1/N_J)`` and :math:`\cos\hat{\phi}/\sin\hat{\phi}` via exact string MPOs
 
 .. raw:: html
 

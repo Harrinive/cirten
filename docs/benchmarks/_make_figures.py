@@ -85,6 +85,13 @@ def _panel_label(ax: plt.Axes, text: str, x: float = -0.14, y: float = 1.05) -> 
     )
 
 
+def _sci_tex(val: float, digits: int = 1) -> str:
+    """Format a positive float as LaTeX mantissa x 10^{exp}."""
+    exp = math.floor(math.log10(max(val, 1e-30)))
+    man = val / (10.0**exp)
+    return f"{man:.{digits}f}\\times 10^{{{exp}}}"
+
+
 def _compile_circuitikz(stem: str) -> None:
     """Compile a LaTeX circuitikz schematic in ``_circuits/<stem>.tex`` to SVG.
 
@@ -321,7 +328,7 @@ def make_dipaolo2021() -> None:
     f2_bare = np.array([r["single_mode_bare_f01_GHz"] for r in f2])
     f2_half = f2[-1]
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(9.8, 3.15))
+    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(9.2, 6.0))
 
     # Panel (a): Di Paolo Fig. 4(a) (N_J = 40)
     ax1.plot(flux4, f4_bare, ":", color=MUTED, lw=1.2, label="Bare SM ($E_L = E_J^a/N_J$)")
@@ -462,7 +469,87 @@ def make_dipaolo2021() -> None:
     )
     _panel_label(ax3, "(c)")
 
-    fig.tight_layout(w_pad=1.6)
+    # Panel (d): Di Paolo Fig. 6 Heavy Fluxonium Charge Matrix Elements (N_J = 180, dim ~ 9^180)
+    f6 = data["dipaolo_fig6_NJ180_matrix_elements"]
+    flux6 = np.array([r["flux_ext"] for r in f6], dtype=float)
+    me_specs = [
+        ("n_01", BLUE, "o", "$\\vert\\langle 0\\vert \\hat{n} \\vert 1\\rangle\\vert$"),
+        ("n_02", VERMILION, "^", "$\\vert\\langle 0\\vert \\hat{n} \\vert 2\\rangle\\vert$"),
+        ("n_12", GREEN, "D", "$\\vert\\langle 1\\vert \\hat{n} \\vert 2\\rangle\\vert$"),
+    ]
+    for key, col, mk, lbl in me_specs:
+        y_dmrg = np.array([r["matrix_elements_dmrg"][key] for r in f6], dtype=float)
+        y_sm = np.array([r["matrix_elements_single_mode_eqB12"][key] for r in f6], dtype=float)
+        ax4.plot(flux6, y_sm, "--", color=col, lw=1.15, alpha=0.65)
+        ax4.plot(flux6, y_dmrg, f"{mk}-", color=col, ms=4.8, lw=1.55, zorder=4, label=lbl)
+        pts_x = [r["flux_ext"] for r in f6 if key in r["matrix_elements_paper_fig6"]]
+        pts_y = [
+            r["matrix_elements_paper_fig6"][key]
+            for r in f6
+            if key in r["matrix_elements_paper_fig6"]
+        ]
+        if pts_x:
+            ax4.plot(
+                pts_x,
+                pts_y,
+                "s",
+                mfc="none",
+                mec=DARK,
+                ms=7.2,
+                mew=0.95,
+                zorder=5,
+            )
+    ax4.plot(
+        [],
+        [],
+        "s",
+        mfc="none",
+        mec=DARK,
+        ms=7.0,
+        mew=0.95,
+        label="Di Paolo Fig. 6 DMRG",
+    )
+    ax4.plot([], [], "--", color=MUTED, lw=1.15, label="Single-mode Eq. (B12)")
+    ax4.set_xticks(flux6)
+    ax4.set_ylim(-0.07, 1.50)
+    ax4.set_xlabel("External flux $\\Phi_{\\mathrm{ext}} / \\Phi_0$")
+    ax4.set_ylabel("Charge matrix element $\\vert\\langle i\\vert \\hat{n} \\vert j\\rangle\\vert$")
+    ax4.grid(True, alpha=0.22, lw=0.6)
+    ax4.legend(
+        loc="upper center",
+        ncol=3,
+        fontsize=6.2,
+        columnspacing=0.9,
+        handletextpad=0.45,
+        frameon=True,
+        framealpha=0.95,
+        edgecolor="#E0E0E0",
+        labelspacing=0.28,
+    )
+    max_all_err = max(float(r["max_me_abs_err_vs_paper"]) for r in f6)
+    chi48_diffs = [
+        float(r["chi32_vs_48_max_n_me_diff"]) for r in f6 if "chi32_vs_48_max_n_me_diff" in r
+    ]
+    chi48_stds = [max(float(s) for s in r["chi48_stds_MHz"]) for r in f6 if "chi48_stds_MHz" in r]
+    conv_line = (
+        f"\n$\\chi=32\\to 48$: $\\Delta\\vert n_{{ij}}\\vert\\leq {_sci_tex(max(chi48_diffs), 2)}$"
+        f" ($\\sigma_E\\leq {max(chi48_stds):.1f}$ MHz)"
+        if chi48_diffs and chi48_stds
+        else ""
+    )
+    ax4.text(
+        0.97,
+        0.78,
+        f"$N_J=180$ ($\\dim\\approx 9^{{180}}$): all ME max err ${max_all_err:.4f}${conv_line}",
+        transform=ax4.transAxes,
+        ha="right",
+        va="top",
+        fontsize=6.15,
+        bbox=dict(boxstyle="round,pad=0.22", facecolor=LIGHT_BG, edgecolor="#CCCCCC", lw=0.7),
+    )
+    _panel_label(ax4, "(d)")
+
+    fig.tight_layout(w_pad=1.8, h_pad=1.8)
     _save(fig, "dipaolo2021_fluxonium_results")
 
 
@@ -888,7 +975,212 @@ def make_qilimanjaro2026() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 3a. TFIM & CFT c = 1/2
+# 2f. Goto (2025) Real-Space Waveguide QED & Dicke Superradiance
+# ---------------------------------------------------------------------------
+def make_goto2025() -> None:
+    _compile_circuitikz("goto2025_waveguide_qed_schematic")
+    data = _load("bench_2f_goto2025_waveguide_qed")
+    f4 = data["fig4_single_qubit_summary"]
+    f6 = data["fig6_superradiance_summary"]
+    tr = data["trajectories"]
+    r1 = tr["fig4_Nq1_chi32"]
+    r2 = tr["fig6_Nq2_chi40"]
+    r3 = tr["fig6_Nq3_chi48"]
+
+    t1 = np.array(r1["times"], dtype=float)
+    p1 = np.array(r1["P_avg"], dtype=float)
+    g1 = np.array(r1["gamma_avg"], dtype=float)
+    t2 = np.array(r2["times"], dtype=float)
+    p2 = np.array(r2["P_avg"], dtype=float)
+    t3 = np.array(r3["times"], dtype=float)
+    p3 = np.array(r3["P_avg"], dtype=float)
+
+    snap_t = np.array(r1["wavepacket_times"], dtype=float)
+    snap_dn = np.array(r1["wavepacket_delta_n"], dtype=float)  # (n_t, N_wg)
+    n_wg = snap_dn.shape[1]
+    omega = 40.0 / (2.0 * np.pi)
+
+    fig, axes = plt.subplots(2, 2, figsize=(9.2, 6.1))
+    (ax1, ax2), (ax3, ax4) = axes
+
+    # Panel (a): Signed spacetime map of Delta n_i(t) showing light cone & standing-wave reflections
+    vabs = float(np.percentile(np.abs(snap_dn), 99.0))
+    im = ax1.imshow(
+        snap_dn,
+        origin="lower",
+        aspect="auto",
+        extent=[1.0, float(n_wg), float(snap_t[0]), float(snap_t[-1])],
+        cmap="RdBu_r",
+        vmin=-max(vabs, 1e-4),
+        vmax=max(vabs, 1e-4),
+    )
+    t_lc1 = np.linspace(0.0, 100.0 / omega, 80)
+    t_lc2 = np.linspace(100.0 / omega, 200.0 / omega, 80)
+    ax1.plot(100.0 + omega * t_lc1, t_lc1, "--", color=DARK, lw=1.0, alpha=0.75)
+    ax1.plot(100.0 - omega * t_lc1, t_lc1, "--", color=DARK, lw=1.0, alpha=0.75)
+    ax1.plot(200.0 - omega * (t_lc2 - 100.0 / omega), t_lc2, "--", color=DARK, lw=1.0, alpha=0.75)
+    ax1.plot(omega * (t_lc2 - 100.0 / omega), t_lc2, "--", color=DARK, lw=1.0, alpha=0.75)
+    ax1.axhline(float(f4["t_revival_exact_10pi"]), color=DARK, ls=":", lw=1.0, alpha=0.85)
+    ax1.text(
+        8.0,
+        float(f4["t_revival_exact_10pi"]) + 1.0,
+        "$t_r = 10\\pi$",
+        color=DARK,
+        fontsize=7.6,
+        fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.78),
+    )
+    cbar = fig.colorbar(im, ax=ax1, pad=0.02, fraction=0.046)
+    cbar.set_label("$\\Delta n_i(t)$", fontsize=8.2)
+    cbar.ax.tick_params(labelsize=7.2)
+    ax1.set_xlabel("Waveguide site $i$")
+    ax1.set_ylabel("Time $t\\omega_q$")
+    ax1.set_title("Real-space waveguide occupation shift $\\Delta n_i(t)$", fontsize=9.2, pad=5)
+    _panel_label(ax1, "(a)")
+
+    # Panel (b): Goto Fig. 4(a) single-qubit population & boundary revival
+    p4_t = np.array([float(k) for k in f4["paper_fig4a_ref"]], dtype=float)
+    p4_v = np.array([float(v) for v in f4["paper_fig4a_ref"].values()], dtype=float)
+    ax2.plot(t1, p1, "-", color=BLUE, lw=1.85, zorder=3, label="cirten TDVP ($\\chi=32$)")
+    ax2.plot(
+        p4_t,
+        p4_v,
+        "s",
+        mfc="none",
+        mec=DARK,
+        ms=6.6,
+        mew=1.0,
+        zorder=4,
+        label="Goto (2025) Fig. 4(a)",
+    )
+    ax2.axvline(float(f4["t_revival_exact_10pi"]), color=MUTED, ls=":", lw=1.15)
+    ax2.text(
+        float(f4["t_revival_exact_10pi"]) - 0.8,
+        0.79,
+        "$t_r = 10\\pi$",
+        ha="right",
+        va="center",
+        fontsize=7.5,
+        color=MUTED,
+    )
+    ax2.set_xlim(0.0, 40.8)
+    ax2.set_ylim(0.63, 1.02)
+    ax2.set_xlabel("Time $t\\omega_q$")
+    ax2.set_ylabel("Qubit population $P_1(t)$")
+    ax2.set_title("Single-qubit decay & boundary revival (Fig. 4a)", fontsize=9.2, pad=5)
+    ax2.grid(True, alpha=0.22, lw=0.6)
+    ax2.legend(loc="lower left", fontsize=7.2, frameon=True, framealpha=0.94, edgecolor="#E0E0E0")
+    g_conv_pct = float(f4["chi24_vs_32_gamma_rel_diff"]) * 100.0
+    ax2.text(
+        0.97,
+        0.96,
+        f"vs. Fig. 4(a): $\\leq {float(f4['max_P_diff_vs_paper']):.4f}$\n"
+        f"Revival min: $t = {float(f4['t_revival_tdvp']):.1f}$ ($10\\pi = 31.4$)\n"
+        f"$\\bar{{\\gamma}}_1$ ($\\chi=24\\to 32$): ${g_conv_pct:.2f}\\%$",
+        transform=ax2.transAxes,
+        ha="right",
+        va="top",
+        fontsize=6.7,
+        bbox=dict(boxstyle="round,pad=0.22", facecolor=LIGHT_BG, edgecolor="#CCCCCC", lw=0.7),
+    )
+    _panel_label(ax2, "(b)")
+
+    # Panel (c): Goto Fig. 4(b) non-Markovian time-dependent decay rate gamma_1(t)
+    g4_t = np.array([float(k) for k in f4["paper_fig4b_ref"]], dtype=float)
+    g4_v = np.array([float(v) for v in f4["paper_fig4b_ref"].values()], dtype=float)
+    ax3.plot(t1, g1 * 1e2, "-", color=BLUE, lw=1.7, zorder=3, label="cirten TDVP ($\\chi=32$)")
+    ax3.plot(
+        g4_t,
+        g4_v * 1e2,
+        "s",
+        mfc="none",
+        mec=DARK,
+        ms=6.4,
+        mew=1.0,
+        zorder=4,
+        label="Goto (2025) Fig. 4(b)",
+    )
+    ax3.axhline(
+        float(f4["gamma_fgr_analytic"]) * 1e2,
+        color=VERMILION,
+        ls="--",
+        lw=1.25,
+        label=f"Analytic FGR ({float(f4['gamma_fgr_analytic']) * 1e2:.2f})",
+    )
+    ax3.axhline(0.0, color=DARK, lw=0.7, alpha=0.45)
+    ax3.axvline(float(f4["t_revival_exact_10pi"]), color=MUTED, ls=":", lw=1.1)
+    ax3.axvspan(10.0, 20.0, color=SKY, alpha=0.12)
+    ax3.set_xlim(0.0, 40.8)
+    ax3.set_ylim(-2.8, 2.2)
+    ax3.set_xlabel("Time $t\\omega_q$")
+    ax3.set_ylabel("Decay rate $\\gamma_1(t) / \\omega_q \\ (\\times 10^{-2})$")
+    ax3.set_title("Non-Markovian decay rate (Fig. 4b)", fontsize=9.2, pad=5)
+    ax3.grid(True, alpha=0.22, lw=0.6)
+    ax3.legend(loc="lower left", fontsize=6.6, frameon=True, framealpha=0.94, edgecolor="#E0E0E0")
+    ax3.text(
+        0.59,
+        0.13,
+        f"$\\bar{{\\gamma}}_1[10,20] = {float(f4['mean_gamma_10_20_tdvp']) * 1e2:.3f}\\times 10^{{-2}}$\n"
+        f"(Goto: ${float(f4['mean_gamma_10_20_paper']) * 1e2:.3f}\\times 10^{{-2}}$)",
+        transform=ax3.transAxes,
+        ha="center",
+        va="bottom",
+        fontsize=6.2,
+        bbox=dict(boxstyle="round,pad=0.18", facecolor=LIGHT_BG, edgecolor="#CCCCCC", lw=0.7),
+    )
+    _panel_label(ax3, "(c)")
+
+    # Panel (d): Goto Fig. 6(a) collective Dicke superradiance N_q = 1, 2, 3
+    mask1 = t1 <= 30.0 + 1e-9
+    ax4.plot(t1[mask1], p1[mask1], "-", color=BLUE, lw=1.75, label="$N_q = 1$ ($\\chi=32$)")
+    ax4.plot(t2, p2, "-", color=GREEN, lw=1.75, label="$N_q = 2$ ($\\chi=40$)")
+    ax4.plot(t3, p3, "-", color=VERMILION, lw=1.75, label="$N_q = 3$ ($\\chi=48$)")
+    gamma_ref = float(f4["mean_gamma_10_20_tdvp"])
+    p2_mk = (1.0 + gamma_ref * t2) * np.exp(-2.0 * gamma_ref * t2)
+    ax4.plot(t2, p2_mk, "--", color=DARK, lw=1.2, alpha=0.8, label="$N_q = 2$ Markov (Eq. 25)")
+    for idx_q, nq_key in enumerate(("1", "2", "3")):
+        pt_d = f6["paper_fig6a_ref"][nq_key]
+        ts_p = np.array([float(k) for k in pt_d], dtype=float)
+        vs_p = np.array([float(v) for v in pt_d.values()], dtype=float)
+        ax4.plot(
+            ts_p,
+            vs_p,
+            "s",
+            mfc="none",
+            mec=DARK,
+            ms=6.2,
+            mew=0.95,
+            zorder=5,
+            label="Goto (2025) Fig. 6(a)" if idx_q == 0 else None,
+        )
+    ax4.set_xlim(0.0, 30.8)
+    ax4.set_ylim(0.55, 1.02)
+    ax4.set_xlabel("Time $t\\omega_q$")
+    ax4.set_ylabel("Averaged population $\\bar{P}_{N_q}(t)$")
+    ax4.set_title("Collective Dicke superradiance (Fig. 6a)", fontsize=9.2, pad=5)
+    ax4.grid(True, alpha=0.22, lw=0.6)
+    ax4.legend(loc="lower left", fontsize=6.8, frameon=True, framealpha=0.94, edgecolor="#E0E0E0")
+    max_p6 = max(float(v) for v in f6["fig6_P_diffs_vs_paper"].values())
+    ax4.text(
+        0.97,
+        0.96,
+        f"vs. Fig. 6(a): $\\leq {max_p6:.4f}$\n"
+        f"$N_q=2$ Markov diff: ${float(f6['Nq2_markov_max_P_diff']):.4f}$\n"
+        f"Rescaled $N_q=3$: ${float(f6['median_rescaled_Nq3']):.2f}$ (exact $3$)",
+        transform=ax4.transAxes,
+        ha="right",
+        va="top",
+        fontsize=6.6,
+        bbox=dict(boxstyle="round,pad=0.20", facecolor=LIGHT_BG, edgecolor="#CCCCCC", lw=0.7),
+    )
+    _panel_label(ax4, "(d)")
+
+    fig.tight_layout(w_pad=1.9, h_pad=1.8)
+    _save(fig, "goto2025_waveguide_qed_results")
+
+
+# ---------------------------------------------------------------------------
+# 3a. TFIM, CFT c = 1/2, Exact JW Correlators & Dynamical Spectra
 # ---------------------------------------------------------------------------
 def make_tfim_cft() -> None:
     data = _load("bench_3a_tfim_cft")
@@ -896,8 +1188,11 @@ def make_tfim_cft() -> None:
     ls = np.array([r["L"] for r in rows], dtype=float)
     cs = np.array([r["c_fit"] for r in rows], dtype=float)
     c_inf = float(data["c_extrap_inf"])
+    sp_c = data["spectral_L32_critical_jw"]
+    sp_p = data["spectral_L32_paramagnetic_jw"]
+    corr = data["correlator_L100_jw"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 2.95))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(10.2, 3.05))
     styles = [(BLUE, "o-"), (GREEN, "s--"), (VERMILION, "^-")]
     for r, (col, st) in zip(rows, styles, strict=True):
         chis = [c["chi"] for c in r["chi_sweep"]]
@@ -906,29 +1201,27 @@ def make_tfim_cft() -> None:
     ax1.axhline(1e-13, color=MUTED, ls=":", lw=1.0, alpha=0.8)
     ax1.text(
         63.0,
-        1.7e-13,
+        1.8e-13,
         "Float64 precision floor",
         ha="right",
         va="bottom",
-        fontsize=7.3,
+        fontsize=7.0,
         color=MUTED,
     )
     ax1.set_xticks([16, 32, 64])
     ax1.set_xlabel("MPS bond dimension $\\chi$")
     ax1.set_ylabel("$\\vert E_0^{\\mathrm{DMRG}} - E_0^{\\mathrm{JW}}\\vert$")
     ax1.grid(True, which="both", alpha=0.22, lw=0.6)
-    ax1.legend(loc="upper right", fontsize=8.2)
+    ax1.legend(loc="upper right", fontsize=7.8)
     _panel_label(ax1, "(a)")
 
     inv_l = 1.0 / ls
     coef = np.polyfit(inv_l, cs, 1)
     x_fit = np.linspace(0.0, 1.0 / 28.0, 100)
+    ax2.plot(x_fit, np.polyval(coef, x_fit), "--", color=BLUE, lw=1.4, label="Linear $1/L$ extrap.")
+    ax2.plot(inv_l, cs, "o", color=BLUE, ms=6.2, label="Calabrese\u2013Cardy $c(L)$")
     ax2.plot(
-        x_fit, np.polyval(coef, x_fit), "--", color=BLUE, lw=1.4, label="Linear $1/L$ extrapolation"
-    )
-    ax2.plot(inv_l, cs, "o", color=BLUE, ms=6.5, label="Calabrese\u2013Cardy fit $c(L)$")
-    ax2.plot(
-        [0.0], [c_inf], "D", color=VERMILION, ms=6.8, zorder=5, label=f"$c_\\infty = {c_inf:.5f}$"
+        [0.0], [c_inf], "D", color=VERMILION, ms=6.5, zorder=5, label=f"$c_\\infty = {c_inf:.5f}$"
     )
     ax2.axhline(0.5, color=MUTED, ls=":", lw=1.2, label="Exact CFT $c = 1/2$")
     ax2.set_xlim(-0.002, 0.036)
@@ -936,22 +1229,77 @@ def make_tfim_cft() -> None:
     ax2.set_xlabel("Inverse chain length $1/L$")
     ax2.set_ylabel("Central charge $c$")
     ax2.grid(True, alpha=0.22, lw=0.6)
-    ax2.legend(loc="upper left", fontsize=7.8)
+    ax2.legend(loc="upper left", fontsize=7.2)
     _panel_label(ax2, "(b)")
 
-    fig.tight_layout(w_pad=2.0)
+    # Panel (c): L=32 local spectral density S^{xx}(omega) via TDVP vs exact OBC JW
+    w_c = np.array(sp_c["freqs_plot"], dtype=float)
+    s_c_td = np.array(sp_c["auto_spec_tdvp"], dtype=float)
+    s_c_jw = np.array(sp_c["auto_spec_jw"], dtype=float)
+    w_p = np.array(sp_p["freqs_plot"], dtype=float)
+    s_p_td = np.array(sp_p["auto_spec_tdvp"], dtype=float)
+    s_p_jw = np.array(sp_p["auto_spec_jw"], dtype=float)
+    step_m = 20
+    ax3.plot(w_c, s_c_td, "-", color=BLUE, lw=1.7, label="cirten TDVP ($g=1.0$)")
+    ax3.plot(
+        w_c[::step_m],
+        s_c_jw[::step_m],
+        "o",
+        mfc="none",
+        mec=DARK,
+        ms=5.2,
+        mew=0.9,
+        zorder=4,
+        label="Exact OBC JW",
+    )
+    ax3.plot(w_p, s_p_td, "-", color=VERMILION, lw=1.7, label="cirten TDVP ($g=1.5$)")
+    ax3.plot(
+        w_p[::step_m],
+        s_p_jw[::step_m],
+        "o",
+        mfc="none",
+        mec=DARK,
+        ms=5.2,
+        mew=0.9,
+        zorder=4,
+    )
+    ax3.set_xlim(0.0, 10.5)
+    ax3.set_ylim(-0.005, 0.218)
+    ax3.set_xlabel("Angular frequency $\\omega / J$")
+    ax3.set_ylabel("Local spectral density $S^{xx}(\\omega)$")
+    ax3.grid(True, alpha=0.22, lw=0.6)
+    ax3.legend(loc="upper right", fontsize=6.6, frameon=True, framealpha=0.94, edgecolor="#E0E0E0")
+    max_sp = max(float(sp_c["max_spec_err_vs_jw"]), float(sp_p["max_spec_err_vs_jw"]))
+    max_cr = max(float(corr["cxx_max_err_vs_jw"]), float(corr["czz_max_err_vs_jw"]))
+    ax3.text(
+        0.03,
+        0.96,
+        f"$S^{{xx}}$ vs. JW: $\\leq {_sci_tex(max_sp)}$\n"
+        f"6 $k$-peaks err: $0.0$\n"
+        f"$L=100$ corr.: $\\leq {_sci_tex(max_cr)}$",
+        transform=ax3.transAxes,
+        ha="left",
+        va="top",
+        fontsize=6.0,
+        bbox=dict(boxstyle="round,pad=0.18", facecolor=LIGHT_BG, edgecolor="#CCCCCC", lw=0.7),
+    )
+    _panel_label(ax3, "(c)")
+
+    fig.tight_layout(w_pad=1.8)
     _save(fig, "tfim_cft_results")
 
 
 # ---------------------------------------------------------------------------
-# 3b. Heisenberg, AKLT & Haldane Gap
+# 3b. Heisenberg, AKLT, Haldane Gap, Correlators & White-Affleck DSF
 # ---------------------------------------------------------------------------
 def make_heisenberg_aklt_haldane() -> None:
     _compile_circuitikz("heisenberg_aklt_haldane_schematic")
 
-    # Results: 1/L^2 Haldane gap two-point extrapolation
     data = _load("bench_3b_heisenberg_aklt_haldane")
+    aklt = data["aklt"]
     hal = data["haldane"]
+    dsf = data["haldane_dsf_white_affleck"]
+
     inv_l2 = np.array([1.0 / 40.0**2, 1.0 / 64.0**2])
     gaps = np.array([hal["gap_L40_qea"], hal["gap_L64_qea"]])
     slope = (gaps[0] - gaps[1]) / (inv_l2[0] - inv_l2[1])
@@ -959,40 +1307,137 @@ def make_heisenberg_aklt_haldane() -> None:
     g_wh = float(hal["gap_white_huse"])
     rel_pct = abs(g_ext - g_wh) / g_wh * 100.0
 
-    fig, ax = plt.subplots(figsize=(5.1, 2.95))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(10.3, 3.05))
+
+    # Panel (a): 1/L^2 Haldane gap two-point extrapolation
     x_line = np.linspace(0.0, inv_l2[0] * 1.12, 100)
-    ax.plot(
+    ax1.plot(
         x_line * 1e4,
         g_ext + slope * x_line,
         "--",
         color=BLUE,
         lw=1.5,
-        label="Two-point $1/L^2$ extrapolation",
+        label="Two-point $1/L^2$ extrap.",
     )
-    ax.plot(inv_l2 * 1e4, gaps, "o", color=BLUE, ms=6.8, label="QEA gap ($L=40, 64$)")
-    ax.plot(
+    ax1.plot(inv_l2 * 1e4, gaps, "o", color=BLUE, ms=6.2, label="QEA gap ($L=40, 64$)")
+    ax1.plot(
         [0.0],
         [g_ext],
         "D",
         color=VERMILION,
-        ms=6.8,
+        ms=6.4,
         zorder=5,
-        label=f"Extrapolated $\\Delta_H = {g_ext:.5f}$",
+        label=f"$\\Delta_H = {g_ext:.5f}$",
     )
-    ax.axhline(
+    ax1.axhline(
         g_wh,
         color=GREEN,
         ls=":",
         lw=1.5,
-        label=f"Reference $\\Delta_H = {g_wh:.5f}$ ({rel_pct:.2f}% diff)",
+        label=f"Ref. ${g_wh:.5f}$ ({rel_pct:.2f}%)",
     )
-    ax.set_xlim(-0.3, 7.0)
-    ax.set_ylim(0.405, 0.443)
-    ax.set_xlabel("Inverse squared length $10^4 / L^2$")
-    ax.set_ylabel("Bulk Haldane gap $\\Delta_H$")
-    ax.grid(True, alpha=0.22, lw=0.6)
-    ax.legend(loc="upper left", fontsize=7.9)
-    fig.tight_layout()
+    ax1.set_xlim(-0.3, 7.0)
+    ax1.set_ylim(0.405, 0.443)
+    ax1.set_xlabel("Inverse squared length $10^4 / L^2$")
+    ax1.set_ylabel("Bulk Haldane gap $\\Delta_H$")
+    ax1.grid(True, alpha=0.22, lw=0.6)
+    ax1.legend(loc="upper left", fontsize=7.0)
+    _panel_label(ax1, "(a)")
+
+    # Panel (b): Bulk static correlators |<S^z_i S^z_{i+r}>| (AKLT exact vs Haldane OZ)
+    r_aklt = np.array(aklt["corr_r_vals"], dtype=float)
+    c_aklt = np.abs(np.array(aklt["corr_mps"], dtype=float))
+    c_aklt_ex = np.abs(np.array(aklt["corr_exact"], dtype=float))
+    r_hal = np.array(hal["corr_r_vals"], dtype=float)
+    c_hal = np.abs(np.array(hal["corr_mps"], dtype=float))
+    xi_fit = float(hal["xi_oz_fit"])
+    xi_ref = float(hal["xi_white_huse"])
+
+    ax2.semilogy(r_aklt, c_aklt, "o-", color=VERMILION, ms=4.5, lw=1.5, label="AKLT ($L=32$ bulk)")
+    ax2.semilogy(
+        r_aklt,
+        c_aklt_ex,
+        "s",
+        mfc="none",
+        mec=DARK,
+        ms=6.6,
+        mew=0.95,
+        zorder=4,
+        label="Exact $\\frac{4}{3}(1/3)^r$",
+    )
+    ax2.semilogy(r_hal, c_hal, "o-", color=BLUE, ms=4.0, lw=1.5, label="Haldane ($L=64$ bulk)")
+    r_oz = np.linspace(5.0, 20.0, 80)
+    amp_oz = c_hal[9] * np.sqrt(10.0) * np.exp(10.0 / xi_fit)
+    ax2.semilogy(
+        r_oz,
+        amp_oz * np.exp(-r_oz / xi_fit) / np.sqrt(r_oz),
+        "--",
+        color=GREEN,
+        lw=1.35,
+        label=f"OZ fit $\\xi = {xi_fit:.2f}$ (ref. ${xi_ref:.2f}$)",
+    )
+    ax2.set_xlim(0.5, 20.5)
+    ax2.set_ylim(1e-4, 1.0)
+    ax2.set_xlabel("Separation $r$")
+    ax2.set_ylabel("$\\vert\\langle S_i^z S_{i+r}^z \\rangle\\vert$")
+    ax2.grid(True, which="both", alpha=0.22, lw=0.6)
+    ax2.legend(loc="upper right", fontsize=6.4, frameon=True, framealpha=0.94, edgecolor="#E0E0E0")
+    ax2.text(
+        0.96,
+        0.05,
+        f"AKLT err: ${_sci_tex(float(aklt['corr_max_err']))}$",
+        transform=ax2.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=6.4,
+        bbox=dict(boxstyle="round,pad=0.18", facecolor=LIGHT_BG, edgecolor="#CCCCCC", lw=0.7),
+    )
+    _panel_label(ax2, "(b)")
+
+    # Panel (c): White & Affleck (PRB 2008) Spin-1 Haldane single-magnon dispersion via TDVP DSF
+    disp = dsf["dispersion"]
+    ks = np.array([r["k_over_pi"] for r in disp], dtype=float)
+    w_td = np.array([r["omega_tdvp"] for r in disp], dtype=float)
+    w_wa = np.array([r["omega_white_affleck"] for r in disp], dtype=float)
+    d_wa = float(hal["gap_white_huse"])
+    mid_max_pct = (
+        max(float(r["rel_err"]) for r in disp if 0.5 <= float(r["k_over_pi"]) <= 0.9) * 100.0
+    )
+    ax3.plot(ks, w_wa, "--", color=MUTED, lw=1.2, alpha=0.8)
+    ax3.plot(
+        ks,
+        w_wa,
+        "s",
+        mfc="none",
+        mec=DARK,
+        ms=6.8,
+        mew=1.05,
+        zorder=4,
+        label="White & Affleck (2008)",
+    )
+    ax3.plot(ks, w_td, "o", color=BLUE, ms=5.0, zorder=5, label="cirten TDVP ($L=40$)")
+    ax3.axhline(d_wa, color=GREEN, ls=":", lw=1.1, alpha=0.8)
+    ax3.set_xlim(0.30, 1.05)
+    ax3.set_ylim(0.2, 3.05)
+    ax3.set_xlabel("Momentum $k / \\pi$")
+    ax3.set_ylabel("Magnon dispersion $\\omega(k) / J$")
+    ax3.grid(True, alpha=0.22, lw=0.6)
+    ax3.legend(loc="lower left", fontsize=6.9, frameon=True, framealpha=0.94, edgecolor="#E0E0E0")
+    ax3.text(
+        0.96,
+        0.95,
+        f"Max disp. err: {float(dsf['max_disp_rel_err']) * 100:.2f}%\n"
+        f"$k\\in[0.5,0.9]\\pi$: $\\leq {mid_max_pct:.2f}\\%$\n"
+        f"Sum rule vs. $2/3$: {float(dsf['sum_rule_rel_err']) * 100:.2f}%",
+        transform=ax3.transAxes,
+        ha="right",
+        va="top",
+        fontsize=6.2,
+        bbox=dict(boxstyle="round,pad=0.18", facecolor=LIGHT_BG, edgecolor="#CCCCCC", lw=0.7),
+    )
+    _panel_label(ax3, "(c)")
+
+    fig.tight_layout(w_pad=1.8)
     _save(fig, "heisenberg_aklt_haldane_results")
 
 
@@ -1184,6 +1629,7 @@ def main() -> None:
     make_lange2025()
     make_gonzalez2025()
     make_qilimanjaro2026()
+    make_goto2025()
     make_tfim_cft()
     make_heisenberg_aklt_haldane()
     make_bose_hubbard()

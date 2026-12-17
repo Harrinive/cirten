@@ -49,8 +49,9 @@ Core Capabilities
   densities (:func:`~cirten.tdvp`, :func:`~cirten.spectral_function`), and
   small-system exact checks (:func:`~cirten.exact_diag`).
 - **Analysis & lattice ordering:** Evaluate expectation values, correlators,
-  entanglement entropy, bare-state overlaps, effective Pauli crosstalk
-  Hamiltonians, and bandwidth-minimizing 1D site orderings (:doc:`api/analysis`).
+  entanglement entropy, transition matrix elements, bare-state overlaps,
+  effective Pauli crosstalk Hamiltonians, and bandwidth-minimizing 1D site
+  orderings (:doc:`api/analysis`).
 - **Circuit simulator interop:** Optional lazy adapters for ``scqubits``,
   ``qutip``, and ``dynamiqs``, plus a stateful bias-sweep solver wrapper
   (:doc:`api/interop`).
@@ -90,7 +91,7 @@ Where to Go Next
   entropy, and a solver selection guide.
 - :doc:`guides/cqed` & :doc:`guides/qec` — Modeling fluxonium/transmon arrays,
   resonant crosstalk manifolds, and 2D stabilizer codes.
-- :doc:`benchmarks/index` — Verification scorecard across 10 superconducting
+- :doc:`benchmarks/index` — Verification scorecard across 11 superconducting
   circuit, many-body, and QEC literature suites. All benchmark scripts are
   shared in the repository's
   `benchmarks/ <https://github.com/Harrinive/cirten/tree/main/benchmarks>`_

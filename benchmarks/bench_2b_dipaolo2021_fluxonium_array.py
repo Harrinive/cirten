@@ -22,9 +22,12 @@ Di Paolo et al. (arXiv:1912.01018) Figs. 2(a), 3 (bottom panel), and 4(a):
 
 from __future__ import annotations
 
+import argparse
+import json
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -84,6 +87,111 @@ FIG4A_PAPER_SM_GHZ: dict[float, tuple[float, float]] = {
     0.4: (1.7644, 9.8056),
     0.5: (0.3231, 9.2780),
 }
+
+# Extracted vector-PDF DMRG points from Di Paolo Fig. 6 (Appendix B.3, N_J = 180 heavy fluxonium,
+# C_J^b = 40 fF, E_J^b = 7.5 GHz, omega_p/2pi = 25 GHz, z = 0.03, C_0 = 0; circle bbox centers).
+# Format: flux -> dict of transitions (GHz) and matrix elements |<i|n|j>|, |<i|cos phi|j>|, |<i|sin phi|j>|
+FIG6_PAPER_DMRG: dict[float, dict[str, float]] = {
+    0.0: {
+        "f01_GHz": 5.1434,
+        "f02_GHz": 9.7335,
+        "n_01": 0.81615,
+        "n_12": 1.08769,
+        "cos_00": 0.82962,
+        "cos_11": 0.49053,
+        "sin_01": 0.50248,
+    },
+    0.25: {
+        "f01_GHz": 5.0983,
+        "f02_GHz": 6.1978,
+        "n_01": 0.81147,
+        "n_02": 0.00665,
+        "n_12": 0.01328,
+        "cos_00": 0.13191,
+        "cos_01": 0.49429,
+        "cos_11": 0.12400,
+        "sin_00": 0.81798,
+        "sin_01": 0.09280,
+        "sin_11": 0.46892,
+    },
+    0.4: {
+        "f01_GHz": 2.4805,
+        "f02_GHz": 5.0230,
+        "n_01": 0.00300,
+        "n_02": 0.80363,
+        "n_12": 0.01819,
+        "cos_00": 0.52263,
+        "cos_01": 0.00141,
+        "cos_11": 0.79945,
+        "sin_00": 0.64037,
+        "sin_11": 0.19092,
+    },
+    0.5: {
+        "f01_GHz": 0.0027,
+        "f02_GHz": 4.9000,
+        "n_12": 0.79387,
+        "cos_00": 0.78045,
+        "cos_11": 0.78254,
+        "sin_01": 0.26332,
+    },
+}
+
+
+def single_mode_fluxonium_matrix_elements(
+    ej: float,
+    ec: float,
+    el: float,
+    flux_ext: float,
+    *,
+    n_j_cos: int | None = None,
+    n_osc: int = 120,
+) -> dict[str, Any]:
+    """Exact single-mode Eq. (B12) transition energies and ``|n|``, ``|cos phi|``, ``|sin phi|``."""
+    a = np.diag(np.sqrt(np.arange(1, n_osc, dtype=np.float64)), k=1)
+    phi_zpf = (2.0 * ec / el) ** 0.25
+    phi = phi_zpf * (a + a.T)
+    n_op = 1j * (a.T - a) / (2.0 * phi_zpf)
+    x_vals, u_phi = eigh(phi)
+    theta = 2.0 * np.pi * flux_ext
+    cos_p = (u_phi * np.cos(x_vals)[None, :]) @ u_phi.T
+    sin_p = (u_phi * np.sin(x_vals)[None, :]) @ u_phi.T
+    cos_b = (u_phi * np.cos(x_vals + theta)[None, :]) @ u_phi.T
+    if n_j_cos is not None:
+        v_ind = (u_phi * (-(n_j_cos**2) * el * np.cos(x_vals / n_j_cos))[None, :]) @ u_phi.T
+    else:
+        v_ind = 0.5 * el * (phi @ phi)
+    h = 4.0 * ec * (n_op @ n_op) + v_ind - ej * cos_b
+    evals, evecs = eigh(0.5 * (h + h.conj().T))
+    evals = evals - evals[0]
+    n_mat = np.abs(evecs.conj().T @ n_op @ evecs)
+    c_mat = np.abs(evecs.conj().T @ cos_p @ evecs)
+    s_mat = np.abs(evecs.conj().T @ sin_p @ evecs)
+    return {
+        "f01_GHz": float(evals[1]),
+        "f02_GHz": float(evals[2]),
+        "n_01": float(n_mat[0, 1]),
+        "n_02": float(n_mat[0, 2]),
+        "n_12": float(n_mat[1, 2]),
+        "cos_00": float(c_mat[0, 0]),
+        "cos_01": float(c_mat[0, 1]),
+        "cos_11": float(c_mat[1, 1]),
+        "sin_00": float(s_mat[0, 0]),
+        "sin_01": float(s_mat[0, 1]),
+        "sin_11": float(s_mat[1, 1]),
+    }
+
+
+def _build_cos_sin_phi_mpos(mpo: cirten.MPO) -> tuple[cirten.MPO, cirten.MPO]:
+    """Build exact string MPOs for ``cos(sum_i theta_i)`` and ``sin(sum_i theta_i)``."""
+    sites = mpo.sites
+    n_j = len(sites)
+    b_cos = cirten.MPOBuilder(sites)
+    b_cos.add_string([(i, "exp_ip") for i in range(n_j)], coeff=0.5)
+    b_cos.add_string([(i, "exp_im") for i in range(n_j)], coeff=0.5)
+    b_sin = cirten.MPOBuilder(sites)
+    b_sin.add_string([(i, "exp_ip") for i in range(n_j)], coeff=-0.5j)
+    b_sin.add_string([(i, "exp_im") for i in range(n_j)], coeff=0.5j)
+    return b_cos.build(compress=False), b_sin.build(compress=False)
 
 
 def single_mode_fluxonium_evals(
@@ -164,7 +272,7 @@ def _run_parallel_job(job: tuple[Any, ...]) -> tuple[Any, ...]:
         ej_a = wp / (2.0 * np.pi * z)
         ec_b = EC_FF_GHZ / 40.0
         ej_b = 7.5
-        mpo, _, _ = build_rui_mpo(
+        mpo, _ = build_rui_mpo(
             n_j,
             ej_a=ej_a,
             ec_a=ec_a,
@@ -206,7 +314,7 @@ def _run_parallel_job(job: tuple[Any, ...]) -> tuple[Any, ...]:
         ej_a = wp / (2.0 * np.pi * z)
         ec_b = EC_FF_GHZ / 7.5
         ej_b = 8.9
-        mpo, _, _ = build_rui_mpo(
+        mpo, _ = build_rui_mpo(
             n_j,
             ej_a=ej_a,
             ec_a=ec_a,
@@ -247,7 +355,7 @@ def _run_parallel_job(job: tuple[Any, ...]) -> tuple[Any, ...]:
         ej_a = wp / (2.0 * np.pi * z)
         ec_b = EC_FF_GHZ / 7.5
         ej_b = 8.9
-        mpo, _, _ = build_rui_mpo(
+        mpo, _ = build_rui_mpo(
             n_j,
             ej_a=ej_a,
             ec_a=ec_a,
@@ -280,14 +388,84 @@ def _run_parallel_job(job: tuple[Any, ...]) -> tuple[Any, ...]:
         )
         return (kind, flux, d_keep, chi, mpo.max_bond_dim, excs, stds, dt)
 
+    if kind == "fig6":
+        _, flux, chi = job
+        n_j = 180
+        z, wp = 0.03, 25.0
+        ec_a = (np.pi * z / 4.0) * wp
+        ej_a = wp / (2.0 * np.pi * z)
+        ec_b = EC_FF_GHZ / 40.0
+        ej_b = 7.5
+        mpo, _ = build_rui_mpo(
+            n_j,
+            ej_a=ej_a,
+            ec_a=ec_a,
+            ej_b=ej_b,
+            ec_b=ec_b,
+            eg_a=None,
+            eg_b0=None,
+            eg_bn=None,
+            flux_ext=flux,
+            ng=0.0,
+            d_keep=9,
+        )
+        sp = cirten.dmrg(
+            mpo,
+            n_states=3,
+            max_bond_dim=chi,
+            max_sweeps=20,
+            tol_energy=1e-7 if chi <= 32 else 1e-8,
+            tol_entropy=1e-4,
+            check_hermitian=False,
+        )
+        assert isinstance(sp, cirten.SpectrumResult)
+        coeffs = np.full(n_j, 1.0 / n_j, dtype=np.float64)
+        n_01 = float(
+            abs(cirten.transition_elements(sp.states[0], sp.states[1], "n_shift", coeffs=coeffs))
+        )
+        n_02 = float(
+            abs(cirten.transition_elements(sp.states[0], sp.states[2], "n_shift", coeffs=coeffs))
+        )
+        n_12 = float(
+            abs(cirten.transition_elements(sp.states[1], sp.states[2], "n_shift", coeffs=coeffs))
+        )
+        m_cos, m_sin = _build_cos_sin_phi_mpos(mpo)
+        cos_00 = float(abs(m_cos.expectation(sp.states[0].psi)))
+        cos_01 = float(abs(m_cos.expectation(sp.states[1].psi, bra=sp.states[0].psi)))
+        cos_11 = float(abs(m_cos.expectation(sp.states[1].psi)))
+        sin_00 = float(abs(m_sin.expectation(sp.states[0].psi)))
+        sin_01 = float(abs(m_sin.expectation(sp.states[1].psi, bra=sp.states[0].psi)))
+        sin_11 = float(abs(m_sin.expectation(sp.states[1].psi)))
+        excs = [float(x) for x in sp.excitation_energies[1:3]]
+        stds = [float(s.std * 1e3) for s in sp.states]
+        dt = time.perf_counter() - t0
+        me = {
+            "n_01": n_01,
+            "n_02": n_02,
+            "n_12": n_12,
+            "cos_00": cos_00,
+            "cos_01": cos_01,
+            "cos_11": cos_11,
+            "sin_00": sin_00,
+            "sin_01": sin_01,
+            "sin_11": sin_11,
+        }
+        print(
+            f"  [2b] Fig.6 NJ=180 flux={flux:.2f} chi={chi} done ({dt:.1f}s): "
+            f"f01={excs[0]:.4f}, f02={excs[1]:.4f} GHz, |n|=({n_01:.4f},{n_02:.4f},{n_12:.4f}), "
+            f"stds={[round(s, 2) for s in stds]} MHz",
+            flush=True,
+        )
+        return ("fig6", flux, chi, mpo.max_bond_dim, excs, stds, me, dt)
+
     raise ValueError(f"Unknown job kind: {kind}")
 
 
-def run() -> dict[str, Any]:
+def run(*, tier6_only: bool = False) -> dict[str, Any]:
     t0 = time.perf_counter()
 
-    # 1. Exact ED oracle at N_J = 4 (C_0 = 0, 4-state MTDMRG vs exact_diag)
-    mpo_ed4, _, _ = build_rui_mpo(
+    # 1. Exact ED oracle at N_J = 4 (C_0 = 0, 4-state MTDMRG vs exact_diag + transition_elements)
+    mpo_ed4, _ = build_rui_mpo(
         4,
         ej_a=22.1,
         ec_a=0.883,
@@ -304,11 +482,19 @@ def run() -> dict[str, Any]:
     mt4 = cirten.dmrg(mpo_ed4, n_states=4, multitarget=True, max_bond_dim=32, max_sweeps=25)
     assert isinstance(mt4, cirten.SpectrumResult)
     nj4_ed_err = float(np.max(np.abs(mt4.energies - ed4.energies)))
+    c4 = np.full(4, 0.25, dtype=np.float64)
+    nj4_n_me_err = max(
+        abs(
+            abs(cirten.transition_elements(mt4.states[i], mt4.states[j], "n_shift", coeffs=c4))
+            - abs(cirten.transition_elements(ed4.states[i], ed4.states[j], "n_shift", coeffs=c4))
+        )
+        for i, j in ((0, 1), (0, 2), (1, 2))
+    )
 
     # 2. Sorokanich, Hays & Warrington (PRB 2024) exact linearized array-mode dispersion (N_J = 20, E_J^b = 0)
     n_sor = 20
     ej_s, ec_s, eg_s = 400.0, 0.5, 40.0
-    mpo_sor, omega_lin_sor, _ = build_rui_mpo(
+    mpo_sor, modes_sor = build_rui_mpo(
         n_sor,
         ej_a=ej_s,
         ec_a=ec_s,
@@ -320,6 +506,7 @@ def run() -> dict[str, Any]:
         flux_ext=0.0,
         d_keep=5,
     )
+    omega_lin_sor = modes_sor["omega_bare"]
     k_idx = np.arange(1, n_sor + 1, dtype=np.float64)
     lam_k = 4.0 * np.sin(np.pi * k_idx / (2.0 * (n_sor + 1))) ** 2
     omega_p_s = np.sqrt(8.0 * ej_s * ec_s)
@@ -345,37 +532,49 @@ def run() -> dict[str, Any]:
     fig3_zs = [0.06, 0.08, 0.10, 0.12, 0.14]
     fig3_chi48_zs = [0.06, 0.10, 0.14]
     fig4_fluxes = [0.0, 0.25, 0.4, 0.5]
+    fig6_fluxes = [0.0, 0.25, 0.4, 0.5]
 
     jobs: list[tuple[Any, ...]] = []
-    # Heaviest first: Fig. 2 N_J=120 chi=48 (complex 0.25, 0.4 first, then real 0.5 (3 states), 0.0)
+    if not tier6_only:
+        # Heaviest first: Fig. 2 N_J=120 chi=48 (complex 0.25, 0.4 first, then real 0.5 (3 states), 0.0)
+        jobs += [
+            ("fig2", 0.25, 48, 2),
+            ("fig2", 0.4, 48, 2),
+            ("fig2", 0.5, 48, 3),
+            ("fig2", 0.0, 48, 2),
+            ("fig2", 0.25, 24, 2),
+            ("fig2", 0.4, 24, 2),
+            ("fig2", 0.5, 24, 3),
+            ("fig2", 0.0, 24, 2),
+        ]
+        # Next heaviest: Fig. 4 Phi_ext=0 high-chi/high-d convergence & Fig. 3 chi=48 checks
+        jobs += [
+            ("fig4_conv", 0.0, 9, 64),
+            ("fig4_conv", 0.0, 13, 32),
+            ("fig4_conv", 0.0, 9, 48),
+            ("fig4_conv", 0.0, 11, 32),
+            ("fig4_conv", 0.0, 9, 24),
+            ("fig4_conv", 0.0, 7, 32),
+        ]
+        for z in fig3_chi48_zs:
+            for ng in (0.0, 0.5):
+                jobs.append(("fig3", z, ng, 12, 48))
+        # Remaining Fig. 3 chi=32 & Fig. 4 flux sweep
+        for z in fig3_zs:
+            for ng in (0.0, 0.5):
+                jobs.append(("fig3", z, ng, 12, 32))
+        for fl in fig4_fluxes:
+            jobs.append(("fig4_sweep", fl, 9, 32))
+
+    # Tier 6: Di Paolo Fig. 6 (N_J = 180 heavy fluxonium matrix elements |<i|n|j>|, |cos phi|, |sin phi|)
     jobs += [
-        ("fig2", 0.25, 48, 2),
-        ("fig2", 0.4, 48, 2),
-        ("fig2", 0.5, 48, 3),
-        ("fig2", 0.0, 48, 2),
-        ("fig2", 0.25, 24, 2),
-        ("fig2", 0.4, 24, 2),
-        ("fig2", 0.5, 24, 3),
-        ("fig2", 0.0, 24, 2),
+        ("fig6", 0.25, 32),
+        ("fig6", 0.4, 32),
+        ("fig6", 0.5, 32),
+        ("fig6", 0.0, 32),
+        ("fig6", 0.25, 48),
+        ("fig6", 0.4, 48),
     ]
-    # Next heaviest: Fig. 4 Phi_ext=0 high-chi/high-d convergence & Fig. 3 chi=48 checks
-    jobs += [
-        ("fig4_conv", 0.0, 9, 64),
-        ("fig4_conv", 0.0, 13, 32),
-        ("fig4_conv", 0.0, 9, 48),
-        ("fig4_conv", 0.0, 11, 32),
-        ("fig4_conv", 0.0, 9, 24),
-        ("fig4_conv", 0.0, 7, 32),
-    ]
-    for z in fig3_chi48_zs:
-        for ng in (0.0, 0.5):
-            jobs.append(("fig3", z, ng, 12, 48))
-    # Remaining Fig. 3 chi=32 & Fig. 4 flux sweep
-    for z in fig3_zs:
-        for ng in (0.0, 0.5):
-            jobs.append(("fig3", z, ng, 12, 32))
-    for fl in fig4_fluxes:
-        jobs.append(("fig4_sweep", fl, 9, 32))
 
     default_workers = min(16, os.cpu_count() or 1)
     n_workers = int(os.environ.get("CIRTEN_BENCH_WORKERS", str(default_workers)))
@@ -385,6 +584,7 @@ def run() -> dict[str, Any]:
     fig3_raw: dict[tuple[float, float, int], tuple[int, float, list[float]]] = {}
     fig4_sweep_raw: dict[float, tuple[int, list[float], list[float]]] = {}
     fig4_conv_raw: dict[tuple[int, int], tuple[int, list[float], list[float]]] = {}
+    fig6_raw: dict[tuple[float, int], tuple[int, list[float], list[float], dict[str, float]]] = {}
 
     with ProcessPoolExecutor(max_workers=n_workers) as ex:
         futs = [ex.submit(_run_parallel_job, j) for j in jobs]
@@ -405,6 +605,99 @@ def run() -> dict[str, Any]:
             elif kind == "fig4_conv":
                 _, _fl, d_keep, ch, d_mpo, excs, stds, _ = res
                 fig4_conv_raw[(d_keep, ch)] = (d_mpo, excs, stds)
+            elif kind == "fig6":
+                _, fl, ch, d_mpo, excs, stds, me, _ = res
+                fig6_raw[(fl, ch)] = (d_mpo, excs, stds, me)
+
+    # Assemble Tier 6: Di Paolo Fig. 6 (N_J = 180 heavy fluxonium matrix elements)
+    n_j180 = 180
+    z180, wp180 = 0.03, 25.0
+    ec_a180 = (np.pi * z180 / 4.0) * wp180
+    ej_a180 = wp180 / (2.0 * np.pi * z180)
+    ec_b180 = EC_FF_GHZ / 40.0
+    ej_b180 = 7.5
+    ec_eff_180 = 1.0 / (1.0 / ec_b180 + 1.0 / (n_j180 * ec_a180))
+    el_ren_eq4_180 = (ej_a180 / n_j180) * float(np.exp(-0.5 * (1.0 - 1.0 / n_j180) * np.pi * z180))
+
+    fig6_records: list[dict[str, Any]] = []
+    for flux in fig6_fluxes:
+        d_mpo, excs_32, stds_32, me_32 = fig6_raw[(flux, 32)]
+        sm_180 = single_mode_fluxonium_matrix_elements(
+            ej_b180, ec_eff_180, el_ren_eq4_180, flux, n_j_cos=n_j180
+        )
+        p_ref = FIG6_PAPER_DMRG[flux]
+        # Compare all available published paper DMRG matrix elements
+        me_diffs = {
+            k: abs(me_32[k] - p_ref[k])
+            for k in (
+                "n_01",
+                "n_02",
+                "n_12",
+                "cos_00",
+                "cos_01",
+                "cos_11",
+                "sin_00",
+                "sin_01",
+                "sin_11",
+            )
+            if k in p_ref
+        }
+        rec6: dict[str, Any] = {
+            "flux_ext": flux,
+            "N_J": n_j180,
+            "d_keep": 9,
+            "chi": 32,
+            "mpo_max_D": d_mpo,
+            "dmrg_f01_GHz": excs_32[0],
+            "dmrg_f02_GHz": excs_32[1],
+            "paper_dmrg_f01_GHz": p_ref["f01_GHz"],
+            "paper_dmrg_f02_GHz": p_ref["f02_GHz"],
+            "diff_vs_paper_f01_MHz": abs(excs_32[0] - p_ref["f01_GHz"]) * 1e3,
+            "diff_vs_paper_f02_MHz": abs(excs_32[1] - p_ref["f02_GHz"]) * 1e3,
+            "matrix_elements_dmrg": {k: round(v, 6) for k, v in me_32.items()},
+            "matrix_elements_paper_fig6": {k: p_ref[k] for k in me_diffs},
+            "matrix_elements_single_mode_eqB12": {k: round(v, 6) for k, v in sm_180.items()},
+            "max_me_abs_err_vs_paper": max(me_diffs.values()),
+            "n_me_max_err_vs_paper": max(
+                (me_diffs[k] for k in ("n_01", "n_02", "n_12") if k in me_diffs), default=0.0
+            ),
+            "stds_MHz": [round(s, 3) for s in stds_32],
+        }
+        if (flux, 48) in fig6_raw:
+            _, excs_48, stds_48, me_48 = fig6_raw[(flux, 48)]
+            rec6.update(
+                {
+                    "chi48_f01_GHz": excs_48[0],
+                    "chi48_f02_GHz": excs_48[1],
+                    "chi32_vs_48_f01_MHz": abs(excs_48[0] - excs_32[0]) * 1e3,
+                    "chi32_vs_48_max_n_me_diff": max(
+                        abs(me_48[k] - me_32[k]) for k in ("n_01", "n_02", "n_12")
+                    ),
+                    "chi48_stds_MHz": [round(s, 3) for s in stds_48],
+                }
+            )
+        fig6_records.append(rec6)
+
+    fig6_ok = nj4_n_me_err < 1e-11 and all(
+        r["diff_vs_paper_f01_MHz"] < 10.0
+        and r["diff_vs_paper_f02_MHz"] < 15.0
+        and r["max_me_abs_err_vs_paper"] < 0.02
+        for r in fig6_records
+    )
+
+    if tier6_only:
+        res_path = (
+            Path(__file__).resolve().parent
+            / "results"
+            / "bench_2b_dipaolo2021_fluxonium_array.json"
+        )
+        existing = json.loads(res_path.read_text(encoding="utf-8"))
+        existing["nj4_transition_elements_ed_err"] = nj4_n_me_err
+        existing["dipaolo_fig6_NJ180_matrix_elements"] = fig6_records
+        existing["passed"] = bool(existing.get("passed", True) and fig6_ok)
+        existing["tier6_wall_s"] = round(time.perf_counter() - t0, 2)
+        save_result("bench_2b_dipaolo2021_fluxonium_array", existing)
+        return existing
 
     # Assemble Tier 3: Di Paolo Fig. 4(a) flux sweep + Phi_ext=0 convergence study
     n_j40 = 40
@@ -639,12 +932,14 @@ def run() -> dict[str, Any]:
         and fig4_ok
         and fig3_ok
         and fig2_ok
+        and fig6_ok
     )
     payload = {
         "passed": bool(passed),
         "wall_s": round(time.perf_counter() - t0, 2),
         "paper_reference_provenance": PAPER_REFERENCE_PROVENANCE,
         "nj4_mtdmrg_ed_err_GHz": nj4_ed_err,
+        "nj4_transition_elements_ed_err": nj4_n_me_err,
         "sorokanich_linear_oracle": {
             "lin_vs_analytic_err_GHz": lin_vs_analytic_err,
             "qea_vs_analytic_rel_err": sor_rel_err,
@@ -655,10 +950,14 @@ def run() -> dict[str, Any]:
         "dipaolo_fig4_phi0_convergence": fig4_phi0_summary,
         "dipaolo_fig3_NJ40_CQPS": fig3_records,
         "dipaolo_fig2_NJ120": fig2_120,
+        "dipaolo_fig6_NJ180_matrix_elements": fig6_records,
     }
     save_result("bench_2b_dipaolo2021_fluxonium_array", payload)
     return payload
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tier6-only", action="store_true")
+    args = parser.parse_args()
+    run(tier6_only=args.tier6_only)
