@@ -1,0 +1,43 @@
+{#- Responsive Prev/Next footer buttons with non-shrinking chevron icons. -#}
+<div class="cirten-prev-next">
+  {%- if prev %}
+    <div class="cirten-prev-next-item cirten-prev-next-prev">
+      <a href="{{ prev.link|e }}" class="cirten-prev-next-link">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="16"
+             height="16"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             class="cirten-prev-next-icon"
+             aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>{{ prev.title|striptags|e }}</span>
+      </a>
+    </div>
+  {%- endif %}
+  {%- if next %}
+    <div class="cirten-prev-next-item cirten-prev-next-next">
+      <a href="{{ next.link|e }}" class="cirten-prev-next-link">
+        <span>{{ next.title|striptags|e }}</span>
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="16"
+             height="16"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             class="cirten-prev-next-icon"
+             aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+    </div>
+  {%- endif %}
+</div>

@@ -1,0 +1,12 @@
+{#- Wrap Sphinx's module/domain index inside the theme's #content container and breadcrumbs. -#}
+{%- extends "!domainindex.html" -%}
+{%- block body -%}
+<div class="w-full min-w-0 mx-auto">
+  {%- if theme_show_breadcrumbs|tobool %}
+    {%- include "breadcrumbs.html" %}
+  {%- endif %}
+  <div id="content" role="main">
+    {{ super() }}
+  </div>
+</div>
+{%- endblock -%}

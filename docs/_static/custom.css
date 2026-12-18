@@ -1,69 +1,189 @@
 /* Custom styling for CirTeN documentation (light + dark mode aware). */
 
-/* Let sphinxawesome_theme's card container control code block background,
-   while preserving colorful Pygments syntax tokens (especially comments). */
-.highlight {
+/* Let sphinxawesome_theme's card container control code block background in both
+   light and dark modes, while pygments.css supplies light (`lovelace`) and
+   `.dark`-scoped dark (`github-dark`) syntax token colors. */
+.highlight,
+.dark .highlight {
   background: transparent;
 }
 
-/* Ensure manual `.dark` toggle in sphinxawesome_theme gets readable dark syntax colors
-   even when OS prefers-color-scheme is light. */
-.dark .highlight .c,
-.dark .highlight .ch,
-.dark .highlight .cm,
-.dark .highlight .cpf,
-.dark .highlight .c1,
-.dark .highlight .cs {
-  color: #8b949e;
-  font-style: italic;
+/* Fix upstream typo in sphinxawesome_theme where deleted diff lines turn green in dark mode. */
+.highlight-diff .gd:is(.dark *) {
+  color: var(--color-red-200);
 }
-.dark .highlight .k,
-.dark .highlight .kc,
-.dark .highlight .kd,
-.dark .highlight .kn,
-.dark .highlight .kp,
-.dark .highlight .kr,
-.dark .highlight .kt,
-.dark .highlight .ow {
-  color: #ff7b72;
+
+/* Remove underline on heading `#` permalink anchors inherited from `#content a`. */
+#content a.headerlink {
+  text-decoration: none;
 }
-.dark .highlight .s,
-.dark .highlight .sa,
-.dark .highlight .sb,
-.dark .highlight .sc,
-.dark .highlight .dl,
-.dark .highlight .sd,
-.dark .highlight .s2,
-.dark .highlight .se,
-.dark .highlight .sh,
-.dark .highlight .si,
-.dark .highlight .sx,
-.dark .highlight .sr,
-.dark .highlight .s1,
-.dark .highlight .ss {
-  color: #a5d6ff;
+
+/* Un-nested expandable sidebar rows: link on the left, dedicated chevron toggle on the right. */
+#left-sidebar .cirten-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
 }
-.dark .highlight .m,
-.dark .highlight .mb,
-.dark .highlight .mf,
-.dark .highlight .mh,
-.dark .highlight .mi,
-.dark .highlight .il,
-.dark .highlight .mo {
-  color: #79c0ff;
+
+#left-sidebar .cirten-nav-row.current {
+  border-color: var(--color-border);
+  background-color: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent-foreground);
 }
-.dark .highlight .nf,
-.dark .highlight .fm,
-.dark .highlight .nc {
-  color: #d2a8ff;
+
+#left-sidebar .cirten-nav-row > a {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  border: 0;
+  background-color: transparent;
 }
-.dark .highlight .nb,
-.dark .highlight .bp {
-  color: #ffa657;
+
+#left-sidebar .cirten-nav-row > button.cirten-nav-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 0.25rem;
+  color: var(--color-muted-foreground);
+  cursor: pointer;
 }
-.dark .highlight .o,
-.dark .highlight .p {
-  color: #c9d1d9;
+
+#left-sidebar .cirten-nav-row > button.cirten-nav-toggle:hover {
+  background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
+}
+
+#left-sidebar .cirten-nav-row > button.cirten-nav-toggle > svg {
+  transform-origin: 50%;
+  transition: rotate 0.15s ease;
+}
+
+#left-sidebar .cirten-nav-row.expanded > button.cirten-nav-toggle > svg {
+  rotate: 90deg;
+}
+
+/* Keep wide benchmark/parameter tables contained inside #content without overlapping
+   the right sidebar or forcing mobile viewport zoom-out. */
+.cirten-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-block: calc(var(--spacing) * 6);
+}
+
+.cirten-table-wrap > table {
+  margin-block: 0;
+}
+
+/* Override theme.css's global `code { white-space: nowrap }` for inline code so
+   long file paths and solver call signatures wrap cleanly in tables and on mobile. */
+#content :not(pre) > code {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+#content table code {
+  overflow-wrap: anywhere;
+}
+
+/* Prevent wide display equations from forcing horizontal page scroll on mobile. */
+#content mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.125rem;
+}
+
+/* Responsive Prev/Next footer navigation with non-shrinking arrow icons. */
+.cirten-prev-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.cirten-prev-next-item {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cirten-prev-next-prev {
+  margin-right: auto;
+}
+
+.cirten-prev-next-next {
+  margin-left: auto;
+}
+
+.cirten-prev-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-input);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  font-weight: var(--font-weight-medium);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cirten-prev-next-link:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+
+.cirten-prev-next-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (min-width: 640px) {
+  .cirten-prev-next {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cirten-prev-next-item {
+    max-width: 48%;
+  }
+}
+
+@media (max-width: 639px) {
+  .cirten-prev-next {
+    flex-direction: column;
+  }
+
+  .cirten-prev-next-prev,
+  .cirten-prev-next-next {
+    margin: 0;
+    width: 100%;
+  }
+
+  .cirten-prev-next-link {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Snappier fade for the Back-to-top button (theme defaults to duration-1000). */
+#scrolltop {
+  transition-duration: 200ms;
 }
 
 /* Collapsible appendix block for benchmark model & solver parameters. */
@@ -103,6 +223,10 @@ details.cirten-params[open] > summary {
 
 details.cirten-params[open] > summary::before {
   transform: rotate(90deg);
+}
+
+details.cirten-params .cirten-table-wrap {
+  margin-block: 0.25rem 0;
 }
 
 /* Keep schematic SVGs at their natural compact size without stretching,
